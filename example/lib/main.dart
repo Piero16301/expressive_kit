@@ -18,6 +18,7 @@ class ExampleApp extends StatefulWidget {
 class _ExampleAppState extends State<ExampleApp> {
   bool _isDarkMode = false;
   String _selectedFontFamily = ExpressiveFonts.googleSansFlex;
+  ExpressiveDesignSystem _designSystem = ExpressiveDesignSystem.auto;
 
   void _toggleTheme() {
     setState(() => _isDarkMode = !_isDarkMode);
@@ -25,6 +26,10 @@ class _ExampleAppState extends State<ExampleApp> {
 
   void _changeFont(String newFont) {
     setState(() => _selectedFontFamily = newFont);
+  }
+
+  void _changeDesignSystem(ExpressiveDesignSystem newSystem) {
+    setState(() => _designSystem = newSystem);
   }
 
   @override
@@ -51,6 +56,8 @@ class _ExampleAppState extends State<ExampleApp> {
         onToggleTheme: _toggleTheme,
         selectedFont: _selectedFontFamily,
         onFontChanged: _changeFont,
+        designSystem: _designSystem,
+        onDesignSystemChanged: _changeDesignSystem,
       ),
     );
   }
@@ -62,6 +69,8 @@ class GalleryScreen extends StatefulWidget {
     required this.onToggleTheme,
     required this.selectedFont,
     required this.onFontChanged,
+    required this.designSystem,
+    required this.onDesignSystemChanged,
     super.key,
   });
 
@@ -69,6 +78,8 @@ class GalleryScreen extends StatefulWidget {
   final VoidCallback onToggleTheme;
   final String selectedFont;
   final ValueChanged<String> onFontChanged;
+  final ExpressiveDesignSystem designSystem;
+  final ValueChanged<ExpressiveDesignSystem> onDesignSystemChanged;
 
   @override
   State<GalleryScreen> createState() => _GalleryScreenState();
@@ -79,28 +90,84 @@ class _GalleryScreenState extends State<GalleryScreen> {
   int _badgeCount = 3;
 
   void _showFeedback(String message) {
-    ScaffoldMessenger.of(context).hideCurrentSnackBar();
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(message)));
+    showExpressiveSnackBar(
+      context: context,
+      message: message,
+      designSystem: widget.designSystem,
+    );
   }
+
+  String _designSystemLabel(ExpressiveDesignSystem system) => switch (system) {
+    ExpressiveDesignSystem.auto => 'Auto',
+    ExpressiveDesignSystem.material => 'M3',
+    ExpressiveDesignSystem.fluent => 'Fluent',
+  };
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Scaffold(
       appBar: ExpressiveTopAppBar(
         title: const Text('Expressive Kit Gallery'),
+        designSystem: widget.designSystem,
         actions: [
+          PopupMenuButton<ExpressiveDesignSystem>(
+            initialValue: widget.designSystem,
+            tooltip: 'Design system',
+            onSelected: widget.onDesignSystemChanged,
+            itemBuilder: (context) => [
+              CheckedPopupMenuItem(
+                value: ExpressiveDesignSystem.auto,
+                checked: widget.designSystem == ExpressiveDesignSystem.auto,
+                child: const Text('Auto (OS)'),
+              ),
+              CheckedPopupMenuItem(
+                value: ExpressiveDesignSystem.material,
+                checked: widget.designSystem == ExpressiveDesignSystem.material,
+                child: const Text('Material 3 Expressive'),
+              ),
+              CheckedPopupMenuItem(
+                value: ExpressiveDesignSystem.fluent,
+                checked: widget.designSystem == ExpressiveDesignSystem.fluent,
+                child: const Text('Fluent 2 (Windows)'),
+              ),
+            ],
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  HugeIcon(
+                    icon: HugeIcons.strokeRoundedPaintBoard,
+                    size: 20,
+                    color: theme.colorScheme.onSurface,
+                  ),
+                  const SizedBox(width: 4),
+                  Text(
+                    _designSystemLabel(widget.designSystem),
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: theme.colorScheme.onSurface,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
           ExpressiveIconButton.circle(
+            designSystem: widget.designSystem,
             icon: HugeIcon(
               icon: widget.isDarkMode
                   ? HugeIcons.strokeRoundedSun03
                   : HugeIcons.strokeRoundedMoon02,
-              color: Theme.of(context).colorScheme.onSurface,
+              color: theme.colorScheme.onSurface,
             ),
             tooltip: widget.isDarkMode ? 'Light mode' : 'Dark mode',
             onPressed: widget.onToggleTheme,
           ),
           ExpressiveIconButton.circle(
+            designSystem: widget.designSystem,
             icon: const HugeIcon(icon: HugeIcons.strokeRoundedNotification01),
             badgeText: '$_badgeCount',
             tooltip: 'Notifications',
@@ -115,23 +182,35 @@ class _GalleryScreenState extends State<GalleryScreen> {
       body: IndexedStack(
         index: _selectedTab,
         children: [
-          ControlsPage(onShowFeedback: _showFeedback),
+          ControlsPage(
+            designSystem: widget.designSystem,
+            onShowFeedback: _showFeedback,
+          ),
           ContentPage(
             isDarkMode: widget.isDarkMode,
             onToggleTheme: widget.onToggleTheme,
+            designSystem: widget.designSystem,
             onShowFeedback: _showFeedback,
           ),
-          ProgressPage(onShowFeedback: _showFeedback),
-          NavigationPage(onShowFeedback: _showFeedback),
+          ProgressPage(
+            designSystem: widget.designSystem,
+            onShowFeedback: _showFeedback,
+          ),
+          NavigationPage(
+            designSystem: widget.designSystem,
+            onShowFeedback: _showFeedback,
+          ),
           FontsPage(
             selectedFont: widget.selectedFont,
             onFontChanged: widget.onFontChanged,
+            designSystem: widget.designSystem,
             onShowFeedback: _showFeedback,
           ),
         ],
       ),
       bottomNavigationBar: ExpressiveNavigationBar(
         selectedIndex: _selectedTab,
+        designSystem: widget.designSystem,
         onDestinationSelected: (index) {
           setState(() => _selectedTab = index);
         },
@@ -171,6 +250,7 @@ class _GalleryScreenState extends State<GalleryScreen> {
         ],
       ),
       floatingActionButton: ExpressiveFabMenu(
+        designSystem: widget.designSystem,
         items: [
           ExpressiveFabMenuItem(
             icon: const HugeIcon(icon: HugeIcons.strokeRoundedShare01),

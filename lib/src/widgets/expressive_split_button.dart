@@ -1,3 +1,5 @@
+import 'package:expressive_kit/src/design_system/design_system.dart';
+import 'package:expressive_kit/src/fluent/fluent.dart';
 import 'package:expressive_kit/src/widgets/widgets.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
@@ -17,6 +19,7 @@ class ExpressiveSplitButton extends StatelessWidget {
       icon: HugeIcons.strokeRoundedArrowDown01,
     ),
     this.borderRadius,
+    this.designSystem = ExpressiveDesignSystem.auto,
     super.key,
   });
 
@@ -28,9 +31,24 @@ class ExpressiveSplitButton extends StatelessWidget {
   final Widget? leadingIcon;
   final Widget trailingIcon;
   final BorderRadius? borderRadius;
+  final ExpressiveDesignSystem designSystem;
 
   @override
   Widget build(BuildContext context) {
+    if (resolveDesignSystem(context, designSystem) ==
+        ExpressiveDesignSystem.fluent) {
+      return FluentSplitButton(
+        label: label,
+        onPressed: onPressed,
+        onTrailingPressed: onTrailingPressed,
+        variant: variant,
+        size: size,
+        leadingIcon: leadingIcon,
+        trailingIcon: trailingIcon,
+        borderRadius: borderRadius,
+      );
+    }
+
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final isEnabled = onPressed != null || onTrailingPressed != null;

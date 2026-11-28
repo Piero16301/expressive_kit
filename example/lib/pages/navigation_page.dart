@@ -5,8 +5,13 @@ import 'package:material_ui/material_ui.dart';
 import '../widgets/section_header.dart';
 
 class NavigationPage extends StatelessWidget {
-  const NavigationPage({required this.onShowFeedback, super.key});
+  const NavigationPage({
+    required this.designSystem,
+    required this.onShowFeedback,
+    super.key,
+  });
 
+  final ExpressiveDesignSystem designSystem;
   final ValueChanged<String> onShowFeedback;
 
   @override
@@ -29,18 +34,21 @@ class NavigationPage extends StatelessWidget {
               icon: const HugeIcon(icon: HugeIcons.strokeRoundedAdd01),
               size: ExpressiveFabSize.small,
               tooltip: 'Small FAB (44dp)',
+              designSystem: designSystem,
               onPressed: () => onShowFeedback('Small FAB pressed'),
             ),
             ExpressiveFab(
               icon: const HugeIcon(icon: HugeIcons.strokeRoundedEdit02),
               size: ExpressiveFabSize.regular,
               tooltip: 'Regular FAB (56dp)',
+              designSystem: designSystem,
               onPressed: () => onShowFeedback('Regular FAB pressed'),
             ),
             ExpressiveFab(
               icon: const HugeIcon(icon: HugeIcons.strokeRoundedPaintBrush01),
               size: ExpressiveFabSize.large,
               tooltip: 'Large FAB (80dp)',
+              designSystem: designSystem,
               onPressed: () => onShowFeedback('Large FAB pressed'),
             ),
           ],
@@ -49,6 +57,7 @@ class NavigationPage extends StatelessWidget {
         ExpressiveExtendedFab(
           icon: const HugeIcon(icon: HugeIcons.strokeRoundedTaskAdd01),
           label: 'New Expressive Task',
+          designSystem: designSystem,
           onPressed: () => onShowFeedback('Extended FAB pressed'),
         ),
         const SizedBox(height: 24),
@@ -57,9 +66,10 @@ class NavigationPage extends StatelessWidget {
           subtitle: 'Quick action speed dial menu animated with spring bounce physics.',
         ),
         const SizedBox(height: 8),
-        const ExpressiveCard(
+        ExpressiveCard(
           margin: EdgeInsets.zero,
-          child: Row(
+          designSystem: designSystem,
+          child: const Row(
             children: [
               HugeIcon(icon: HugeIcons.strokeRoundedCursorPointer01, size: 28),
               SizedBox(width: 12),
@@ -78,9 +88,10 @@ class NavigationPage extends StatelessWidget {
           subtitle: 'Pill indicator animated with spring bounce, badges, and tonal elevation.',
         ),
         const SizedBox(height: 8),
-        const ExpressiveCard(
+        ExpressiveCard(
           margin: EdgeInsets.zero,
-          child: Row(
+          designSystem: designSystem,
+          child: const Row(
             children: [
               HugeIcon(icon: HugeIcons.strokeRoundedLayers01, size: 28),
               SizedBox(width: 12),
@@ -101,6 +112,7 @@ class NavigationPage extends StatelessWidget {
         const SizedBox(height: 8),
         ExpressiveCard(
           margin: EdgeInsets.zero,
+          designSystem: designSystem,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -117,17 +129,20 @@ class NavigationPage extends StatelessWidget {
               ExpressiveButton(
                 label: 'View Large TopAppBar Demo',
                 variant: ExpressiveButtonVariant.tonal,
+                designSystem: designSystem,
                 onPressed: () {
                   Navigator.of(context).push(
                     MaterialPageRoute(
                       builder: (context) => Scaffold(
                         appBar: ExpressiveTopAppBar.large(
                           titleText: 'Large TopAppBar',
+                          designSystem: designSystem,
                           actions: [
                             ExpressiveIconButton.circle(
                               icon: const HugeIcon(
                                 icon: HugeIcons.strokeRoundedInformationCircle,
                               ),
+                              designSystem: designSystem,
                               onPressed: () => onShowFeedback('Info modal'),
                             ),
                           ],

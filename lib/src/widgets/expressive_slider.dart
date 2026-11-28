@@ -1,3 +1,5 @@
+import 'package:expressive_kit/src/design_system/design_system.dart';
+import 'package:expressive_kit/src/fluent/fluent.dart';
 import 'package:expressive_kit/src/widgets/widgets.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
@@ -25,6 +27,7 @@ class ExpressiveSlider extends StatefulWidget {
     this.trackHeight = 18.0,
     this.thumbWidth = 16.0,
     this.thumbHeight = 36.0,
+    this.designSystem = ExpressiveDesignSystem.auto,
     super.key,
   }) : assert(min <= max, 'min must be less than or equal to max'),
        assert(
@@ -54,6 +57,7 @@ class ExpressiveSlider extends StatefulWidget {
   final double trackHeight;
   final double thumbWidth;
   final double thumbHeight;
+  final ExpressiveDesignSystem designSystem;
 
   @override
   State<ExpressiveSlider> createState() => _ExpressiveSliderState();
@@ -142,6 +146,29 @@ class _ExpressiveSliderState extends State<ExpressiveSlider> {
 
   @override
   Widget build(BuildContext context) {
+    if (resolveDesignSystem(context, widget.designSystem) ==
+        ExpressiveDesignSystem.fluent) {
+      return FluentSlider(
+        value: widget.value,
+        onChanged: widget.onChanged,
+        onChangeStart: widget.onChangeStart,
+        onChangeEnd: widget.onChangeEnd,
+        min: widget.min,
+        max: widget.max,
+        divisions: widget.divisions,
+        step: widget.step,
+        title: widget.title,
+        subtitle: widget.subtitle,
+        showSteppers: widget.showSteppers,
+        activeColor: widget.activeColor,
+        inactiveColor: widget.inactiveColor,
+        thumbColor: widget.thumbColor,
+        trackHeight: widget.trackHeight,
+        thumbWidth: widget.thumbWidth,
+        thumbHeight: widget.thumbHeight,
+      );
+    }
+
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final isEnabled = widget.onChanged != null;

@@ -1,3 +1,5 @@
+import 'package:expressive_kit/src/design_system/design_system.dart';
+import 'package:expressive_kit/src/fluent/fluent.dart';
 import 'package:expressive_kit/src/widgets/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -29,6 +31,7 @@ class ExpressiveFab extends StatelessWidget {
     this.foregroundColor,
     this.elevation = 3,
     this.tooltip,
+    this.designSystem = ExpressiveDesignSystem.auto,
     super.key,
   });
 
@@ -39,9 +42,23 @@ class ExpressiveFab extends StatelessWidget {
   final Color? foregroundColor;
   final double elevation;
   final String? tooltip;
+  final ExpressiveDesignSystem designSystem;
 
   @override
   Widget build(BuildContext context) {
+    if (resolveDesignSystem(context, designSystem) ==
+        ExpressiveDesignSystem.fluent) {
+      return FluentFab(
+        icon: icon,
+        onPressed: onPressed,
+        size: size,
+        backgroundColor: backgroundColor,
+        foregroundColor: foregroundColor,
+        elevation: elevation,
+        tooltip: tooltip,
+      );
+    }
+
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final isEnabled = onPressed != null;
@@ -108,6 +125,7 @@ class ExpressiveExtendedFab extends StatelessWidget {
     this.foregroundColor,
     this.elevation = 3,
     this.tooltip,
+    this.designSystem = ExpressiveDesignSystem.auto,
     super.key,
   });
 
@@ -119,9 +137,24 @@ class ExpressiveExtendedFab extends StatelessWidget {
   final Color? foregroundColor;
   final double elevation;
   final String? tooltip;
+  final ExpressiveDesignSystem designSystem;
 
   @override
   Widget build(BuildContext context) {
+    if (resolveDesignSystem(context, designSystem) ==
+        ExpressiveDesignSystem.fluent) {
+      return FluentExtendedFab(
+        label: label,
+        icon: icon,
+        onPressed: onPressed,
+        height: height,
+        backgroundColor: backgroundColor,
+        foregroundColor: foregroundColor,
+        elevation: elevation,
+        tooltip: tooltip,
+      );
+    }
+
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final isEnabled = onPressed != null;

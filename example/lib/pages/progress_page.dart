@@ -5,8 +5,13 @@ import 'package:material_ui/material_ui.dart';
 import '../widgets/section_header.dart';
 
 class ProgressPage extends StatefulWidget {
-  const ProgressPage({required this.onShowFeedback, super.key});
+  const ProgressPage({
+    required this.designSystem,
+    required this.onShowFeedback,
+    super.key,
+  });
 
+  final ExpressiveDesignSystem designSystem;
   final ValueChanged<String> onShowFeedback;
 
   @override
@@ -57,11 +62,13 @@ class _ProgressPageState extends State<ProgressPage> {
                             padding: const EdgeInsets.symmetric(horizontal: 16),
                             child: ExpressiveLinearProgressIndicator(
                               value: _sliderVal / 100,
+                              designSystem: widget.designSystem,
                             ),
                           ),
                           const SizedBox(height: 36),
                           ExpressiveCircularProgressIndicator(
                             value: _sliderVal / 100,
+                            designSystem: widget.designSystem,
                           ),
                           const SizedBox(height: 28),
                           Container(
@@ -94,12 +101,16 @@ class _ProgressPageState extends State<ProgressPage> {
                     Expanded(
                       child: Column(
                         children: [
-                          const Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 16),
-                            child: ExpressiveLinearProgressIndicator(),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            child: ExpressiveLinearProgressIndicator(
+                              designSystem: widget.designSystem,
+                            ),
                           ),
                           const SizedBox(height: 36),
-                          const ExpressiveCircularProgressIndicator(),
+                          ExpressiveCircularProgressIndicator(
+                            designSystem: widget.designSystem,
+                          ),
                           const SizedBox(height: 28),
                           Container(
                             width: 28,
@@ -169,8 +180,9 @@ class _ProgressPageState extends State<ProgressPage> {
           scale: _scaleBouncy,
           curve: ExpressiveMotion.springBouncy,
           color: const Color(0xFF1E88E5),
+          designSystem: widget.designSystem,
           onTap: () async {
-            setState(() => _scaleBouncy = 0.85);
+            setState(() => _scaleBouncy = 0.96);
             await Future.delayed(ExpressiveMotion.durationShort);
             if (mounted) setState(() => _scaleBouncy = 1.0);
           },
@@ -182,8 +194,9 @@ class _ProgressPageState extends State<ProgressPage> {
           scale: _scaleGentle,
           curve: ExpressiveMotion.springGentle,
           color: const Color(0xFF7B1FA2),
+          designSystem: widget.designSystem,
           onTap: () async {
-            setState(() => _scaleGentle = 0.85);
+            setState(() => _scaleGentle = 0.96);
             await Future.delayed(ExpressiveMotion.durationShort);
             if (mounted) setState(() => _scaleGentle = 1.0);
           },
@@ -195,14 +208,16 @@ class _ProgressPageState extends State<ProgressPage> {
           scale: _scaleSnappy,
           curve: ExpressiveMotion.emphasized,
           color: const Color(0xFF00897B),
+          designSystem: widget.designSystem,
           onTap: () async {
-            setState(() => _scaleSnappy = 0.85);
+            setState(() => _scaleSnappy = 0.96);
             await Future.delayed(ExpressiveMotion.durationShort);
             if (mounted) setState(() => _scaleSnappy = 1.0);
           },
         ),
         const SizedBox(height: 16),
         ExpressivePressable(
+          designSystem: widget.designSystem,
           onTap: () => widget.onShowFeedback(
             'ExpressivePressable pressed with tactile feedback',
           ),
@@ -210,7 +225,12 @@ class _ProgressPageState extends State<ProgressPage> {
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
             decoration: BoxDecoration(
               color: Theme.of(context).colorScheme.primaryContainer,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(
+                resolveDesignSystem(context, widget.designSystem) ==
+                        ExpressiveDesignSystem.fluent
+                    ? 4
+                    : 16,
+              ),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -244,6 +264,7 @@ class _MotionCard extends StatelessWidget {
     required this.scale,
     required this.curve,
     required this.color,
+    required this.designSystem,
     required this.onTap,
   });
 
@@ -252,21 +273,26 @@ class _MotionCard extends StatelessWidget {
   final double scale;
   final Curve curve;
   final Color color;
+  final ExpressiveDesignSystem designSystem;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
+    final isFluent =
+        resolveDesignSystem(context, designSystem) ==
+        ExpressiveDesignSystem.fluent;
+
     return GestureDetector(
       onTap: onTap,
       child: AnimatedScale(
         scale: scale,
-        duration: ExpressiveMotion.durationShort,
+        duration: ExpressiveMotion.durationMedium,
         curve: curve,
         child: Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             color: color.withValues(alpha: 0.12),
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(isFluent ? 4 : 20),
             border: Border.all(color: color.withValues(alpha: 0.3)),
           ),
           child: Row(

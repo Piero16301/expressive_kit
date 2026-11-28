@@ -1,9 +1,11 @@
+import 'package:expressive_kit/src/design_system/design_system.dart';
+import 'package:expressive_kit/src/fluent/fluent.dart';
 import 'package:expressive_kit/src/widgets/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Muestra un [ExpressiveAlertDialog] con estilos Material 3 Expressive
 /// (esquinas de 28dp, ancho adaptable para móvil/web/escritorio y botones
-/// [ExpressiveButton]).
+/// [ExpressiveButton]) o Microsoft Fluent 2 según [designSystem].
 Future<T?> showExpressiveAlertDialog<T>({
   required BuildContext context,
   required String title,
@@ -25,7 +27,34 @@ Future<T?> showExpressiveAlertDialog<T>({
   BorderRadius? borderRadius,
   bool barrierDismissible = true,
   bool useRootNavigator = true,
+  ExpressiveDesignSystem designSystem = ExpressiveDesignSystem.auto,
 }) {
+  if (resolveDesignSystem(context, designSystem) ==
+      ExpressiveDesignSystem.fluent) {
+    return showFluentAlertDialog<T>(
+      context: context,
+      title: title,
+      content: content,
+      child: child,
+      icon: icon,
+      onConfirm: onConfirm,
+      onCancel: onCancel,
+      confirmLabel: confirmLabel,
+      cancelLabel: cancelLabel,
+      showCancelButton: showCancelButton,
+      isForm: isForm,
+      isDestructive: isDestructive,
+      isConfirmLoading: isConfirmLoading,
+      confirmVariant: confirmVariant,
+      cancelVariant: cancelVariant,
+      maxWidth: maxWidth,
+      backgroundColor: backgroundColor,
+      borderRadius: borderRadius,
+      barrierDismissible: barrierDismissible,
+      useRootNavigator: useRootNavigator,
+    );
+  }
+
   return showDialog<T>(
     context: context,
     barrierDismissible: barrierDismissible,
@@ -47,6 +76,8 @@ Future<T?> showExpressiveAlertDialog<T>({
       maxWidth: maxWidth,
       backgroundColor: backgroundColor,
       borderRadius: borderRadius,
+      designSystem: designSystem,
+      child: child,
     ),
   );
 }
@@ -76,6 +107,7 @@ class ExpressiveAlertDialog extends StatelessWidget {
     this.maxWidth,
     this.backgroundColor,
     this.borderRadius,
+    this.designSystem = ExpressiveDesignSystem.auto,
     super.key,
   });
 
@@ -137,8 +169,34 @@ class ExpressiveAlertDialog extends StatelessWidget {
   /// Radio de esquinas personalizado. Por defecto `28dp`.
   final BorderRadius? borderRadius;
 
+  /// Sistema de diseño a utilizar. Por defecto detecta el SO automáticamente.
+  final ExpressiveDesignSystem designSystem;
+
   @override
   Widget build(BuildContext context) {
+    if (resolveDesignSystem(context, designSystem) ==
+        ExpressiveDesignSystem.fluent) {
+      return FluentAlertDialog(
+        title: title,
+        content: content,
+        icon: icon,
+        onConfirm: onConfirm,
+        onCancel: onCancel,
+        confirmLabel: confirmLabel,
+        cancelLabel: cancelLabel,
+        showCancelButton: showCancelButton,
+        isForm: isForm,
+        isDestructive: isDestructive,
+        isConfirmLoading: isConfirmLoading,
+        confirmVariant: confirmVariant,
+        cancelVariant: cancelVariant,
+        maxWidth: maxWidth,
+        backgroundColor: backgroundColor,
+        borderRadius: borderRadius,
+        child: child,
+      );
+    }
+
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final l10n = MaterialLocalizations.of(context);

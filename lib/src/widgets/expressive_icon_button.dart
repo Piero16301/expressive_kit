@@ -1,3 +1,5 @@
+import 'package:expressive_kit/src/design_system/design_system.dart';
+import 'package:expressive_kit/src/fluent/fluent.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Formas para [ExpressiveIconButton].
@@ -36,6 +38,7 @@ class ExpressiveIconButton extends StatelessWidget {
     this.tooltip,
     this.badgeText,
     this.showBadgeDot = false,
+    this.designSystem = ExpressiveDesignSystem.auto,
     super.key,
   });
 
@@ -49,6 +52,7 @@ class ExpressiveIconButton extends StatelessWidget {
     this.tooltip,
     this.badgeText,
     this.showBadgeDot = false,
+    this.designSystem = ExpressiveDesignSystem.auto,
     super.key,
   }) : shape = ExpressiveIconButtonShape.circle;
 
@@ -62,6 +66,7 @@ class ExpressiveIconButton extends StatelessWidget {
     this.tooltip,
     this.badgeText,
     this.showBadgeDot = false,
+    this.designSystem = ExpressiveDesignSystem.auto,
     super.key,
   }) : shape = ExpressiveIconButtonShape.squircle;
 
@@ -75,9 +80,26 @@ class ExpressiveIconButton extends StatelessWidget {
   final String? tooltip;
   final String? badgeText;
   final bool showBadgeDot;
+  final ExpressiveDesignSystem designSystem;
 
   @override
   Widget build(BuildContext context) {
+    if (resolveDesignSystem(context, designSystem) ==
+        ExpressiveDesignSystem.fluent) {
+      return FluentIconButton(
+        icon: icon,
+        onPressed: onPressed,
+        shape: shape,
+        variant: variant,
+        size: size,
+        backgroundColor: backgroundColor,
+        foregroundColor: foregroundColor,
+        tooltip: tooltip,
+        badgeText: badgeText,
+        showBadgeDot: showBadgeDot,
+      );
+    }
+
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final isEnabled = onPressed != null;

@@ -8,12 +8,14 @@ class FontsPage extends StatefulWidget {
   const FontsPage({
     required this.selectedFont,
     required this.onFontChanged,
+    required this.designSystem,
     required this.onShowFeedback,
     super.key,
   });
 
   final String selectedFont;
   final ValueChanged<String> onFontChanged;
+  final ExpressiveDesignSystem designSystem;
   final ValueChanged<String> onShowFeedback;
 
   @override
@@ -385,6 +387,7 @@ class _FontsPageState extends State<FontsPage> {
                   alignment: Alignment.centerRight,
                   child: ExpressiveButton(
                     label: isSelected ? 'Active App Font' : 'Apply to Gallery',
+                    designSystem: widget.designSystem,
                     icon: HugeIcon(
                       icon: isSelected
                           ? HugeIcons.strokeRoundedCheckmarkBadge01

@@ -1,3 +1,5 @@
+import 'package:expressive_kit/src/design_system/design_system.dart';
+import 'package:expressive_kit/src/fluent/fluent.dart';
 import 'package:expressive_kit/src/l10n/generated/expressive_localizations.dart';
 import 'package:expressive_kit/src/l10n/generated/expressive_localizations_en.dart';
 import 'package:expressive_kit/src/widgets/widgets.dart';
@@ -83,6 +85,7 @@ class ExpressiveTextFormField extends FormField<String> {
     this.onEditingComplete,
     this.onTap,
     this.onTapOutside,
+    this.designSystem = ExpressiveDesignSystem.auto,
     super.onSaved,
     super.validator,
     super.enabled = true,
@@ -165,6 +168,7 @@ class ExpressiveTextFormField extends FormField<String> {
     VoidCallback? onEditingComplete,
     GestureTapCallback? onTap,
     TapRegionCallback? onTapOutside,
+    ExpressiveDesignSystem designSystem = ExpressiveDesignSystem.auto,
     FormFieldSetter<String>? onSaved,
     FormFieldValidator<String>? validator,
     bool enabled = true,
@@ -229,6 +233,7 @@ class ExpressiveTextFormField extends FormField<String> {
          onEditingComplete: onEditingComplete,
          onTap: onTap,
          onTapOutside: onTapOutside,
+         designSystem: designSystem,
          onSaved: onSaved,
          validator: validator,
          enabled: enabled,
@@ -295,6 +300,7 @@ class ExpressiveTextFormField extends FormField<String> {
     VoidCallback? onEditingComplete,
     GestureTapCallback? onTap,
     TapRegionCallback? onTapOutside,
+    ExpressiveDesignSystem designSystem = ExpressiveDesignSystem.auto,
     FormFieldSetter<String>? onSaved,
     FormFieldValidator<String>? validator,
     bool enabled = true,
@@ -359,6 +365,7 @@ class ExpressiveTextFormField extends FormField<String> {
          onEditingComplete: onEditingComplete,
          onTap: onTap,
          onTapOutside: onTapOutside,
+         designSystem: designSystem,
          onSaved: onSaved,
          validator: validator,
          enabled: enabled,
@@ -425,6 +432,7 @@ class ExpressiveTextFormField extends FormField<String> {
     VoidCallback? onEditingComplete,
     GestureTapCallback? onTap,
     TapRegionCallback? onTapOutside,
+    ExpressiveDesignSystem designSystem = ExpressiveDesignSystem.auto,
     FormFieldSetter<String>? onSaved,
     FormFieldValidator<String>? validator,
     bool enabled = true,
@@ -489,6 +497,7 @@ class ExpressiveTextFormField extends FormField<String> {
          onEditingComplete: onEditingComplete,
          onTap: onTap,
          onTapOutside: onTapOutside,
+         designSystem: designSystem,
          onSaved: onSaved,
          validator: validator,
          enabled: enabled,
@@ -553,6 +562,7 @@ class ExpressiveTextFormField extends FormField<String> {
   final VoidCallback? onEditingComplete;
   final GestureTapCallback? onTap;
   final TapRegionCallback? onTapOutside;
+  final ExpressiveDesignSystem designSystem;
 
   @override
   FormFieldState<String> createState() => _ExpressiveTextFormFieldState();
@@ -673,6 +683,74 @@ class _ExpressiveTextFormFieldState extends FormFieldState<String> {
   }
 
   Widget _buildField(BuildContext context) {
+    if (resolveDesignSystem(context, _widget.designSystem) ==
+        ExpressiveDesignSystem.fluent) {
+      return buildFluentTextFormField(
+        context: context,
+        controller: _effectiveController,
+        focusNode: _effectiveFocusNode,
+        isFocused: _isFocused,
+        obscureText: _obscureText,
+        enabled: _widget.enabled,
+        variant: _widget.variant,
+        fieldState: this,
+        onClear: _handleClear,
+        onTogglePassword: _togglePasswordVisibility,
+        labelText: _widget.labelText,
+        hintText: _widget.hintText,
+        helperText: _widget.helperText,
+        errorText: _widget.errorText,
+        prefixText: _widget.prefixText,
+        suffixText: _widget.suffixText,
+        counterText: _widget.counterText,
+        prefixIcon: _widget.prefixIcon,
+        suffixIcon: _widget.suffixIcon,
+        floatingLabelBehavior: _widget.floatingLabelBehavior,
+        borderRadius: _widget.borderRadius,
+        focusedBorderRadius: _widget.focusedBorderRadius,
+        backgroundColor: _widget.backgroundColor,
+        focusedBackgroundColor: _widget.focusedBackgroundColor,
+        borderColor: _widget.borderColor,
+        focusedBorderColor: _widget.focusedBorderColor,
+        errorColor: _widget.errorColor,
+        contentPadding: _widget.contentPadding,
+        margin: _widget.margin,
+        isDense: _widget.isDense,
+        showClearButton: _widget.showClearButton,
+        showPasswordToggle: _widget.showPasswordToggle,
+        style: _widget.style,
+        labelStyle: _widget.labelStyle,
+        hintStyle: _widget.hintStyle,
+        helperStyle: _widget.helperStyle,
+        errorStyle: _widget.errorStyle,
+        keyboardType: _widget.keyboardType,
+        textInputAction: _widget.textInputAction,
+        textCapitalization: _widget.textCapitalization,
+        textAlign: _widget.textAlign,
+        textDirection: _widget.textDirection,
+        autofocus: _widget.autofocus,
+        readOnly: _widget.readOnly,
+        widgetObscureText: _widget.obscureText,
+        obscuringCharacter: _widget.obscuringCharacter,
+        autocorrect: _widget.autocorrect,
+        enableSuggestions: _widget.enableSuggestions,
+        maxLines: _widget.maxLines,
+        minLines: _widget.minLines,
+        expands: _widget.expands,
+        maxLength: _widget.maxLength,
+        maxLengthEnforcement: _widget.maxLengthEnforcement,
+        inputFormatters: _widget.inputFormatters,
+        autofillHints: _widget.autofillHints,
+        enableInteractiveSelection: _widget.enableInteractiveSelection,
+        scrollPadding: _widget.scrollPadding,
+        onChanged: _widget.onChanged,
+        onFieldSubmitted: _widget.onFieldSubmitted,
+        onEditingComplete: _widget.onEditingComplete,
+        onTap: _widget.onTap,
+        onTapOutside: _widget.onTapOutside,
+      );
+    }
+
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final expressiveL10n =

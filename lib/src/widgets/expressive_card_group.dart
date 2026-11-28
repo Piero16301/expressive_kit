@@ -1,3 +1,5 @@
+import 'package:expressive_kit/src/design_system/design_system.dart';
+import 'package:expressive_kit/src/fluent/fluent.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Contenedor individual redondeado de Material 3 Expressive.
@@ -9,6 +11,7 @@ class ExpressiveCard extends StatelessWidget {
     this.padding = const EdgeInsets.all(16),
     this.margin = const EdgeInsets.symmetric(horizontal: 16),
     this.onTap,
+    this.designSystem = ExpressiveDesignSystem.auto,
     super.key,
   });
 
@@ -18,9 +21,22 @@ class ExpressiveCard extends StatelessWidget {
   final EdgeInsetsGeometry padding;
   final EdgeInsetsGeometry margin;
   final VoidCallback? onTap;
+  final ExpressiveDesignSystem designSystem;
 
   @override
   Widget build(BuildContext context) {
+    if (resolveDesignSystem(context, designSystem) ==
+        ExpressiveDesignSystem.fluent) {
+      return FluentCard(
+        backgroundColor: backgroundColor,
+        borderRadius: borderRadius,
+        padding: padding,
+        margin: margin,
+        onTap: onTap,
+        child: child,
+      );
+    }
+
     final colorScheme = Theme.of(context).colorScheme;
     final radius = borderRadius ?? BorderRadius.circular(24);
     final bg = backgroundColor ?? colorScheme.surfaceContainer;
@@ -59,6 +75,7 @@ class ExpressiveCardGroup extends StatelessWidget {
     this.showDividers = true,
     this.dividerIndent = 16,
     this.dividerEndIndent = 16,
+    this.designSystem = ExpressiveDesignSystem.auto,
     super.key,
   });
 
@@ -71,9 +88,25 @@ class ExpressiveCardGroup extends StatelessWidget {
   final bool showDividers;
   final double dividerIndent;
   final double dividerEndIndent;
+  final ExpressiveDesignSystem designSystem;
 
   @override
   Widget build(BuildContext context) {
+    if (resolveDesignSystem(context, designSystem) ==
+        ExpressiveDesignSystem.fluent) {
+      return FluentCardGroup(
+        title: title,
+        backgroundColor: backgroundColor,
+        borderRadius: borderRadius,
+        margin: margin,
+        titlePadding: titlePadding,
+        showDividers: showDividers,
+        dividerIndent: dividerIndent,
+        dividerEndIndent: dividerEndIndent,
+        children: children,
+      );
+    }
+
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final radius = borderRadius ?? BorderRadius.circular(24);

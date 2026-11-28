@@ -1,3 +1,5 @@
+import 'package:expressive_kit/src/design_system/design_system.dart';
+import 'package:expressive_kit/src/fluent/fluent.dart';
 import 'package:expressive_kit/src/widgets/widgets.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
@@ -29,6 +31,7 @@ class ExpressiveFabMenu extends StatefulWidget {
     this.backgroundColor,
     this.foregroundColor,
     this.overlayColor,
+    this.designSystem = ExpressiveDesignSystem.auto,
     super.key,
   });
 
@@ -38,6 +41,7 @@ class ExpressiveFabMenu extends StatefulWidget {
   final Color? backgroundColor;
   final Color? foregroundColor;
   final Color? overlayColor;
+  final ExpressiveDesignSystem designSystem;
 
   @override
   State<ExpressiveFabMenu> createState() => _ExpressiveFabMenuState();
@@ -84,6 +88,18 @@ class _ExpressiveFabMenuState extends State<ExpressiveFabMenu>
 
   @override
   Widget build(BuildContext context) {
+    if (resolveDesignSystem(context, widget.designSystem) ==
+        ExpressiveDesignSystem.fluent) {
+      return FluentFabMenu(
+        items: widget.items,
+        mainIcon: widget.mainIcon,
+        closeIcon: widget.closeIcon,
+        backgroundColor: widget.backgroundColor,
+        foregroundColor: widget.foregroundColor,
+        overlayColor: widget.overlayColor,
+      );
+    }
+
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
 

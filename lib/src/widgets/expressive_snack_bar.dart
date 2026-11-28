@@ -1,3 +1,5 @@
+import 'package:expressive_kit/src/design_system/design_system.dart';
+import 'package:expressive_kit/src/fluent/fluent.dart';
 import 'package:expressive_kit/src/widgets/widgets.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
@@ -5,8 +7,8 @@ import 'package:material_ui/material_ui.dart';
 /// Variantes semánticas de color e icono para [ExpressiveSnackBar].
 enum ExpressiveSnackBarType { neutral, info, success, warning, error }
 
-/// Muestra un [SnackBar] estilizado con Material 3 Expressive adaptable a
-/// móvil (ancho completo con márgenes) y web/escritorio (ancho máximo acotado).
+/// Muestra un [SnackBar] estilizado con Material 3 Expressive o Microsoft
+/// Fluent 2 según [designSystem].
 ScaffoldFeatureController<SnackBar, SnackBarClosedReason>
 showExpressiveSnackBar({
   required BuildContext context,
@@ -24,6 +26,7 @@ showExpressiveSnackBar({
   Color? foregroundColor,
   BorderRadius? borderRadius,
   bool replaceCurrent = true,
+  ExpressiveDesignSystem designSystem = ExpressiveDesignSystem.auto,
 }) {
   final messenger = ScaffoldMessenger.of(context);
   if (replaceCurrent) {
@@ -46,15 +49,12 @@ showExpressiveSnackBar({
       backgroundColor: backgroundColor,
       foregroundColor: foregroundColor,
       borderRadius: borderRadius,
+      designSystem: designSystem,
     ),
   );
 }
 
-/// Constructor de [SnackBar] con diseño Material 3 Expressive.
-///
-/// Usa esquinas redondeadas de `20dp`, comportamiento flotante responsivo
-/// (márgenes en pantallas móviles y ancho acotado [maxWidth] en web/escritorio),
-/// paletas tonales por [ExpressiveSnackBarType] e iconos `HugeIcons`.
+/// Constructor de [SnackBar] con diseño Material 3 Expressive o Fluent 2.
 abstract final class ExpressiveSnackBar {
   /// Construye un [SnackBar] listo para pasarse a `ScaffoldMessenger`.
   static SnackBar build({
@@ -72,7 +72,28 @@ abstract final class ExpressiveSnackBar {
     Color? backgroundColor,
     Color? foregroundColor,
     BorderRadius? borderRadius,
+    ExpressiveDesignSystem designSystem = ExpressiveDesignSystem.auto,
   }) {
+    if (resolveDesignSystem(context, designSystem) ==
+        ExpressiveDesignSystem.fluent) {
+      return FluentSnackBar.build(
+        context: context,
+        message: message,
+        title: title,
+        type: type,
+        icon: icon,
+        showIcon: showIcon,
+        actionLabel: actionLabel,
+        onAction: onAction,
+        showCloseIcon: showCloseIcon,
+        duration: duration,
+        maxWidth: maxWidth,
+        backgroundColor: backgroundColor,
+        foregroundColor: foregroundColor,
+        borderRadius: borderRadius,
+      );
+    }
+
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final isWideScreen = MediaQuery.sizeOf(context).width >= 600;

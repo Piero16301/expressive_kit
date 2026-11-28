@@ -1,3 +1,5 @@
+import 'package:expressive_kit/src/design_system/design_system.dart';
+import 'package:expressive_kit/src/fluent/fluent.dart';
 import 'package:expressive_kit/src/widgets/widgets.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
@@ -16,6 +18,7 @@ class ExpressiveSwitch extends StatefulWidget {
     this.activeThumbColor,
     this.inactiveThumbColor,
     this.showIcons = true,
+    this.designSystem = ExpressiveDesignSystem.auto,
     super.key,
   });
 
@@ -28,6 +31,7 @@ class ExpressiveSwitch extends StatefulWidget {
   final Color? activeThumbColor;
   final Color? inactiveThumbColor;
   final bool showIcons;
+  final ExpressiveDesignSystem designSystem;
 
   @override
   State<ExpressiveSwitch> createState() => _ExpressiveSwitchState();
@@ -84,6 +88,21 @@ class _ExpressiveSwitchState extends State<ExpressiveSwitch>
 
   @override
   Widget build(BuildContext context) {
+    if (resolveDesignSystem(context, widget.designSystem) ==
+        ExpressiveDesignSystem.fluent) {
+      return FluentSwitch(
+        value: widget.value,
+        onChanged: widget.onChanged,
+        activeThumbIcon: widget.activeThumbIcon,
+        inactiveThumbIcon: widget.inactiveThumbIcon,
+        activeTrackColor: widget.activeTrackColor,
+        inactiveTrackColor: widget.inactiveTrackColor,
+        activeThumbColor: widget.activeThumbColor,
+        inactiveThumbColor: widget.inactiveThumbColor,
+        showIcons: widget.showIcons,
+      );
+    }
+
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final isEnabled = widget.onChanged != null;

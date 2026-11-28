@@ -1,7 +1,9 @@
+import 'package:expressive_kit/src/design_system/design_system.dart';
+import 'package:expressive_kit/src/fluent/fluent.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Muestra una hoja modal inferior de Material 3 Expressive (28dp) con barra
-/// de arrastre, título opcional, altura máxima controlada y scroll automático.
+/// Muestra una hoja modal inferior de Material 3 Expressive (28dp) o
+/// Microsoft Fluent 2 según [designSystem].
 Future<T?> showExpressiveModalBottomSheet<T>({
   required BuildContext context,
   String? title,
@@ -11,7 +13,22 @@ Future<T?> showExpressiveModalBottomSheet<T>({
   double maxHeightFraction = 0.65,
   Color? backgroundColor,
   EdgeInsetsGeometry padding = const EdgeInsets.symmetric(vertical: 20),
+  ExpressiveDesignSystem designSystem = ExpressiveDesignSystem.auto,
 }) {
+  if (resolveDesignSystem(context, designSystem) ==
+      ExpressiveDesignSystem.fluent) {
+    return showFluentModalBottomSheet<T>(
+      context: context,
+      title: title,
+      itemsBuilder: itemsBuilder,
+      builder: builder,
+      showDragHandle: showDragHandle,
+      maxHeightFraction: maxHeightFraction,
+      backgroundColor: backgroundColor,
+      padding: padding,
+    );
+  }
+
   assert(
     itemsBuilder != null || builder != null,
     'Must provide either itemsBuilder or builder.',

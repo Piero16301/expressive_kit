@@ -1,3 +1,5 @@
+import 'package:expressive_kit/src/design_system/design_system.dart';
+import 'package:expressive_kit/src/fluent/fluent.dart';
 import 'package:expressive_kit/src/widgets/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -26,6 +28,7 @@ class ExpressiveButtonGroup<T> extends StatelessWidget {
     this.backgroundColor,
     this.selectedColor,
     this.isExpanded = true,
+    this.designSystem = ExpressiveDesignSystem.auto,
     super.key,
   });
 
@@ -37,9 +40,24 @@ class ExpressiveButtonGroup<T> extends StatelessWidget {
   final Color? backgroundColor;
   final Color? selectedColor;
   final bool isExpanded;
+  final ExpressiveDesignSystem designSystem;
 
   @override
   Widget build(BuildContext context) {
+    if (resolveDesignSystem(context, designSystem) ==
+        ExpressiveDesignSystem.fluent) {
+      return FluentButtonGroup<T>(
+        items: items,
+        selectedValue: selectedValue,
+        onSelected: onSelected,
+        height: height,
+        borderRadius: borderRadius,
+        backgroundColor: backgroundColor,
+        selectedColor: selectedColor,
+        isExpanded: isExpanded,
+      );
+    }
+
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final radius = borderRadius ?? BorderRadius.circular(height / 2);

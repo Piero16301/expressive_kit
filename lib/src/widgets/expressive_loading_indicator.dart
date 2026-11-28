@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 
+import 'package:expressive_kit/src/design_system/design_system.dart';
+import 'package:expressive_kit/src/fluent/fluent.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Material 3 Expressive linear progress indicator with a wavy active line
@@ -25,6 +27,7 @@ class ExpressiveLinearProgressIndicator extends StatefulWidget {
     this.wavelength = 22,
     this.amplitude = 2.0,
     this.borderRadius,
+    this.designSystem = ExpressiveDesignSystem.auto,
     super.key,
   });
 
@@ -57,6 +60,9 @@ class ExpressiveLinearProgressIndicator extends StatefulWidget {
 
   /// Optional border radius to clip the container.
   final BorderRadius? borderRadius;
+
+  /// Sistema de diseño a utilizar. Por defecto detecta el SO automáticamente.
+  final ExpressiveDesignSystem designSystem;
 
   @override
   State<ExpressiveLinearProgressIndicator> createState() =>
@@ -98,6 +104,22 @@ class _ExpressiveLinearProgressIndicatorState
 
   @override
   Widget build(BuildContext context) {
+    if (resolveDesignSystem(context, widget.designSystem) ==
+        ExpressiveDesignSystem.fluent) {
+      return FluentLinearProgressIndicator(
+        value: widget.value,
+        width: widget.width,
+        height: widget.height,
+        strokeWidth: widget.strokeWidth,
+        color: widget.color,
+        backgroundColor: widget.backgroundColor,
+        stopDotColor: widget.stopDotColor,
+        wavelength: widget.wavelength,
+        amplitude: widget.amplitude,
+        borderRadius: widget.borderRadius,
+      );
+    }
+
     final colorScheme = Theme.of(context).colorScheme;
     final activeColor = widget.color ?? colorScheme.primary;
     final trackColor = widget.backgroundColor ?? colorScheme.secondaryContainer;
@@ -340,6 +362,7 @@ class ExpressiveCircularProgressIndicator extends StatefulWidget {
     this.stopDotColor,
     this.waveCount = 8,
     this.amplitude = 1.8,
+    this.designSystem = ExpressiveDesignSystem.auto,
     super.key,
   });
 
@@ -366,6 +389,9 @@ class ExpressiveCircularProgressIndicator extends StatefulWidget {
 
   /// The amplitude (peak height from circular radius) of the wave. Defaults to 1.8.
   final double amplitude;
+
+  /// Sistema de diseño a utilizar. Por defecto detecta el SO automáticamente.
+  final ExpressiveDesignSystem designSystem;
 
   @override
   State<ExpressiveCircularProgressIndicator> createState() =>
@@ -409,6 +435,20 @@ class _ExpressiveCircularProgressIndicatorState
 
   @override
   Widget build(BuildContext context) {
+    if (resolveDesignSystem(context, widget.designSystem) ==
+        ExpressiveDesignSystem.fluent) {
+      return FluentCircularProgressIndicator(
+        value: widget.value,
+        size: widget.size,
+        strokeWidth: widget.strokeWidth,
+        color: widget.color,
+        backgroundColor: widget.backgroundColor,
+        stopDotColor: widget.stopDotColor,
+        waveCount: widget.waveCount,
+        amplitude: widget.amplitude,
+      );
+    }
+
     final colorScheme = Theme.of(context).colorScheme;
     final activeColor = widget.color ?? colorScheme.primary;
     final trackColor = widget.backgroundColor ?? colorScheme.secondaryContainer;

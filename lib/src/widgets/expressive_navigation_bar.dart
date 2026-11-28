@@ -1,3 +1,5 @@
+import 'package:expressive_kit/src/design_system/design_system.dart';
+import 'package:expressive_kit/src/fluent/fluent.dart';
 import 'package:expressive_kit/src/widgets/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -28,6 +30,7 @@ class ExpressiveNavigationBar extends StatelessWidget {
     this.backgroundColor,
     this.indicatorColor,
     this.height = 80,
+    this.designSystem = ExpressiveDesignSystem.auto,
     super.key,
   }) : assert(
          selectedIndex >= 0 && selectedIndex < destinations.length,
@@ -40,9 +43,22 @@ class ExpressiveNavigationBar extends StatelessWidget {
   final Color? backgroundColor;
   final Color? indicatorColor;
   final double height;
+  final ExpressiveDesignSystem designSystem;
 
   @override
   Widget build(BuildContext context) {
+    if (resolveDesignSystem(context, designSystem) ==
+        ExpressiveDesignSystem.fluent) {
+      return FluentNavigationBar(
+        destinations: destinations,
+        selectedIndex: selectedIndex,
+        onDestinationSelected: onDestinationSelected,
+        backgroundColor: backgroundColor,
+        indicatorColor: indicatorColor,
+        height: height,
+      );
+    }
+
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final bg = backgroundColor ?? colorScheme.surfaceContainer;

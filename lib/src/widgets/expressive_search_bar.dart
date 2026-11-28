@@ -1,3 +1,5 @@
+import 'package:expressive_kit/src/design_system/design_system.dart';
+import 'package:expressive_kit/src/fluent/fluent.dart';
 import 'package:expressive_kit/src/widgets/widgets.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
@@ -20,6 +22,7 @@ class ExpressiveSearchBar extends StatelessWidget {
     this.readOnly = false,
     this.autoFocus = false,
     this.margin = const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+    this.designSystem = ExpressiveDesignSystem.auto,
     super.key,
   });
 
@@ -36,9 +39,29 @@ class ExpressiveSearchBar extends StatelessWidget {
   final bool readOnly;
   final bool autoFocus;
   final EdgeInsetsGeometry margin;
+  final ExpressiveDesignSystem designSystem;
 
   @override
   Widget build(BuildContext context) {
+    if (resolveDesignSystem(context, designSystem) ==
+        ExpressiveDesignSystem.fluent) {
+      return FluentSearchBar(
+        hintText: hintText,
+        controller: controller,
+        onChanged: onChanged,
+        onSubmitted: onSubmitted,
+        onTap: onTap,
+        leading: leading,
+        trailing: trailing,
+        height: height,
+        backgroundColor: backgroundColor,
+        foregroundColor: foregroundColor,
+        readOnly: readOnly,
+        autoFocus: autoFocus,
+        margin: margin,
+      );
+    }
+
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final bg = backgroundColor ?? colorScheme.surfaceContainerHigh;

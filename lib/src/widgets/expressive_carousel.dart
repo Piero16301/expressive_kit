@@ -1,3 +1,5 @@
+import 'package:expressive_kit/src/design_system/design_system.dart';
+import 'package:expressive_kit/src/fluent/fluent.dart';
 import 'package:expressive_kit/src/widgets/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -20,6 +22,7 @@ class ExpressiveCarousel extends StatelessWidget {
     this.spacing = 12,
     this.padding = const EdgeInsets.symmetric(horizontal: 16),
     this.borderRadius,
+    this.designSystem = ExpressiveDesignSystem.auto,
     super.key,
   });
 
@@ -29,9 +32,22 @@ class ExpressiveCarousel extends StatelessWidget {
   final double spacing;
   final EdgeInsetsGeometry padding;
   final BorderRadius? borderRadius;
+  final ExpressiveDesignSystem designSystem;
 
   @override
   Widget build(BuildContext context) {
+    if (resolveDesignSystem(context, designSystem) ==
+        ExpressiveDesignSystem.fluent) {
+      return FluentCarousel(
+        items: items,
+        itemExtent: itemExtent,
+        height: height,
+        spacing: spacing,
+        padding: padding,
+        borderRadius: borderRadius,
+      );
+    }
+
     final effectiveRadius = borderRadius ?? BorderRadius.circular(24);
 
     return SizedBox(

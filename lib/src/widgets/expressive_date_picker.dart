@@ -1,3 +1,5 @@
+import 'package:expressive_kit/src/design_system/design_system.dart';
+import 'package:expressive_kit/src/fluent/fluent.dart';
 import 'package:expressive_kit/src/l10n/generated/expressive_localizations.dart';
 import 'package:expressive_kit/src/l10n/generated/expressive_localizations_en.dart';
 import 'package:expressive_kit/src/widgets/widgets.dart';
@@ -33,7 +35,22 @@ abstract final class ExpressiveDatePicker {
     String? helpText,
     String? cancelLabel,
     String? confirmLabel,
+    ExpressiveDesignSystem designSystem = ExpressiveDesignSystem.auto,
   }) {
+    if (resolveDesignSystem(context, designSystem) ==
+        ExpressiveDesignSystem.fluent) {
+      return FluentDatePicker.showDayPicker(
+        context: context,
+        initialDate: initialDate,
+        firstDate: firstDate,
+        lastDate: lastDate,
+        locale: locale,
+        helpText: helpText,
+        cancelLabel: cancelLabel,
+        confirmLabel: confirmLabel,
+      );
+    }
+
     return showDialog<DateTime>(
       context: context,
       builder: (_) => ExpressiveDatePickerDialog(
@@ -45,6 +62,7 @@ abstract final class ExpressiveDatePicker {
         helpText: helpText,
         cancelLabel: cancelLabel,
         confirmLabel: confirmLabel,
+        designSystem: designSystem,
       ),
     );
   }
@@ -59,7 +77,22 @@ abstract final class ExpressiveDatePicker {
     String? helpText,
     String? cancelLabel,
     String? confirmLabel,
+    ExpressiveDesignSystem designSystem = ExpressiveDesignSystem.auto,
   }) {
+    if (resolveDesignSystem(context, designSystem) ==
+        ExpressiveDesignSystem.fluent) {
+      return FluentDatePicker.showMonthPicker(
+        context: context,
+        initialDate: initialDate,
+        firstDate: firstDate,
+        lastDate: lastDate,
+        locale: locale,
+        helpText: helpText,
+        cancelLabel: cancelLabel,
+        confirmLabel: confirmLabel,
+      );
+    }
+
     return showDialog<DateTime>(
       context: context,
       builder: (_) => ExpressiveDatePickerDialog(
@@ -71,6 +104,7 @@ abstract final class ExpressiveDatePicker {
         helpText: helpText,
         cancelLabel: cancelLabel,
         confirmLabel: confirmLabel,
+        designSystem: designSystem,
       ),
     );
   }
@@ -86,7 +120,23 @@ abstract final class ExpressiveDatePicker {
     String? helpText,
     String? cancelLabel,
     String? confirmLabel,
+    ExpressiveDesignSystem designSystem = ExpressiveDesignSystem.auto,
   }) {
+    if (resolveDesignSystem(context, designSystem) ==
+        ExpressiveDesignSystem.fluent) {
+      return FluentDatePicker.showMonthRangePicker(
+        context: context,
+        initialStartDate: initialStartDate,
+        initialEndDate: initialEndDate,
+        firstDate: firstDate,
+        lastDate: lastDate,
+        locale: locale,
+        helpText: helpText,
+        cancelLabel: cancelLabel,
+        confirmLabel: confirmLabel,
+      );
+    }
+
     return showDialog<DateTimeRange>(
       context: context,
       builder: (_) => ExpressiveDatePickerDialog(
@@ -99,6 +149,7 @@ abstract final class ExpressiveDatePicker {
         helpText: helpText,
         cancelLabel: cancelLabel,
         confirmLabel: confirmLabel,
+        designSystem: designSystem,
       ),
     );
   }
@@ -114,7 +165,23 @@ abstract final class ExpressiveDatePicker {
     String? helpText,
     String? cancelLabel,
     String? confirmLabel,
+    ExpressiveDesignSystem designSystem = ExpressiveDesignSystem.auto,
   }) {
+    if (resolveDesignSystem(context, designSystem) ==
+        ExpressiveDesignSystem.fluent) {
+      return FluentDatePicker.showYearRangePicker(
+        context: context,
+        initialStartDate: initialStartDate,
+        initialEndDate: initialEndDate,
+        firstDate: firstDate,
+        lastDate: lastDate,
+        locale: locale,
+        helpText: helpText,
+        cancelLabel: cancelLabel,
+        confirmLabel: confirmLabel,
+      );
+    }
+
     return showDialog<DateTimeRange>(
       context: context,
       builder: (_) => ExpressiveDatePickerDialog(
@@ -127,6 +194,7 @@ abstract final class ExpressiveDatePicker {
         helpText: helpText,
         cancelLabel: cancelLabel,
         confirmLabel: confirmLabel,
+        designSystem: designSystem,
       ),
     );
   }
@@ -147,6 +215,7 @@ class ExpressiveDatePickerDialog extends StatefulWidget {
     this.helpText,
     this.cancelLabel,
     this.confirmLabel,
+    this.designSystem = ExpressiveDesignSystem.auto,
     super.key,
   });
 
@@ -181,6 +250,9 @@ class ExpressiveDatePickerDialog extends StatefulWidget {
 
   /// Etiqueta del botón de confirmar.
   final String? confirmLabel;
+
+  /// Sistema de diseño a utilizar. Por defecto detecta el SO automáticamente.
+  final ExpressiveDesignSystem designSystem;
 
   @override
   State<ExpressiveDatePickerDialog> createState() =>
@@ -709,6 +781,22 @@ class _ExpressiveDatePickerDialogState
 
   @override
   Widget build(BuildContext context) {
+    if (resolveDesignSystem(context, widget.designSystem) ==
+        ExpressiveDesignSystem.fluent) {
+      return FluentDatePickerDialog(
+        mode: widget.mode,
+        initialDate: widget.initialDate,
+        initialStartDate: widget.initialStartDate,
+        initialEndDate: widget.initialEndDate,
+        firstDate: widget.firstDate,
+        lastDate: widget.lastDate,
+        locale: widget.locale,
+        helpText: widget.helpText,
+        cancelLabel: widget.cancelLabel,
+        confirmLabel: widget.confirmLabel,
+      );
+    }
+
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final textTheme = theme.textTheme;

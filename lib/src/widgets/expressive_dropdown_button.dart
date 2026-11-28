@@ -1,3 +1,5 @@
+import 'package:expressive_kit/src/design_system/design_system.dart';
+import 'package:expressive_kit/src/fluent/fluent.dart';
 import 'package:expressive_kit/src/widgets/widgets.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
@@ -56,6 +58,7 @@ class ExpressiveDropdownButton<T> extends StatelessWidget {
     this.modalBackgroundColor,
     this.badgeBackgroundColor,
     this.badgeForegroundColor,
+    this.designSystem = ExpressiveDesignSystem.auto,
     super.key,
   }) : assert(
          maxHeightFraction > 0 && maxHeightFraction <= 1,
@@ -132,6 +135,9 @@ class ExpressiveDropdownButton<T> extends StatelessWidget {
 
   /// Color de primer plano del [ExpressiveBadge] cuando [showBadge] es `true`.
   final Color? badgeForegroundColor;
+
+  /// Sistema de diseño a utilizar. Por defecto detecta el SO automáticamente.
+  final ExpressiveDesignSystem designSystem;
 
   bool get _isInteractive => enabled && onChanged != null;
 
@@ -223,6 +229,33 @@ class ExpressiveDropdownButton<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (resolveDesignSystem(context, designSystem) ==
+        ExpressiveDesignSystem.fluent) {
+      return FluentDropdownButton<T>(
+        label: label,
+        items: items,
+        onChanged: onChanged,
+        value: value,
+        hintText: hintText,
+        modalTitle: modalTitle,
+        emptyText: emptyText,
+        errorText: errorText,
+        placeholderIcon: placeholderIcon,
+        trailingIcon: trailingIcon,
+        selectedIcon: selectedIcon,
+        showBadge: showBadge,
+        showDragHandle: showDragHandle,
+        enabled: enabled,
+        maxHeightFraction: maxHeightFraction,
+        margin: margin,
+        borderRadius: borderRadius,
+        backgroundColor: backgroundColor,
+        modalBackgroundColor: modalBackgroundColor,
+        badgeBackgroundColor: badgeBackgroundColor,
+        badgeForegroundColor: badgeForegroundColor,
+      );
+    }
+
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final selectedItem = _findSelectedItem();

@@ -1,3 +1,5 @@
+import 'package:expressive_kit/src/design_system/design_system.dart';
+import 'package:expressive_kit/src/fluent/fluent.dart';
 import 'package:expressive_kit/src/widgets/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -40,6 +42,7 @@ class ExpressiveButton extends StatelessWidget {
     this.borderRadius,
     this.backgroundColor,
     this.foregroundColor,
+    this.designSystem = ExpressiveDesignSystem.auto,
     super.key,
   });
 
@@ -54,6 +57,7 @@ class ExpressiveButton extends StatelessWidget {
     this.borderRadius,
     this.backgroundColor,
     this.foregroundColor,
+    this.designSystem = ExpressiveDesignSystem.auto,
     super.key,
   }) : variant = ExpressiveButtonVariant.filled;
 
@@ -68,6 +72,7 @@ class ExpressiveButton extends StatelessWidget {
     this.borderRadius,
     this.backgroundColor,
     this.foregroundColor,
+    this.designSystem = ExpressiveDesignSystem.auto,
     super.key,
   }) : variant = ExpressiveButtonVariant.tonal;
 
@@ -82,6 +87,7 @@ class ExpressiveButton extends StatelessWidget {
     this.borderRadius,
     this.backgroundColor,
     this.foregroundColor,
+    this.designSystem = ExpressiveDesignSystem.auto,
     super.key,
   }) : variant = ExpressiveButtonVariant.outlined;
 
@@ -96,6 +102,7 @@ class ExpressiveButton extends StatelessWidget {
     this.borderRadius,
     this.backgroundColor,
     this.foregroundColor,
+    this.designSystem = ExpressiveDesignSystem.auto,
     super.key,
   }) : variant = ExpressiveButtonVariant.elevated;
 
@@ -110,6 +117,7 @@ class ExpressiveButton extends StatelessWidget {
     this.borderRadius,
     this.backgroundColor,
     this.foregroundColor,
+    this.designSystem = ExpressiveDesignSystem.auto,
     super.key,
   }) : variant = ExpressiveButtonVariant.text;
 
@@ -124,11 +132,29 @@ class ExpressiveButton extends StatelessWidget {
   final BorderRadius? borderRadius;
   final Color? backgroundColor;
   final Color? foregroundColor;
+  final ExpressiveDesignSystem designSystem;
 
   bool get _isEnabled => onPressed != null && !isLoading;
 
   @override
   Widget build(BuildContext context) {
+    if (resolveDesignSystem(context, designSystem) ==
+        ExpressiveDesignSystem.fluent) {
+      return FluentButton(
+        label: label,
+        onPressed: onPressed,
+        variant: variant,
+        size: size,
+        icon: icon,
+        trailingIcon: trailingIcon,
+        isLoading: isLoading,
+        isExpanded: isExpanded,
+        borderRadius: borderRadius,
+        backgroundColor: backgroundColor,
+        foregroundColor: foregroundColor,
+      );
+    }
+
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
 

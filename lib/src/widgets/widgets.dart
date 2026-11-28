@@ -12,6 +12,7 @@ export 'expressive_list_tile.dart';
 export 'expressive_loading_indicator.dart';
 export 'expressive_modal_bottom_sheet.dart';
 export 'expressive_navigation_bar.dart';
+export 'expressive_radio_button.dart';
 export 'expressive_search_bar.dart';
 export 'expressive_slider.dart';
 export 'expressive_snack_bar.dart';

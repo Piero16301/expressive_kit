@@ -1,3 +1,5 @@
+import 'package:expressive_kit/src/design_system/design_system.dart';
+import 'package:expressive_kit/src/fluent/fluent.dart';
 import 'package:expressive_kit/src/widgets/widgets.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
@@ -18,6 +20,7 @@ class ExpressiveTopAppBar extends StatelessWidget
     this.onBack,
     this.toolbarHeight,
     this.titleSpacing,
+    this.designSystem = ExpressiveDesignSystem.auto,
     super.key,
   }) : isLarge = false,
        largeTitleText = null;
@@ -32,6 +35,7 @@ class ExpressiveTopAppBar extends StatelessWidget
     this.onBack,
     this.toolbarHeight,
     this.titleSpacing,
+    this.designSystem = ExpressiveDesignSystem.auto,
     super.key,
   }) : isLarge = true,
        largeTitleText = titleText,
@@ -50,6 +54,7 @@ class ExpressiveTopAppBar extends StatelessWidget
   final bool isLarge;
   final double? toolbarHeight;
   final double? titleSpacing;
+  final ExpressiveDesignSystem designSystem;
 
   @override
   Size get preferredSize =>
@@ -57,6 +62,36 @@ class ExpressiveTopAppBar extends StatelessWidget
 
   @override
   Widget build(BuildContext context) {
+    if (resolveDesignSystem(context, designSystem) ==
+        ExpressiveDesignSystem.fluent) {
+      if (isLarge) {
+        return FluentTopAppBar.large(
+          titleText: largeTitleText ?? '',
+          leading: leading,
+          actions: actions,
+          backgroundColor: backgroundColor,
+          elevation: elevation,
+          showBackButton: showBackButton,
+          onBack: onBack,
+          toolbarHeight: toolbarHeight,
+          titleSpacing: titleSpacing,
+        );
+      }
+
+      return FluentTopAppBar(
+        title: title,
+        leading: leading,
+        actions: actions,
+        centerTitle: centerTitle,
+        backgroundColor: backgroundColor,
+        elevation: elevation,
+        showBackButton: showBackButton,
+        onBack: onBack,
+        toolbarHeight: toolbarHeight,
+        titleSpacing: titleSpacing,
+      );
+    }
+
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final bg = backgroundColor ?? Colors.transparent;

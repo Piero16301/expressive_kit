@@ -5,8 +5,13 @@ import 'package:material_ui/material_ui.dart';
 import '../widgets/section_header.dart';
 
 class ControlsPage extends StatefulWidget {
-  const ControlsPage({required this.onShowFeedback, super.key});
+  const ControlsPage({
+    required this.designSystem,
+    required this.onShowFeedback,
+    super.key,
+  });
 
+  final ExpressiveDesignSystem designSystem;
   final ValueChanged<String> onShowFeedback;
 
   @override
@@ -20,6 +25,7 @@ class _ControlsPageState extends State<ControlsPage> {
   String _selectedFrequency = 'Weekly';
   bool _switchVal1 = true;
   bool _switchVal2 = false;
+  String? _selectedShipping = 'standard';
   double _sliderVal = 65.0;
   double _sliderStepVal = 3.0;
   double _sliderCustomStepVal = 50.0;
@@ -41,26 +47,31 @@ class _ControlsPageState extends State<ControlsPage> {
             ExpressiveButton(
               label: 'Filled',
               variant: ExpressiveButtonVariant.filled,
+              designSystem: widget.designSystem,
               onPressed: () => widget.onShowFeedback('Filled button pressed'),
             ),
             ExpressiveButton(
               label: 'Tonal',
               variant: ExpressiveButtonVariant.tonal,
+              designSystem: widget.designSystem,
               onPressed: () => widget.onShowFeedback('Tonal button pressed'),
             ),
             ExpressiveButton(
               label: 'Outlined',
               variant: ExpressiveButtonVariant.outlined,
+              designSystem: widget.designSystem,
               onPressed: () => widget.onShowFeedback('Outlined button pressed'),
             ),
             ExpressiveButton(
               label: 'Elevated',
               variant: ExpressiveButtonVariant.elevated,
+              designSystem: widget.designSystem,
               onPressed: () => widget.onShowFeedback('Elevated button pressed'),
             ),
             ExpressiveButton(
               label: 'Text',
               variant: ExpressiveButtonVariant.text,
+              designSystem: widget.designSystem,
               onPressed: () => widget.onShowFeedback('Text button pressed'),
             ),
           ],
@@ -74,6 +85,7 @@ class _ControlsPageState extends State<ControlsPage> {
               label: 'With Icon',
               icon: const HugeIcon(icon: HugeIcons.strokeRoundedStar, size: 20),
               variant: ExpressiveButtonVariant.filled,
+              designSystem: widget.designSystem,
               onPressed: () =>
                   widget.onShowFeedback('Button with icon pressed'),
             ),
@@ -84,12 +96,14 @@ class _ControlsPageState extends State<ControlsPage> {
                 size: 20,
               ),
               variant: ExpressiveButtonVariant.tonal,
+              designSystem: widget.designSystem,
               onPressed: () => widget.onShowFeedback('Next button pressed'),
             ),
             ExpressiveButton(
               label: _btnLoading ? 'Loading...' : 'Load Data',
               isLoading: _btnLoading,
               variant: ExpressiveButtonVariant.outlined,
+              designSystem: widget.designSystem,
               onPressed: () {
                 setState(() => _btnLoading = true);
                 Future.delayed(const Duration(seconds: 2), () {
@@ -97,7 +111,11 @@ class _ControlsPageState extends State<ControlsPage> {
                 });
               },
             ),
-            const ExpressiveButton(label: 'Disabled', onPressed: null),
+            ExpressiveButton(
+              label: 'Disabled',
+              designSystem: widget.designSystem,
+              onPressed: null,
+            ),
           ],
         ),
         const SizedBox(height: 12),
@@ -109,6 +127,7 @@ class _ControlsPageState extends State<ControlsPage> {
             size: 20,
           ),
           variant: ExpressiveButtonVariant.filled,
+          designSystem: widget.designSystem,
           onPressed: () => widget.onShowFeedback('Expanded button pressed'),
         ),
         const SizedBox(height: 24),
@@ -128,6 +147,7 @@ class _ControlsPageState extends State<ControlsPage> {
                 size: 20,
               ),
               variant: ExpressiveButtonVariant.filled,
+              designSystem: widget.designSystem,
               onPressed: () => widget.onShowFeedback('Save file'),
               onTrailingPressed: () =>
                   widget.onShowFeedback('More save options'),
@@ -135,12 +155,14 @@ class _ControlsPageState extends State<ControlsPage> {
             ExpressiveSplitButton(
               label: 'Export Data',
               variant: ExpressiveButtonVariant.tonal,
+              designSystem: widget.designSystem,
               onPressed: () => widget.onShowFeedback('Export data'),
               onTrailingPressed: () => widget.onShowFeedback('Export format'),
             ),
             ExpressiveSplitButton(
               label: 'Send',
               variant: ExpressiveButtonVariant.outlined,
+              designSystem: widget.designSystem,
               onPressed: () => widget.onShowFeedback('Send'),
               onTrailingPressed: () => widget.onShowFeedback('Schedule send'),
             ),
@@ -154,6 +176,7 @@ class _ControlsPageState extends State<ControlsPage> {
         const SizedBox(height: 12),
         ExpressiveButtonGroup<String>(
           selectedValue: _selectedFrequency,
+          designSystem: widget.designSystem,
           onSelected: (val) {
             setState(() => _selectedFrequency = val);
             widget.onShowFeedback('Selected frequency: $val');
@@ -191,30 +214,35 @@ class _ControlsPageState extends State<ControlsPage> {
               icon: const HugeIcon(icon: HugeIcons.strokeRoundedFavourite),
               variant: ExpressiveIconButtonVariant.filled,
               tooltip: 'Favorite (Filled Circle)',
+              designSystem: widget.designSystem,
               onPressed: () => widget.onShowFeedback('Favorite pressed'),
             ),
             ExpressiveIconButton.circle(
               icon: const HugeIcon(icon: HugeIcons.strokeRoundedShare01),
               variant: ExpressiveIconButtonVariant.tonal,
               tooltip: 'Share (Tonal Circle)',
+              designSystem: widget.designSystem,
               onPressed: () => widget.onShowFeedback('Share pressed'),
             ),
             ExpressiveIconButton.circle(
               icon: const HugeIcon(icon: HugeIcons.strokeRoundedBookmark02),
               variant: ExpressiveIconButtonVariant.outlined,
               tooltip: 'Bookmark (Outlined Circle)',
+              designSystem: widget.designSystem,
               onPressed: () => widget.onShowFeedback('Bookmark pressed'),
             ),
             ExpressiveIconButton.squircle(
               icon: const HugeIcon(icon: HugeIcons.strokeRoundedCamera01),
               variant: ExpressiveIconButtonVariant.filled,
               tooltip: 'Camera (Squircle Filled)',
+              designSystem: widget.designSystem,
               onPressed: () => widget.onShowFeedback('Camera pressed'),
             ),
             ExpressiveIconButton.squircle(
               icon: const HugeIcon(icon: HugeIcons.strokeRoundedImage01),
               variant: ExpressiveIconButtonVariant.tonal,
               tooltip: 'Gallery (Squircle Tonal)',
+              designSystem: widget.designSystem,
               onPressed: () => widget.onShowFeedback('Gallery pressed'),
             ),
             ExpressiveIconButton(
@@ -224,6 +252,7 @@ class _ControlsPageState extends State<ControlsPage> {
               shape: ExpressiveIconButtonShape.roundedRectangle,
               variant: ExpressiveIconButtonVariant.filled,
               tooltip: 'Settings (Rounded Rect)',
+              designSystem: widget.designSystem,
               onPressed: () => widget.onShowFeedback('Settings pressed'),
             ),
             ExpressiveIconButton.circle(
@@ -231,12 +260,14 @@ class _ControlsPageState extends State<ControlsPage> {
               variant: ExpressiveIconButtonVariant.tonal,
               badgeText: '9+',
               tooltip: 'Messages with Badge',
+              designSystem: widget.designSystem,
               onPressed: () => widget.onShowFeedback('Messages: 9+ unread'),
             ),
             ExpressiveIconButton.circle(
               icon: const HugeIcon(icon: HugeIcons.strokeRoundedNotification01),
               showBadgeDot: true,
               tooltip: 'Alert with Dot',
+              designSystem: widget.designSystem,
               onPressed: () => widget.onShowFeedback('Active alert'),
             ),
           ],
@@ -251,6 +282,7 @@ class _ControlsPageState extends State<ControlsPage> {
           children: [
             ExpressiveSwitch(
               value: _switchVal1,
+              designSystem: widget.designSystem,
               onChanged: (val) => setState(() => _switchVal1 = val),
             ),
             const SizedBox(width: 12),
@@ -266,6 +298,7 @@ class _ControlsPageState extends State<ControlsPage> {
             ExpressiveSwitch(
               value: _switchVal2,
               showIcons: false,
+              designSystem: widget.designSystem,
               onChanged: (val) => setState(() => _switchVal2 = val),
             ),
             const SizedBox(width: 12),
@@ -274,6 +307,41 @@ class _ControlsPageState extends State<ControlsPage> {
               style: const TextStyle(fontWeight: FontWeight.w500),
             ),
           ],
+        ),
+        const SizedBox(height: 24),
+        const SectionHeader(
+          title: 'Radio Buttons (ExpressiveRadioButton)',
+          subtitle: 'Mutually exclusive selection with M3 20dp ring or Fluent 16px ring.',
+        ),
+        const SizedBox(height: 8),
+        ExpressiveRadioButton<String>(
+          value: 'standard',
+          groupValue: _selectedShipping,
+          label: 'Standard shipping',
+          subtitle: 'Arrives in 3–5 business days',
+          designSystem: widget.designSystem,
+          onChanged: (val) {
+            setState(() => _selectedShipping = val);
+            widget.onShowFeedback('Shipping: $val');
+          },
+        ),
+        ExpressiveRadioButton<String>(
+          value: 'express',
+          groupValue: _selectedShipping,
+          label: 'Express shipping',
+          subtitle: 'Arrives tomorrow',
+          designSystem: widget.designSystem,
+          onChanged: (val) {
+            setState(() => _selectedShipping = val);
+            widget.onShowFeedback('Shipping: $val');
+          },
+        ),
+        ExpressiveRadioButton<String>(
+          value: 'disabled',
+          groupValue: _selectedShipping,
+          label: 'Same-day pickup (Unavailable)',
+          designSystem: widget.designSystem,
+          onChanged: null,
         ),
         const SizedBox(height: 24),
         const SectionHeader(
@@ -287,6 +355,7 @@ class _ControlsPageState extends State<ControlsPage> {
           max: 100,
           title: 'Media volume (Continuous, divisions: null)',
           subtitle: 'Current level: ${_sliderVal.toInt()}% • No +/- steppers',
+          designSystem: widget.designSystem,
           onChanged: (val) => setState(() => _sliderVal = val),
           onChangeEnd: (val) =>
               widget.onShowFeedback('Volume set to ${val.toInt()}%'),
@@ -299,6 +368,7 @@ class _ControlsPageState extends State<ControlsPage> {
           divisions: 4,
           title: 'Graphics quality (Discrete, divisions: 4)',
           subtitle: 'Level: ${_sliderStepVal.toInt()} of 5 stars',
+          designSystem: widget.designSystem,
           onChanged: (val) => setState(() => _sliderStepVal = val),
         ),
         const SizedBox(height: 12),
@@ -310,6 +380,7 @@ class _ControlsPageState extends State<ControlsPage> {
           step: 5,
           title: 'Brightness (Custom step: 5)',
           subtitle: 'Level: ${_sliderCustomStepVal.toInt()}%',
+          designSystem: widget.designSystem,
           onChanged: (val) => setState(() => _sliderCustomStepVal = val),
           onChangeEnd: (val) =>
               widget.onShowFeedback('Brightness set to ${val.toInt()}%'),
@@ -330,6 +401,7 @@ class _ControlsPageState extends State<ControlsPage> {
                 helperText: 'Filled variant with clear button',
                 keyboardType: TextInputType.emailAddress,
                 showClearButton: true,
+                designSystem: widget.designSystem,
                 prefixIcon: const HugeIcon(icon: HugeIcons.strokeRoundedMail01),
                 validator: (val) {
                   if (val == null || val.trim().isEmpty) {
@@ -347,6 +419,7 @@ class _ControlsPageState extends State<ControlsPage> {
                 hintText: 'Enter your password',
                 obscureText: true,
                 showPasswordToggle: true,
+                designSystem: widget.designSystem,
                 validator: (val) {
                   if (val == null || val.length < 6) {
                     return 'Must be at least 6 characters';
@@ -360,12 +433,14 @@ class _ControlsPageState extends State<ControlsPage> {
                 hintText: 'Write a short expressive bio...',
                 maxLines: 3,
                 maxLength: 120,
+                designSystem: widget.designSystem,
               ),
               const SizedBox(height: 12),
               Align(
                 alignment: Alignment.centerRight,
                 child: ExpressiveButton.filled(
                   label: 'Validate Form',
+                  designSystem: widget.designSystem,
                   icon: const HugeIcon(
                     icon: HugeIcons.strokeRoundedCheckmarkCircle01,
                     size: 18,
@@ -391,6 +466,7 @@ class _ControlsPageState extends State<ControlsPage> {
           modalTitle: 'Select a group',
           hintText: 'No group assigned',
           value: _selectedGroup,
+          designSystem: widget.designSystem,
           items: const [
             ExpressiveDropdownItem<String>(
               value: 'living_room',
