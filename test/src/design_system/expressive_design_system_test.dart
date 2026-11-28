@@ -1,4 +1,5 @@
 import 'package:expressive_kit/expressive_kit.dart';
+import 'package:expressive_kit/src/fluent/fluent.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -97,5 +98,94 @@ void main() {
         debugDefaultTargetPlatformOverride = null;
       },
     );
+
+    testWidgets(
+      'of(context) returns auto when no scope and updateShouldNotify works',
+      (tester) async {
+        late ExpressiveDesignSystem withoutScope;
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Builder(
+              builder: (context) {
+                withoutScope = ExpressiveDesignSystemScope.of(context);
+                return const SizedBox.shrink();
+              },
+            ),
+          ),
+        );
+        expect(withoutScope, ExpressiveDesignSystem.auto);
+
+        const scopeA = ExpressiveDesignSystemScope(
+          designSystem: ExpressiveDesignSystem.fluent,
+          child: SizedBox.shrink(),
+        );
+        const scopeB = ExpressiveDesignSystemScope(
+          designSystem: ExpressiveDesignSystem.material,
+          child: SizedBox.shrink(),
+        );
+        expect(scopeA.updateShouldNotify(scopeB), isTrue);
+        expect(scopeA.updateShouldNotify(scopeA), isFalse);
+      },
+    );
+
+    testWidgets(
+      'renders Fluent widgets automatically on TargetPlatform.windows',
+      (tester) async {
+        debugDefaultTargetPlatformOverride = TargetPlatform.windows;
+
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: ExpressiveTheme.light().copyWith(
+              platform: TargetPlatform.windows,
+            ),
+            home: Scaffold(
+              body: Column(
+                children: [
+                  ExpressiveButton(label: 'Guardar', onPressed: () {}),
+                  ExpressiveSwitch(value: true, onChanged: (_) {}),
+                  const ExpressiveLinearProgressIndicator(value: 0.5),
+                  const ExpressiveCircularProgressIndicator(value: 0.5),
+                ],
+              ),
+            ),
+          ),
+        );
+
+        expect(find.byType(FluentButton), findsOneWidget);
+        expect(find.byType(FluentSwitch), findsOneWidget);
+        expect(find.byType(FluentLinearProgressIndicator), findsOneWidget);
+        expect(find.byType(FluentCircularProgressIndicator), findsOneWidget);
+
+        debugDefaultTargetPlatformOverride = null;
+      },
+    );
+
+    testWidgets('explicit designSystem overrides OS detection on both sides', (
+      tester,
+    ) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.windows;
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Column(
+              children: [
+                ExpressiveButton(
+                  label: 'M3',
+                  designSystem: ExpressiveDesignSystem.material,
+                  onPressed: () {},
+                ),
+                ExpressiveButton(label: 'AutoFluent', onPressed: () {}),
+              ],
+            ),
+          ),
+        ),
+      );
+
+      expect(find.byType(FluentButton), findsOneWidget);
+      expect(find.text('M3'), findsOneWidget);
+
+      debugDefaultTargetPlatformOverride = null;
+    });
   });
 }

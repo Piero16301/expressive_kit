@@ -84,5 +84,23 @@ void main() {
       expect(disabledTapped, isFalse);
       expect(group, isNull);
     });
+
+    testWidgets('dispatches to Fluent when designSystem is fluent', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: ExpressiveRadioButton<int>(
+              value: 1,
+              groupValue: 1,
+              designSystem: ExpressiveDesignSystem.fluent,
+              onChanged: (_) {},
+            ),
+          ),
+        ),
+      );
+      expect(find.byType(ExpressiveRadioButton<int>), findsOneWidget);
+    });
   });
 }

@@ -1,3 +1,21 @@
+## 1.0.0
+
+* **Adaptive Multi-Platform Design System (`ExpressiveDesignSystem`)**:
+  * Added `ExpressiveDesignSystem` (`auto`, `material`, `fluent`), `ExpressiveDesignSystemScope`, and `resolveDesignSystem(context, designSystem)` so every `Expressive*` widget automatically renders **Microsoft Fluent 2** on Windows (`TargetPlatform.windows`) and **Material 3 Expressive** on all other platforms, with optional subtree and per-widget overrides.
+  * Encapsulated the public API in `package:expressive_kit/expressive_kit.dart` so consumers exclusively use `Expressive*` components, while organizing Material 3 Expressive and Fluent 2 implementations symmetrically under internal `src/material/` and `src/fluent/` modules.
+* **New `ExpressiveRadioButton<T>` Widget**:
+  * Added `ExpressiveRadioButton<T>` supporting `toggleable` deselection, `label`, `subtitle`, `isError`, and custom `activeColor`/`inactiveColor` across both Material 3 Expressive and Fluent 2.
+* **`ExpressiveButton` & `ExpressiveSplitButton` Enhancements**:
+  * Expanded `ExpressiveButtonVariant` to 5 variants (`filled`, `tonal`, `outlined`, `elevated`, `text`) with corresponding named constructors (`.filled()`, `.tonal()`, `.outlined()`, `.elevated()`, `.text()`), 5 `ExpressiveButtonSize` tiers (`extraSmall`, `small`, `medium`, `large`, `extraLarge`), and optional `trailingIcon`.
+* **Visual & Interaction Refinements**:
+  * Improved `ExpressiveDatePicker` light-mode range highlight contrast (`monthRange` and `yearRange`) and unified horizontal/vertical range pill padding for symmetric alignment.
+  * Aligned `ExpressiveSlider` in Fluent 2 mode with the Figma specification (`4px` rail, `18px` concentric thumb, interior-only division ticks, and state-reactive active track/thumb colors).
+  * Redesigned `ExpressiveButtonGroup` in Fluent 2 mode as a horizontal `Subtle` Tablist (`44px` height, `Icon before` + label, subtle active background, `3px` brand indicator bar) without hover or selection flicker.
+* **Testing, Coverage & Documentation**:
+  * Achieved **100.00% line coverage** across the entire library (`5492/5492` lines, 230 tests) and reorganized `test/` to mirror `lib/` 1-to-1 across 81 test files.
+  * Updated `example/` gallery with a live `Auto` / `Material` / `Fluent` design system switcher.
+  * Updated `README.md` with animated GIF showcases for both Material 3 Expressive and Fluent 2, and updated `SKILL.md` for `1.0.0`.
+
 ## 0.1.3
 
 * **`ExpressiveSlider` Enhancements**:

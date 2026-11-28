@@ -1,10 +1,7 @@
 import 'package:expressive_kit/src/design_system/design_system.dart';
 import 'package:expressive_kit/src/fluent/fluent.dart';
-import 'package:expressive_kit/src/l10n/generated/expressive_localizations.dart';
-import 'package:expressive_kit/src/l10n/generated/expressive_localizations_en.dart';
-import 'package:expressive_kit/src/widgets/widgets.dart';
+import 'package:expressive_kit/src/material/material.dart';
 import 'package:flutter/services.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Variantes de estilo para [ExpressiveTextFormField].
@@ -20,13 +17,8 @@ enum ExpressiveTextFormFieldVariant {
   tonal,
 }
 
-/// Campo de texto de formulario Material 3 Expressive altamente configurable.
-///
-/// Integra validación nativa con [Form], esquinas redondeadas con morphing
-/// suave al enfocar, física [ExpressiveMotion], variantes visuales
-/// ([ExpressiveTextFormFieldVariant]) y acciones integradas opcionales como
-/// botón de limpieza ([showClearButton]) y alternador de contraseña
-/// ([showPasswordToggle]) utilizando HugeIcons.
+/// Campo de texto de formulario adaptativo que renderiza Material 3 Expressive
+/// o Microsoft Fluent 2 según [designSystem].
 class ExpressiveTextFormField extends FormField<String> {
   ExpressiveTextFormField({
     this.controller,
@@ -683,9 +675,8 @@ class _ExpressiveTextFormFieldState extends FormFieldState<String> {
   }
 
   Widget _buildField(BuildContext context) {
-    if (resolveDesignSystem(context, _widget.designSystem) ==
-        ExpressiveDesignSystem.fluent) {
-      return buildFluentTextFormField(
+    return switch (resolveDesignSystem(context, _widget.designSystem)) {
+      ExpressiveDesignSystem.fluent => buildFluentTextFormField(
         context: context,
         controller: _effectiveController,
         focusNode: _effectiveFocusNode,
@@ -748,355 +739,72 @@ class _ExpressiveTextFormFieldState extends FormFieldState<String> {
         onEditingComplete: _widget.onEditingComplete,
         onTap: _widget.onTap,
         onTapOutside: _widget.onTapOutside,
-      );
-    }
-
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-    final expressiveL10n =
-        ExpressiveLocalizations.of(context) ?? ExpressiveLocalizationsEn();
-    final enabled = _widget.enabled;
-    final effectiveErrorText = _widget.errorText ?? errorText;
-    final hasError =
-        effectiveErrorText != null && effectiveErrorText.isNotEmpty;
-    final resolvedErrorColor = _widget.errorColor ?? colorScheme.error;
-
-    // Resolve surface & border colors per Material 3 Expressive variant.
-    Color defaultBg;
-    Color defaultFocusedBg;
-    Color defaultBorder;
-    Color defaultFocusedBorder = colorScheme.primary;
-
-    switch (_widget.variant) {
-      case ExpressiveTextFormFieldVariant.filled:
-        defaultBg = enabled
-            ? (hasError
-                  ? colorScheme.errorContainer.withValues(alpha: 0.25)
-                  : colorScheme.surfaceContainerHigh)
-            : colorScheme.onSurface.withValues(alpha: 0.04);
-        defaultFocusedBg = hasError
-            ? colorScheme.errorContainer.withValues(alpha: 0.32)
-            : colorScheme.surfaceContainerHighest;
-        defaultBorder = Colors.transparent;
-      case ExpressiveTextFormFieldVariant.outlined:
-        defaultBg = enabled
-            ? Colors.transparent
-            : colorScheme.onSurface.withValues(alpha: 0.04);
-        defaultFocusedBg = Colors.transparent;
-        defaultBorder = enabled
-            ? colorScheme.outline
-            : colorScheme.onSurface.withValues(alpha: 0.12);
-      case ExpressiveTextFormFieldVariant.tonal:
-        defaultBg = enabled
-            ? (hasError
-                  ? colorScheme.errorContainer.withValues(alpha: 0.32)
-                  : colorScheme.secondaryContainer.withValues(alpha: 0.45))
-            : colorScheme.onSurface.withValues(alpha: 0.06);
-        defaultFocusedBg = hasError
-            ? colorScheme.errorContainer.withValues(alpha: 0.4)
-            : colorScheme.secondaryContainer.withValues(alpha: 0.72);
-        defaultBorder = Colors.transparent;
-    }
-
-    final effectiveBg = _isFocused
-        ? (_widget.focusedBackgroundColor ?? defaultFocusedBg)
-        : (_widget.backgroundColor ?? defaultBg);
-
-    final effectiveBorderColor = hasError
-        ? resolvedErrorColor
-        : _isFocused
-        ? (_widget.focusedBorderColor ?? defaultFocusedBorder)
-        : (_widget.borderColor ?? defaultBorder);
-
-    final borderWidth = _isFocused ? 2.0 : 1.5;
-
-    final baseRadius = _widget.borderRadius ?? BorderRadius.circular(20);
-    final activeRadius =
-        _widget.focusedBorderRadius ??
-        (_widget.borderRadius ?? BorderRadius.circular(24));
-    final effectiveRadius = _isFocused ? activeRadius : baseRadius;
-
-    final iconColor = !enabled
-        ? colorScheme.onSurface.withValues(alpha: 0.38)
-        : hasError
-        ? resolvedErrorColor
-        : _isFocused
-        ? (_widget.focusedBorderColor ?? colorScheme.primary)
-        : colorScheme.onSurfaceVariant;
-
-    final isMultiline =
-        _widget.expands ||
-        _widget.maxLines == null ||
-        (_widget.maxLines != null && _widget.maxLines! > 1);
-
-    final showClear =
-        _widget.showClearButton &&
-        enabled &&
-        !_widget.readOnly &&
-        _effectiveController.text.isNotEmpty;
-
-    final showPassword = _widget.obscureText && _widget.showPasswordToggle;
-
-    final effectiveContentPadding =
-        _widget.contentPadding ??
-        EdgeInsets.symmetric(
-          horizontal: 16,
-          vertical: _widget.isDense ? 10 : 14,
-        );
-
-    final defaultTextStyle = theme.textTheme.bodyLarge?.copyWith(
-      color: enabled
-          ? colorScheme.onSurface
-          : colorScheme.onSurface.withValues(alpha: 0.38),
-    );
-
-    final defaultLabelStyle = theme.textTheme.bodyMedium?.copyWith(
-      color: !enabled
-          ? colorScheme.onSurface.withValues(alpha: 0.38)
-          : hasError
-          ? resolvedErrorColor
-          : _isFocused
-          ? (_widget.focusedBorderColor ?? colorScheme.primary)
-          : colorScheme.onSurfaceVariant,
-      fontWeight: _isFocused ? FontWeight.w600 : FontWeight.w500,
-    );
-
-    final defaultHintStyle = theme.textTheme.bodyLarge?.copyWith(
-      color: colorScheme.onSurfaceVariant.withValues(
-        alpha: enabled ? 0.72 : 0.38,
       ),
-    );
-
-    final effectiveCounterText =
-        _widget.counterText ??
-        (_widget.maxLength != null
-            ? '${_effectiveController.text.length}/${_widget.maxLength}'
-            : null);
-
-    final hasFooter =
-        hasError ||
-        (_widget.helperText != null && _widget.helperText!.isNotEmpty) ||
-        (effectiveCounterText != null && effectiveCounterText.isNotEmpty);
-
-    return Padding(
-      padding: _widget.margin,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          GestureDetector(
-            onTap: enabled
-                ? () {
-                    if (!_effectiveFocusNode.hasFocus) {
-                      _effectiveFocusNode.requestFocus();
-                    }
-                    _widget.onTap?.call();
-                  }
-                : null,
-            behavior: HitTestBehavior.translucent,
-            child: AnimatedContainer(
-              duration: ExpressiveMotion.durationShort,
-              curve: ExpressiveMotion.springGentle,
-              decoration: BoxDecoration(
-                color: effectiveBg,
-                borderRadius: effectiveRadius,
-                border: Border.all(
-                  color: effectiveBorderColor,
-                  width: borderWidth,
-                ),
-              ),
-              padding: EdgeInsets.only(
-                left: _widget.prefixIcon != null ? 14 : 0,
-                right: (_widget.suffixIcon != null || showClear || showPassword)
-                    ? 10
-                    : 0,
-              ),
-              child: Row(
-                crossAxisAlignment: isMultiline
-                    ? CrossAxisAlignment.start
-                    : CrossAxisAlignment.center,
-                children: [
-                  if (_widget.prefixIcon != null) ...[
-                    Padding(
-                      padding: EdgeInsets.only(top: isMultiline ? 14 : 0),
-                      child: IconTheme(
-                        data: IconThemeData(color: iconColor, size: 22),
-                        child: _widget.prefixIcon!,
-                      ),
-                    ),
-                    const SizedBox(width: 4),
-                  ],
-                  Expanded(
-                    child: TextField(
-                      controller: _effectiveController,
-                      focusNode: _effectiveFocusNode,
-                      enabled: enabled,
-                      readOnly: _widget.readOnly,
-                      autofocus: _widget.autofocus,
-                      obscureText: _obscureText,
-                      obscuringCharacter: _widget.obscuringCharacter,
-                      autocorrect: _widget.autocorrect,
-                      enableSuggestions: _widget.enableSuggestions,
-                      keyboardType: _widget.keyboardType,
-                      textInputAction: _widget.textInputAction,
-                      textCapitalization: _widget.textCapitalization,
-                      textAlign: _widget.textAlign,
-                      textDirection: _widget.textDirection,
-                      maxLines: _widget.maxLines,
-                      minLines: _widget.minLines,
-                      expands: _widget.expands,
-                      maxLength: _widget.maxLength,
-                      maxLengthEnforcement: _widget.maxLengthEnforcement,
-                      inputFormatters: _widget.inputFormatters,
-                      autofillHints: _widget.autofillHints,
-                      enableInteractiveSelection:
-                          _widget.enableInteractiveSelection,
-                      scrollPadding: _widget.scrollPadding,
-                      style: _widget.style ?? defaultTextStyle,
-                      cursorColor: hasError
-                          ? resolvedErrorColor
-                          : (_widget.focusedBorderColor ?? colorScheme.primary),
-                      onChanged: (val) {
-                        didChange(val);
-                        _widget.onChanged?.call(val);
-                      },
-                      onSubmitted: _widget.onFieldSubmitted,
-                      onEditingComplete: _widget.onEditingComplete,
-                      onTap: _widget.onTap,
-                      onTapOutside: _widget.onTapOutside,
-                      decoration: InputDecoration(
-                        labelText: _widget.labelText,
-                        hintText: _widget.hintText,
-                        prefixText: _widget.prefixText,
-                        suffixText: _widget.suffixText,
-                        labelStyle: _widget.labelStyle ?? defaultLabelStyle,
-                        floatingLabelStyle:
-                            _widget.labelStyle ?? defaultLabelStyle,
-                        hintStyle: _widget.hintStyle ?? defaultHintStyle,
-                        floatingLabelBehavior: _widget.floatingLabelBehavior,
-                        isDense: _widget.isDense,
-                        contentPadding: effectiveContentPadding,
-                        counterText: '',
-                        border: InputBorder.none,
-                        enabledBorder: InputBorder.none,
-                        focusedBorder: InputBorder.none,
-                        errorBorder: InputBorder.none,
-                        focusedErrorBorder: InputBorder.none,
-                        disabledBorder: InputBorder.none,
-                      ),
-                    ),
-                  ),
-                  if (showClear)
-                    Padding(
-                      padding: EdgeInsets.only(top: isMultiline ? 10 : 0),
-                      child: Semantics(
-                        button: true,
-                        label: expressiveL10n.textFieldClearText,
-                        child: ExpressivePressable(
-                          onTap: _handleClear,
-                          borderRadius: BorderRadius.circular(999),
-                          child: Padding(
-                            padding: const EdgeInsets.all(6),
-                            child: HugeIcon(
-                              icon: HugeIcons.strokeRoundedCancel01,
-                              color: colorScheme.onSurfaceVariant,
-                              size: 18,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  if (showPassword)
-                    Padding(
-                      padding: EdgeInsets.only(top: isMultiline ? 10 : 0),
-                      child: Semantics(
-                        button: true,
-                        label: _obscureText
-                            ? expressiveL10n.textFieldShowPassword
-                            : expressiveL10n.textFieldHidePassword,
-                        child: ExpressivePressable(
-                          onTap: _togglePasswordVisibility,
-                          borderRadius: BorderRadius.circular(999),
-                          child: Padding(
-                            padding: const EdgeInsets.all(6),
-                            child: HugeIcon(
-                              icon: _obscureText
-                                  ? HugeIcons.strokeRoundedView
-                                  : HugeIcons.strokeRoundedViewOffSlash,
-                              color: iconColor,
-                              size: 20,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  if (_widget.suffixIcon != null)
-                    Padding(
-                      padding: EdgeInsets.only(
-                        left: (showClear || showPassword) ? 2 : 4,
-                        top: isMultiline ? 14 : 0,
-                      ),
-                      child: IconTheme(
-                        data: IconThemeData(color: iconColor, size: 22),
-                        child: _widget.suffixIcon!,
-                      ),
-                    ),
-                ],
-              ),
-            ),
-          ),
-          AnimatedSize(
-            duration: ExpressiveMotion.durationShort,
-            curve: ExpressiveMotion.springGentle,
-            alignment: Alignment.topLeft,
-            child: hasFooter
-                ? Padding(
-                    padding: const EdgeInsets.only(left: 16, right: 16, top: 6),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: hasError
-                              ? Text(
-                                  effectiveErrorText,
-                                  style:
-                                      _widget.errorStyle ??
-                                      theme.textTheme.bodySmall?.copyWith(
-                                        color: resolvedErrorColor,
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                )
-                              : (_widget.helperText != null &&
-                                    _widget.helperText!.isNotEmpty)
-                              ? Text(
-                                  _widget.helperText!,
-                                  style:
-                                      _widget.helperStyle ??
-                                      theme.textTheme.bodySmall?.copyWith(
-                                        color: colorScheme.onSurfaceVariant,
-                                      ),
-                                )
-                              : const SizedBox.shrink(),
-                        ),
-                        if (effectiveCounterText != null &&
-                            effectiveCounterText.isNotEmpty) ...[
-                          const SizedBox(width: 8),
-                          Text(
-                            effectiveCounterText,
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              color: hasError
-                                  ? resolvedErrorColor
-                                  : colorScheme.onSurfaceVariant,
-                            ),
-                          ),
-                        ],
-                      ],
-                    ),
-                  )
-                : const SizedBox.shrink(),
-          ),
-        ],
+      ExpressiveDesignSystem.material ||
+      ExpressiveDesignSystem.auto => buildMaterialExpressiveTextFormField(
+        context: context,
+        controller: _effectiveController,
+        focusNode: _effectiveFocusNode,
+        isFocused: _isFocused,
+        obscureText: _obscureText,
+        enabled: _widget.enabled,
+        variant: _widget.variant,
+        fieldState: this,
+        onClear: _handleClear,
+        onTogglePassword: _togglePasswordVisibility,
+        labelText: _widget.labelText,
+        hintText: _widget.hintText,
+        helperText: _widget.helperText,
+        errorText: _widget.errorText,
+        prefixText: _widget.prefixText,
+        suffixText: _widget.suffixText,
+        counterText: _widget.counterText,
+        prefixIcon: _widget.prefixIcon,
+        suffixIcon: _widget.suffixIcon,
+        floatingLabelBehavior: _widget.floatingLabelBehavior,
+        borderRadius: _widget.borderRadius,
+        focusedBorderRadius: _widget.focusedBorderRadius,
+        backgroundColor: _widget.backgroundColor,
+        focusedBackgroundColor: _widget.focusedBackgroundColor,
+        borderColor: _widget.borderColor,
+        focusedBorderColor: _widget.focusedBorderColor,
+        errorColor: _widget.errorColor,
+        contentPadding: _widget.contentPadding,
+        margin: _widget.margin,
+        isDense: _widget.isDense,
+        showClearButton: _widget.showClearButton,
+        showPasswordToggle: _widget.showPasswordToggle,
+        style: _widget.style,
+        labelStyle: _widget.labelStyle,
+        hintStyle: _widget.hintStyle,
+        helperStyle: _widget.helperStyle,
+        errorStyle: _widget.errorStyle,
+        keyboardType: _widget.keyboardType,
+        textInputAction: _widget.textInputAction,
+        textCapitalization: _widget.textCapitalization,
+        textAlign: _widget.textAlign,
+        textDirection: _widget.textDirection,
+        autofocus: _widget.autofocus,
+        readOnly: _widget.readOnly,
+        widgetObscureText: _widget.obscureText,
+        obscuringCharacter: _widget.obscuringCharacter,
+        autocorrect: _widget.autocorrect,
+        enableSuggestions: _widget.enableSuggestions,
+        maxLines: _widget.maxLines,
+        minLines: _widget.minLines,
+        expands: _widget.expands,
+        maxLength: _widget.maxLength,
+        maxLengthEnforcement: _widget.maxLengthEnforcement,
+        inputFormatters: _widget.inputFormatters,
+        autofillHints: _widget.autofillHints,
+        enableInteractiveSelection: _widget.enableInteractiveSelection,
+        scrollPadding: _widget.scrollPadding,
+        onChanged: _widget.onChanged,
+        onFieldSubmitted: _widget.onFieldSubmitted,
+        onEditingComplete: _widget.onEditingComplete,
+        onTap: _widget.onTap,
+        onTapOutside: _widget.onTapOutside,
       ),
-    );
+    };
   }
 }

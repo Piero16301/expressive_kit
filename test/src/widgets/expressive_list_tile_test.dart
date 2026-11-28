@@ -1,4 +1,4 @@
-import 'package:expressive_kit/src/widgets/widgets.dart';
+import 'package:expressive_kit/expressive_kit.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
@@ -266,6 +266,40 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Should Not Open'), findsNothing);
+    });
+
+    testWidgets('dispatches ExpressiveBadge and ExpressiveListTile to Fluent', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Column(
+              children: [
+                const ExpressiveBadge(
+                  icon: Icon(Icons.star),
+                  designSystem: ExpressiveDesignSystem.fluent,
+                ),
+                ExpressiveListTile.modal(
+                  title: const Text('Modal Tile'),
+                  designSystem: ExpressiveDesignSystem.fluent,
+                  modalItemsBuilder: (_) => const [Text('Modal Item')],
+                ),
+                ExpressiveListTile.switchTile(
+                  title: const Text('Switch Tile'),
+                  value: true,
+                  designSystem: ExpressiveDesignSystem.fluent,
+                  onChanged: (_) {},
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+
+      await tester.tap(find.text('Modal Tile'));
+      await tester.pumpAndSettle();
+      expect(find.text('Modal Item'), findsOneWidget);
     });
   });
 }

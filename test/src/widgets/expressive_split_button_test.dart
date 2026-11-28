@@ -1,4 +1,4 @@
-import 'package:expressive_kit/src/widgets/widgets.dart';
+import 'package:expressive_kit/expressive_kit.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -66,6 +66,24 @@ void main() {
       await tester.tap(find.byIcon(Icons.arrow_drop_down));
       await tester.pumpAndSettle();
       expect(trailingPressed, isTrue);
+    });
+
+    testWidgets('dispatches to Fluent when designSystem is fluent', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: ExpressiveSplitButton(
+              label: 'Run',
+              designSystem: ExpressiveDesignSystem.fluent,
+              onPressed: () {},
+              onTrailingPressed: () {},
+            ),
+          ),
+        ),
+      );
+      expect(find.byType(ExpressiveSplitButton), findsOneWidget);
     });
   });
 }

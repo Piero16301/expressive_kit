@@ -239,5 +239,23 @@ void main() {
         expect(find.text('Fallback'), findsOneWidget);
       },
     );
+
+    testWidgets('dispatches to Fluent when designSystem is fluent', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: ExpressiveDropdownButton<String>(
+              label: 'Fluent Dropdown',
+              items: const [ExpressiveDropdownItem(value: 'a', label: 'A')],
+              designSystem: ExpressiveDesignSystem.fluent,
+              onChanged: (_) {},
+            ),
+          ),
+        ),
+      );
+      expect(find.text('Fluent Dropdown'), findsOneWidget);
+    });
   });
 }

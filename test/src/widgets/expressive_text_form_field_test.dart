@@ -372,5 +372,23 @@ void main() {
         expect(tapped, isTrue);
       },
     );
+
+    testWidgets('dispatches to Fluent when designSystem is fluent', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Form(
+              child: ExpressiveTextFormField(
+                labelText: 'Fluent Field',
+                designSystem: ExpressiveDesignSystem.fluent,
+              ),
+            ),
+          ),
+        ),
+      );
+      expect(find.text('Fluent Field'), findsOneWidget);
+    });
   });
 }

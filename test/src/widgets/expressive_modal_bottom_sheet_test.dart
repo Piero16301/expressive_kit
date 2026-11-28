@@ -85,5 +85,30 @@ void main() {
         expect(find.text('Custom Body'), findsOneWidget);
       },
     );
+
+    testWidgets('dispatches to Fluent when designSystem is fluent', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Builder(
+              builder: (context) => ElevatedButton(
+                onPressed: () => showExpressiveModalBottomSheet<void>(
+                  context: context,
+                  title: 'Fluent Sheet',
+                  designSystem: ExpressiveDesignSystem.fluent,
+                  itemsBuilder: (_) => const [Text('Sheet Item')],
+                ),
+                child: const Text('Open Fluent Sheet'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('Open Fluent Sheet'));
+      await tester.pumpAndSettle();
+      expect(find.text('Fluent Sheet'), findsOneWidget);
+    });
   });
 }

@@ -1,4 +1,4 @@
-import 'package:expressive_kit/src/widgets/widgets.dart';
+import 'package:expressive_kit/expressive_kit.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -88,5 +88,31 @@ void main() {
         expect(find.byType(Divider), findsNothing);
       },
     );
+
+    testWidgets('dispatches ExpressiveCard and ExpressiveCardGroup to Fluent', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(
+            body: Column(
+              children: [
+                ExpressiveCard(
+                  designSystem: ExpressiveDesignSystem.fluent,
+                  child: Text('Fluent Card'),
+                ),
+                ExpressiveCardGroup(
+                  title: 'Fluent Group',
+                  designSystem: ExpressiveDesignSystem.fluent,
+                  children: [Text('Row')],
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+      expect(find.text('Fluent Card'), findsOneWidget);
+      expect(find.text('Fluent Group'), findsOneWidget);
+    });
   });
 }

@@ -1,3 +1,6 @@
+/// Barrel interno de implementaciones Microsoft Fluent 2 (no exportar).
+library;
+
 export 'theme/fluent_pressable.dart';
 export 'theme/fluent_tokens.dart';
 export 'widgets/fluent_alert_dialog.dart';

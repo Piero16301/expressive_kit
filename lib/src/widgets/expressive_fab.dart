@@ -1,12 +1,12 @@
 import 'package:expressive_kit/src/design_system/design_system.dart';
 import 'package:expressive_kit/src/fluent/fluent.dart';
-import 'package:expressive_kit/src/widgets/widgets.dart';
+import 'package:expressive_kit/src/material/material.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Tamaño para [ExpressiveFab].
 enum ExpressiveFabSize {
-  small(size: 44, iconSize: 20, borderRadius: 14),
-  regular(size: 56, iconSize: 24, borderRadius: 18),
+  small(size: 40, iconSize: 24, borderRadius: 12),
+  regular(size: 56, iconSize: 24, borderRadius: 16),
   large(size: 96, iconSize: 36, borderRadius: 28);
 
   const ExpressiveFabSize({
@@ -20,8 +20,8 @@ enum ExpressiveFabSize {
   final double borderRadius;
 }
 
-/// Floating Action Button de Material 3 Expressive con formas squircle
-/// adaptativas, variantes de color tonal y física de rebote.
+/// Floating Action Button adaptativo que renderiza Material 3 Expressive o
+/// Microsoft Fluent 2 según [designSystem].
 class ExpressiveFab extends StatelessWidget {
   const ExpressiveFab({
     required this.icon,
@@ -46,9 +46,8 @@ class ExpressiveFab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (resolveDesignSystem(context, designSystem) ==
-        ExpressiveDesignSystem.fluent) {
-      return FluentFab(
+    return switch (resolveDesignSystem(context, designSystem)) {
+      ExpressiveDesignSystem.fluent => FluentFab(
         icon: icon,
         onPressed: onPressed,
         size: size,
@@ -56,65 +55,23 @@ class ExpressiveFab extends StatelessWidget {
         foregroundColor: foregroundColor,
         elevation: elevation,
         tooltip: tooltip,
-      );
-    }
-
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-    final isEnabled = onPressed != null;
-
-    final bg =
-        backgroundColor ??
-        (isEnabled
-            ? colorScheme.primaryContainer
-            : colorScheme.onSurface.withValues(alpha: 0.12));
-    final fg =
-        foregroundColor ??
-        (isEnabled
-            ? colorScheme.onPrimaryContainer
-            : colorScheme.onSurface.withValues(alpha: 0.38));
-
-    final button = Material(
-      color: Colors.transparent,
-      child: Container(
-        width: size.size,
-        height: size.size,
-        decoration: BoxDecoration(
-          color: bg,
-          borderRadius: BorderRadius.circular(size.borderRadius),
-          boxShadow: elevation > 0 && isEnabled
-              ? [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.2),
-                    blurRadius: elevation * 2,
-                    offset: Offset(0, elevation),
-                  ),
-                ]
-              : null,
-        ),
-        child: Center(
-          child: IconTheme(
-            data: IconThemeData(color: fg, size: size.iconSize),
-            child: icon,
-          ),
-        ),
       ),
-    );
-
-    final interactive = ExpressivePressable(
-      enabled: isEnabled,
-      onTap: onPressed,
-      child: button,
-    );
-
-    return tooltip != null
-        ? Tooltip(message: tooltip, child: interactive)
-        : interactive;
+      ExpressiveDesignSystem.material ||
+      ExpressiveDesignSystem.auto => MaterialExpressiveFab(
+        icon: icon,
+        onPressed: onPressed,
+        size: size,
+        backgroundColor: backgroundColor,
+        foregroundColor: foregroundColor,
+        elevation: elevation,
+        tooltip: tooltip,
+      ),
+    };
   }
 }
 
-/// Extended Floating Action Button de Material 3 Expressive con etiqueta e
-/// icono.
+/// Extended Floating Action Button adaptativo que renderiza Material 3
+/// Expressive o Microsoft Fluent 2 según [designSystem].
 class ExpressiveExtendedFab extends StatelessWidget {
   const ExpressiveExtendedFab({
     required this.label,
@@ -141,9 +98,8 @@ class ExpressiveExtendedFab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (resolveDesignSystem(context, designSystem) ==
-        ExpressiveDesignSystem.fluent) {
-      return FluentExtendedFab(
+    return switch (resolveDesignSystem(context, designSystem)) {
+      ExpressiveDesignSystem.fluent => FluentExtendedFab(
         label: label,
         icon: icon,
         onPressed: onPressed,
@@ -152,67 +108,18 @@ class ExpressiveExtendedFab extends StatelessWidget {
         foregroundColor: foregroundColor,
         elevation: elevation,
         tooltip: tooltip,
-      );
-    }
-
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-    final isEnabled = onPressed != null;
-
-    final bg =
-        backgroundColor ??
-        (isEnabled
-            ? colorScheme.primaryContainer
-            : colorScheme.onSurface.withValues(alpha: 0.12));
-    final fg =
-        foregroundColor ??
-        (isEnabled
-            ? colorScheme.onPrimaryContainer
-            : colorScheme.onSurface.withValues(alpha: 0.38));
-
-    final button = Container(
-      height: height,
-      padding: const EdgeInsets.symmetric(horizontal: 20),
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(height / 2),
-        boxShadow: elevation > 0 && isEnabled
-            ? [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.2),
-                  blurRadius: elevation * 2,
-                  offset: Offset(0, elevation),
-                ),
-              ]
-            : null,
       ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          IconTheme(
-            data: IconThemeData(color: fg, size: 24),
-            child: icon,
-          ),
-          const SizedBox(width: 12),
-          Text(
-            label,
-            style: theme.textTheme.labelLarge?.copyWith(
-              fontWeight: FontWeight.w600,
-              color: fg,
-            ),
-          ),
-        ],
+      ExpressiveDesignSystem.material ||
+      ExpressiveDesignSystem.auto => MaterialExpressiveExtendedFab(
+        label: label,
+        icon: icon,
+        onPressed: onPressed,
+        height: height,
+        backgroundColor: backgroundColor,
+        foregroundColor: foregroundColor,
+        elevation: elevation,
+        tooltip: tooltip,
       ),
-    );
-
-    final interactive = ExpressivePressable(
-      enabled: isEnabled,
-      onTap: onPressed,
-      child: button,
-    );
-
-    return tooltip != null
-        ? Tooltip(message: tooltip, child: interactive)
-        : interactive;
+    };
   }
 }

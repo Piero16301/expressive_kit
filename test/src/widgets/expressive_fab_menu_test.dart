@@ -1,4 +1,4 @@
-import 'package:expressive_kit/src/widgets/widgets.dart';
+import 'package:expressive_kit/expressive_kit.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -77,6 +77,28 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Bookmark'), findsNothing);
+    });
+
+    testWidgets('dispatches to Fluent when designSystem is fluent', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            floatingActionButton: ExpressiveFabMenu(
+              designSystem: ExpressiveDesignSystem.fluent,
+              items: [
+                ExpressiveFabMenuItem(
+                  icon: const Icon(Icons.add),
+                  label: 'New',
+                  onTap: () {},
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+      expect(find.byType(ExpressiveFabMenu), findsOneWidget);
     });
   });
 }

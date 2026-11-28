@@ -1,36 +1,38 @@
 ---
 name: expressive-kit
-description: Use this skill to implement, style, or migrate Flutter applications using expressive_kit (Material 3 Expressive design system, themes, typography, and motion).
+description: Use this skill to implement, style, or migrate Flutter applications using expressive_kit (adaptive Material 3 Expressive and Fluent 2 design system via unified Expressive* components, themes, typography, localization, and motion).
 ---
 
 # Expressive Kit — AI Agent Skill & Implementation Guide
 
-`expressive_kit` is a Flutter design system implementing **Material 3 Expressive** guidelines. It provides expressive shapes (24dp+ rounded corners, organic pills), authentic spring physics, wavy progress indicators, curated variable fonts, and high-cohesion interactive components.
+`expressive_kit` is an adaptive Flutter UI kit that exposes a single unified `Expressive*` API (`package:expressive_kit/expressive_kit.dart`). Every `Expressive*` component automatically adapts to the host operating system (`TargetPlatform`) or to an explicit `ExpressiveDesignSystem` override (`auto`, `material`, `fluent`), providing cohesive shapes, physical motion curves, wavy progress indicators, bundled variable fonts, and built-in localization.
+
+> **IMPORTANT API RULE**: Always import `package:expressive_kit/expressive_kit.dart` and use **only** the public `Expressive*` components, helpers, tokens, and models documented below. Never import or reference internal package implementation files under `lib/src/`.
 
 Use this guide to:
-1. Initialize or configure themes and fonts in any Flutter app.
-2. Build new UI interfaces using `expressive_kit` components.
-3. Migrate and replace standard Flutter widgets (Material/Cupertino) or third-party libraries with `expressive_kit` equivalents.
+1. Initialize or configure themes, adaptive design system scope, fonts, and localizations in any Flutter app.
+2. Build new UI interfaces using `Expressive*` components.
+3. Migrate and replace standard Flutter widgets (Material/Cupertino) with `Expressive*` equivalents.
 
 ---
 
 ## 1. Quick Setup & Dependencies
 
-Always ensure `pubspec.yaml` has the required dependencies:
+Ensure `pubspec.yaml` includes `expressive_kit` and `hugeicons`:
 
 ```yaml
 dependencies:
   flutter:
     sdk: flutter
-  expressive_kit: ^0.1.3
+  expressive_kit: ^1.0.0
   hugeicons: ^4.4.0
 ```
 
-> **CRITICAL RULE FOR ICONS**: All components in `expressive_kit` use **HugeIcons**. Never use Flutter's default `Icons.xxx` (Material Icons) inside `expressive_kit` components; always use:
+> **CRITICAL RULE FOR ICONS**: All `Expressive*` components are designed to pair with **HugeIcons**. Prefer `HugeIcon` over Flutter's default `Icons.xxx`:
 > ```dart
 > import 'package:hugeicons/hugeicons.dart';
-> 
-> HugeIcon(
+>
+> const HugeIcon(
 >   icon: HugeIcons.strokeRoundedSparkles,
 >   color: Colors.white,
 >   size: 20,
@@ -39,26 +41,50 @@ dependencies:
 
 ---
 
-## 2. Theme & Typography Configuration
+## 2. Adaptive Design System (`ExpressiveDesignSystem`)
 
-### 2.1 Applying `ExpressiveTheme`
+Every `Expressive*` widget accepts an optional `designSystem` parameter defaulting to `ExpressiveDesignSystem.auto`:
+- `ExpressiveDesignSystem.auto`: resolves automatically from the platform (`TargetPlatform.windows` adapts to desktop Fluent styling; other platforms adapt to Material 3 Expressive).
+- `ExpressiveDesignSystem.material`: forces Material 3 Expressive styling.
+- `ExpressiveDesignSystem.fluent`: forces desktop Fluent styling.
+
+Use `ExpressiveDesignSystemScope` to set a default for a widget subtree, or pass `designSystem:` directly to any `Expressive*` widget:
+
+```dart
+ExpressiveDesignSystemScope(
+  designSystem: ExpressiveDesignSystem.fluent,
+  child: Column(
+    children: [
+      ExpressiveButton(label: 'Follows Scope', onPressed: () {}),
+      ExpressiveButton(
+        label: 'Per-Widget Override',
+        designSystem: ExpressiveDesignSystem.material,
+        onPressed: () {},
+      ),
+    ],
+  ),
+);
+
+// Programmatic resolution inside custom widgets:
+final activeSystem = resolveDesignSystem(context);
+```
+
+---
+
+## 3. Theme, Typography, Colors & Localization
+
+### 3.1 Applying `ExpressiveTheme`
 Replace standard `ThemeData` inside `MaterialApp`:
 
 ```dart
-import 'package:material_ui/material_ui.dart';
 import 'package:expressive_kit/expressive_kit.dart';
-
-void main() {
-  runApp(const MyApp());
-}
+import 'package:material_ui/material_ui.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    const primaryColor = Color(0xFF6750A4); // Any brand color
-
     return MaterialApp(
       title: 'Expressive App',
       theme: ExpressiveTheme.light(
@@ -78,8 +104,8 @@ class MyApp extends StatelessWidget {
 }
 ```
 
-### 2.2 Bundled Variable Fonts (`ExpressiveFonts`)
-The package includes 9 bundled variable font families ready to use without external network requests:
+### 3.2 Bundled Variable Fonts (`ExpressiveFonts`)
+9 bundled variable font families ready to use with zero network requests:
 
 | Constant | Font Name | Best For |
 | :--- | :--- | :--- |
@@ -88,90 +114,51 @@ The package includes 9 bundled variable font families ready to use without exter
 | `ExpressiveFonts.montserrat` | Montserrat | Geometric, punchy branding & cards |
 | `ExpressiveFonts.nunito` | Nunito | Rounded sans • Friendly & playful |
 | `ExpressiveFonts.openSans` | Open Sans | Humanist sans • Neutral mobile UI |
-| `ExpressiveFonts.orbitron` | Orbitron | Futuristic, tech, crypto, numbers |
+| `ExpressiveFonts.orbitron` | Orbitron | Futuristic, tech, numbers |
 | `ExpressiveFonts.playfairDisplay` | Playfair Display | High-contrast classical serif |
 | `ExpressiveFonts.roboto` | Roboto | Neo-grotesque sans • Standard copy |
 | `ExpressiveFonts.sourceCodePro` | Source Code Pro | Monospace • Code & terminals |
 
-To inspect all available fonts:
 ```dart
 final allFonts = ExpressiveFonts.availableFonts; // static const Map<String, String>
 ```
 
-To apply to individual text styles:
+### 3.3 Color Palette & Helpers (`ExpressiveColors`)
 ```dart
-Text(
-  'Expressive Heading',
-  style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-    fontFamily: ExpressiveFonts.orbitron,
-    fontWeight: FontWeight.bold,
-  ),
-);
-```
-
-### 2.3 Color Palette & Helpers (`ExpressiveColors`)
-Dynamic color palette with standard keys and color-matching:
-
-```dart
-// Predefined default color
 final defaultColor = ExpressiveColors.defaultColor; // Colors.teal
-
-// Lookup color by key or get key from Color
 final redColor = ExpressiveColors.fromKey('RED');
 final colorKey = ExpressiveColors.toKey(Colors.teal); // 'TEAL'
 final palette = ExpressiveColors.palette; // 19 curated colors
 ```
 
-### 2.4 Built-in Localization (`ExpressiveLocalizations`)
-Ready-to-use localizations across 6 locales (`en`, `es`, `it`, `de`, `fr`, `pt`):
+### 3.4 Built-in Localization (`ExpressiveLocalizations` & `ExpressiveLanguages`)
+Supports 6 locales (`en`, `es`, `it`, `de`, `fr`, `pt`):
 
 ```dart
 // Context extensions via ExpressiveLocalizationExtensions
-final themeLabel = ThemeMode.system.localizedName(context);       // e.g. "Sistema" / "System"
-final localeLabel = const Locale('it').localizedName(context);    // e.g. "Italiano" / "Italian"
-final colorLabel = Colors.teal.localizedName(context);            // e.g. "Turquesa" / "Teal"
-```
+final themeLabel = ThemeMode.system.localizedName(context);
+final localeLabel = const Locale('it').localizedName(context);
+final colorLabel = Colors.teal.localizedName(context);
 
-### 2.5 Supported Locales & Utilities (`ExpressiveLanguages`)
-Predefined locale constants and utilities:
-
-```dart
-// Predefined default locale (English)
+// Locale utilities
 final defaultLocale = ExpressiveLanguages.defaultLocale; // Locale('en', 'US')
-
-// Supported locales list ready for MaterialApp
 final locales = ExpressiveLanguages.supportedLocales;
-// [ Locale('en', 'US'), Locale('es', 'ES'), Locale('it', 'IT'), ... ]
-
-// Individual constants
-const english = ExpressiveLanguages.english;
-const spanish = ExpressiveLanguages.spanish;
-
-// Resolve from language code
 final resolved = ExpressiveLanguages.fromLanguageCode('es'); // Locale('es', 'ES')
 ```
 
-### 2.6 Theme Persistence & Helpers (`ExpressiveTheme` / `ThemeHelper`)
-Standardized conversion for saving and restoring `ThemeMode` in local storage (`SharedPreferences`, `Hive`, `HydratedBloc`, etc.):
-
+### 3.5 Theme Persistence (`ExpressiveTheme` / `ThemeHelper`)
 ```dart
-// Serialize to String key ('LIGHT', 'DARK', 'SYSTEM')
 final key = ExpressiveTheme.toKey(ThemeMode.dark); // 'DARK'
-final directKey = ThemeMode.system.key;            // 'SYSTEM' (extension getter)
-
-// Deserialize from String key
-final theme = ExpressiveTheme.fromKey(savedKey);   // ThemeMode (fallback: defaultTheme)
-
-// Compatibility helpers (ThemeHelper / ExpressiveThemeHelper)
-final name = ThemeHelper.getThemeName(themeMode);
+final directKey = ThemeMode.system.key;            // 'SYSTEM'
+final theme = ExpressiveTheme.fromKey(key);        // ThemeMode
+final name = ThemeHelper.getThemeName(theme);
 final mode = ThemeHelper.getThemeByName(name, fallback: ThemeMode.light);
 ```
 
-### 2.7 Cross-Cutting Models (`AppDeviceInfo`, `AppPackageInfo`)
-Standardized immutable models built with `Equatable` for application telemetry, analytics, and metadata:
+### 3.6 Cross-Cutting Models (`AppDeviceInfo`, `AppPackageInfo`)
+Immutable `Equatable` models with `toJson()`, `fromJson()`, and `copyWith()`:
 
 ```dart
-// Device information model
 final deviceInfo = AppDeviceInfo(
   id: 'device_01',
   model: 'Pixel 9 Pro',
@@ -185,81 +172,84 @@ final deviceInfo = AppDeviceInfo(
   isPhysicalDevice: true,
 );
 
-final deviceJson = deviceInfo.toJson();
-final restoredDevice = AppDeviceInfo.fromJson(deviceJson);
-final updatedDevice = deviceInfo.copyWith(isLowRamDevice: true);
-
-// Package information model
 final packageInfo = AppPackageInfo(
   appName: 'Expressive Showcase',
   version: '1.0.0',
   buildNumber: '1',
   updateTime: DateTime.now(),
 );
-
-final packageJson = packageInfo.toJson(); // updateTime formatted as ISO 8601 UTC
-final restoredPackage = AppPackageInfo.fromJson(packageJson);
-final updatedPackage = packageInfo.copyWith(version: '1.0.1');
 ```
 
 ---
 
-## 3. Motion & Animation Tokens (`ExpressiveMotion`)
-
-Use `ExpressiveMotion` tokens for smooth, physical spring transitions:
+## 4. Motion & Tactile Feedback (`ExpressiveMotion` & `ExpressivePressable`)
 
 ```dart
 // Curves
-ExpressiveMotion.springBouncy    // Spring curve for playful taps & pills
-ExpressiveMotion.springGentle    // Gentle spring for smooth transitions
-ExpressiveMotion.emphasized      // Emphasized M3 curve
+ExpressiveMotion.springBouncy
+ExpressiveMotion.springGentle
+ExpressiveMotion.emphasized
 
 // Durations
-ExpressiveMotion.shortDuration    // 150ms
-ExpressiveMotion.mediumDuration   // 300ms
-ExpressiveMotion.longDuration     // 500ms
+ExpressiveMotion.durationShort    // 150ms
+ExpressiveMotion.durationMedium   // 300ms
+ExpressiveMotion.durationLong     // 500ms
+```
 
-// Radii
-ExpressiveMotion.expressivePillRadius  // 999.0 (Capsule/Pill)
-ExpressiveMotion.cardRadius            // 24.0
-ExpressiveMotion.sheetRadius           // 28.0
+```dart
+ExpressivePressable(
+  onTap: () => print('Tapped'),
+  child: Container(
+    padding: const EdgeInsets.all(16),
+    decoration: BoxDecoration(
+      color: Theme.of(context).colorScheme.primaryContainer,
+      borderRadius: BorderRadius.circular(16),
+    ),
+    child: const Text('Tap for tactile feedback'),
+  ),
+)
 ```
 
 ---
 
-## 4. Components Catalog & Usage
+## 5. Components Catalog & Usage (`Expressive*`)
 
-### 4.1 Buttons & Triggers
+All `Expressive*` widgets support `designSystem: ExpressiveDesignSystem.auto` (optional).
+
+### 5.1 Buttons & Triggers
 
 #### • `ExpressiveButton`
-Action buttons with filled, tonal, and outlined styles, full-width support, and built-in loading spinners:
+Variants: `ExpressiveButtonVariant.filled`, `.tonal`, `.elevated`, `.outlined`, `.text` (and named constructors `.filled()`, `.tonal()`, `.elevated()`, `.outlined()`, `.text()`).
+Sizes: `ExpressiveButtonSize.extraSmall`, `.small`, `.medium`, `.large`, `.extraLarge`.
 
 ```dart
-ExpressiveButton(
+ExpressiveButton.filled(
   label: 'Get Started',
   icon: const HugeIcon(icon: HugeIcons.strokeRoundedArrowRight01, size: 20),
-  variant: ExpressiveButtonVariant.filled, // or .tonal, .outlined
+  trailingIcon: const HugeIcon(icon: HugeIcons.strokeRoundedSparkles, size: 18),
+  size: ExpressiveButtonSize.medium,
   isLoading: false,
-  isFullWidth: false,
+  isExpanded: false,
   onPressed: () {},
 )
 ```
 
 #### • `ExpressiveSplitButton`
-Combined primary action with expandable secondary dropdown trigger:
+Primary button + contextual trailing action sharing `ExpressiveButtonVariant` and `ExpressiveButtonSize`:
 
 ```dart
 ExpressiveSplitButton(
   label: 'Export Document',
   leadingIcon: const HugeIcon(icon: HugeIcons.strokeRoundedDownload01, size: 20),
   variant: ExpressiveButtonVariant.filled,
-  onPressed: () => print('Primary export clicked'),
-  onTrailingPressed: () => print('Open export formats dropdown'),
+  size: ExpressiveButtonSize.medium,
+  onPressed: () => print('Primary export tapped'),
+  onTrailingPressed: () => print('Open export formats'),
 )
 ```
 
-#### • `ExpressiveButtonGroup`
-Segmented selection control with spring-animated sliding pill:
+#### • `ExpressiveButtonGroup<T>`
+Option selector (`ExpressiveButtonGroupItem<T>`) with optional icons, `isExpanded`, `height`, `backgroundColor`, `selectedColor`, and `borderRadius`:
 
 ```dart
 ExpressiveButtonGroup<String>(
@@ -281,80 +271,74 @@ ExpressiveButtonGroup<String>(
 ```
 
 #### • `ExpressiveIconButton`
-Icon buttons with distinctive expressive shapes and optional notification badges:
+Shapes: `.circle()`, `.squircle()`, or `shape: ExpressiveIconButtonShape.roundedRectangle`.
+Variants: `ExpressiveIconButtonVariant.standard`, `.tonal`, `.filled`, `.outlined`.
+Sizes: `ExpressiveIconButtonSize.small`, `.medium`, `.large`. Supports `badgeText`, `showBadgeDot`, and `tooltip`:
 
 ```dart
-// Circle
 ExpressiveIconButton.circle(
   icon: const HugeIcon(icon: HugeIcons.strokeRoundedFavourite),
   variant: ExpressiveIconButtonVariant.filled,
+  size: ExpressiveIconButtonSize.medium,
   onPressed: () {},
 )
 
-// Squircle (Smooth Rounded Corner)
 ExpressiveIconButton.squircle(
-  icon: const HugeIcon(icon: HugeIcons.strokeRoundedCamera01),
+  icon: const HugeIcon(icon: HugeIcons.strokeRoundedMail01),
   variant: ExpressiveIconButtonVariant.tonal,
-  badgeText: '3',
-  onPressed: () {},
-)
-
-// Rounded Rectangle
-ExpressiveIconButton.roundedRectangle(
-  icon: const HugeIcon(icon: HugeIcons.strokeRoundedSettings01),
-  variant: ExpressiveIconButtonVariant.outlined,
-  showBadgeDot: true,
+  badgeText: '9+',
   onPressed: () {},
 )
 ```
 
 ---
 
-### 4.2 Form & Interactive Controls
+### 5.2 Form & Interactive Controls
+
+#### • `ExpressiveRadioButton<T>`
+Supports `value`, `groupValue`, `onChanged`, `toggleable`, `label`, `subtitle`, `isError`, `activeColor`, and `inactiveColor`:
+
+```dart
+ExpressiveRadioButton<String>(
+  value: 'standard',
+  groupValue: selectedOption,
+  label: 'Standard',
+  subtitle: 'Default delivery cadence',
+  toggleable: true,
+  onChanged: (val) => setState(() => selectedOption = val),
+)
+```
 
 #### • `ExpressiveSwitch`
-Organic toggle with animated custom icons and tactile bounce:
+Supports `value`, `onChanged`, `showIcons`, `activeThumbIcon`, `inactiveThumbIcon`, and custom track/thumb colors:
 
 ```dart
 ExpressiveSwitch(
   value: isEnabled,
   onChanged: (val) => setState(() => isEnabled = val),
-  activeIcon: const HugeIcon(icon: HugeIcons.strokeRoundedCheckmarkBadge01, size: 16),
-  inactiveIcon: const HugeIcon(icon: HugeIcons.strokeRoundedCancel01, size: 16),
 )
 ```
 
 #### • `ExpressiveSlider`
-Slider with thick capsule track, optional step `divisions`, custom stepper `step`, `onChangeStart`/`onChangeEnd` callbacks, and `-`/`+` stepper buttons (shown automatically when `divisions` is set):
+Supports `value`, `min`, `max`, `divisions`, `step`, `title`, `subtitle`, `showSteppers` (auto-shown when `divisions > 0`), `onChangeStart`, `onChanged`, and `onChangeEnd`:
 
 ```dart
 ExpressiveSlider(
-  value: sliderValue, // 0.0 - 100.0
+  value: sliderValue,
   min: 0,
   max: 100,
   divisions: 20,
   step: 5,
   title: 'Volume',
-  onChangeStart: (val) => print('Start: $val'),
+  subtitle: 'Media & notifications',
+  onChangeStart: (val) {},
   onChanged: (val) => setState(() => sliderValue = val),
-  onChangeEnd: (val) => print('End: $val'),
-)
-```
-
-#### • `ExpressiveSearchBar`
-Curved search input with dynamic leading/trailing actions and clear button:
-
-```dart
-ExpressiveSearchBar(
-  hintText: 'Search documents, files...',
-  onChanged: (query) => filterItems(query),
-  onTrailingPressed: () => openFilterModal(),
-  trailingIcon: const HugeIcon(icon: HugeIcons.strokeRoundedFilter, size: 20),
+  onChangeEnd: (val) {},
 )
 ```
 
 #### • `ExpressiveTextFormField`
-Configurable Material 3 Expressive `FormField<String>` with `filled`, `outlined`, and `tonal` variants, focus corner morphing, `Form` validation, and built-in `HugeIcons` clear and password-toggle actions:
+Extends `FormField<String>` with `.filled()`, `.outlined()`, and `.tonal()` constructors, `Form` validation/save/reset, `showClearButton`, `obscureText`, `showPasswordToggle`, `maxLength`, and `isDense`:
 
 ```dart
 ExpressiveTextFormField.filled(
@@ -379,8 +363,8 @@ ExpressiveTextFormField.tonal(
 )
 ```
 
-#### • `ExpressiveDropdownButton`
-Expressive `ExpressiveCardGroup` + `ExpressiveListTile` + `ExpressiveBadge` trigger that opens a 28dp rounded `showModalBottomSheet` picker:
+#### • `ExpressiveDropdownButton<T>`
+Dropdown trigger opening a modal picker with `ExpressiveDropdownItem<T>` (`value`, `label`, `subtitle`, `icon`, `enabled`):
 
 ```dart
 ExpressiveDropdownButton<String>(
@@ -406,31 +390,40 @@ ExpressiveDropdownButton<String>(
 )
 ```
 
----
-
-### 4.3 Progress & Feedback
-
-#### • `ExpressiveLoadingIndicator`
-Wavy sinusoidal loading indicators (Linear and Circular), supporting determinate and indeterminate states:
+#### • `ExpressiveSearchBar`
+Supports `hintText`, `controller`, `onChanged`, `onSubmitted`, `onTap`, `leading`, `trailing`, `readOnly`, and `autoFocus`:
 
 ```dart
-// Circular Wavy Indeterminate
-const ExpressiveLoadingIndicator.circular(
-  isWavy: true,
-  size: 48,
-  strokeWidth: 4,
-)
-
-// Linear Wavy Determinate Progress (e.g. 75%)
-const ExpressiveLoadingIndicator.linear(
-  value: 0.75,
-  isWavy: true,
-  trackSpacing: 6,
+ExpressiveSearchBar(
+  hintText: 'Search documents, files...',
+  onChanged: (query) => filterItems(query),
+  onSubmitted: (query) => submitSearch(query),
+  trailing: ExpressiveIconButton.circle(
+    icon: const HugeIcon(icon: HugeIcons.strokeRoundedFilter, size: 20),
+    onPressed: () {},
+  ),
 )
 ```
 
+---
+
+### 5.3 Progress & Feedback
+
+#### • `ExpressiveLinearProgressIndicator` & `ExpressiveCircularProgressIndicator`
+Determinate (`value: 0.0..1.0`) or indeterminate (`value: null`):
+
+```dart
+// Determinate
+const ExpressiveLinearProgressIndicator(value: 0.65)
+const ExpressiveCircularProgressIndicator(value: 0.75, size: 64)
+
+// Indeterminate
+const ExpressiveLinearProgressIndicator()
+const ExpressiveCircularProgressIndicator(size: 64)
+```
+
 #### • `ExpressiveSnackBar` & `showExpressiveSnackBar`
-Floating 20dp rounded snack bars with 5 semantic tonal variants (`neutral`, `info`, `success`, `warning`, `error`), `HugeIcons` leading icons, optional title/action/close button, and responsive width across mobile, web, and desktop:
+5 semantic variants (`ExpressiveSnackBarType.neutral`, `.info`, `.success`, `.warning`, `.error`):
 
 ```dart
 showExpressiveSnackBar(
@@ -446,25 +439,28 @@ showExpressiveSnackBar(
 
 ---
 
-### 4.4 Structure & Navigation
+### 5.4 Navigation, Containment, Dialogs & Pickers
 
 #### • `ExpressiveTopAppBar`
-Expressive header with large titles, rounded container, and action icons:
+Standard and `.large()` constructors with optional `leading`, `actions`, `centerTitle`, `showBackButton`, `onBack`:
 
 ```dart
 ExpressiveTopAppBar(
-  title: 'Dashboard',
-  subtitle: 'Welcome back, Alex',
-  leading: ExpressiveIconButton.circle(
-    icon: const HugeIcon(icon: HugeIcons.strokeRoundedMenu01),
-    variant: ExpressiveIconButtonVariant.ghost,
-    onPressed: () => Scaffold.of(context).openDrawer(),
-  ),
+  title: const Text('Dashboard'),
   actions: [
     ExpressiveIconButton.circle(
       icon: const HugeIcon(icon: HugeIcons.strokeRoundedNotification01),
-      variant: ExpressiveIconButtonVariant.tonal,
       badgeText: '5',
+      onPressed: () {},
+    ),
+  ],
+)
+
+ExpressiveTopAppBar.large(
+  titleText: 'Settings',
+  actions: [
+    ExpressiveIconButton.circle(
+      icon: const HugeIcon(icon: HugeIcons.strokeRoundedSearch01),
       onPressed: () {},
     ),
   ],
@@ -472,7 +468,7 @@ ExpressiveTopAppBar(
 ```
 
 #### • `ExpressiveNavigationBar`
-Bottom navigation bar featuring animated pill indicators and cross-platform safe area spacing consistency (preserving equal vertical alignment across desktop and mobile):
+Bottom navigation bar with `ExpressiveNavigationDestination` (`icon`, `selectedIcon`, `label`, `badgeText`, `showBadgeDot`):
 
 ```dart
 ExpressiveNavigationBar(
@@ -485,37 +481,25 @@ ExpressiveNavigationBar(
       selectedIcon: HugeIcon(icon: HugeIcons.strokeRoundedHome02),
     ),
     ExpressiveNavigationDestination(
-      label: 'Analytics',
-      icon: HugeIcon(icon: HugeIcons.strokeRoundedChartBar),
-      badgeText: 'NEW',
-    ),
-    ExpressiveNavigationDestination(
-      label: 'Profile',
-      icon: HugeIcon(icon: HugeIcons.strokeRoundedUser),
+      label: 'Alerts',
+      icon: HugeIcon(icon: HugeIcons.strokeRoundedNotification01),
+      badgeText: '3',
     ),
   ],
 )
 ```
 
-#### • `ExpressiveListTile`
-Modern list item with tonal background, spring tap feedback, and flexible leading/trailing widgets:
-
-```dart
-ExpressiveListTile(
-  title: 'Security & Privacy',
-  subtitle: 'Two-factor authentication enabled',
-  leading: const HugeIcon(icon: HugeIcons.strokeRoundedShieldSecurity),
-  trailing: const HugeIcon(icon: HugeIcons.strokeRoundedArrowRight01),
-  onTap: () {},
-)
-```
-
-Use `ExpressiveListTile.modal` inside `ExpressiveCardGroup` when tapping a row should open a 28dp rounded `showExpressiveModalBottomSheet` (renders an automatic trailing chevron alongside an optional `trailing` widget):
+#### • `ExpressiveCard`, `ExpressiveCardGroup`, `ExpressiveListTile`, `ExpressiveBadge`
+Grouped settings containers and standalone cards with `.modal()` and `.switchTile()` list tile variants:
 
 ```dart
 ExpressiveCardGroup(
+  title: 'Preferences',
   children: [
     ExpressiveListTile.modal(
+      leading: const ExpressiveBadge(
+        icon: HugeIcon(icon: HugeIcons.strokeRoundedCalendar01),
+      ),
       title: const Text('Sync frequency'),
       subtitle: const Text('Tap to choose interval'),
       trailing: Text(syncFrequency),
@@ -525,19 +509,21 @@ ExpressiveCardGroup(
           title: const Text('Every 15 minutes'),
           onTap: () => Navigator.pop(modalContext),
         ),
-        ListTile(
-          title: const Text('Every hour'),
-          onTap: () => Navigator.pop(modalContext),
-        ),
       ],
+    ),
+    ExpressiveListTile.switchTile(
+      leading: const ExpressiveBadge(
+        icon: HugeIcon(icon: HugeIcons.strokeRoundedMoon02),
+      ),
+      title: const Text('Dark theme'),
+      value: isDark,
+      onChanged: (val) => toggleTheme(),
     ),
   ],
 )
 ```
 
 #### • `showExpressiveModalBottomSheet`
-Reusable 28dp rounded Material 3 Expressive bottom sheet helper with optional drag handle, centered title, `maxHeightFraction`, `SafeArea`, and automatic scrolling (`itemsBuilder` or custom `builder`):
-
 ```dart
 showExpressiveModalBottomSheet<void>(
   context: context,
@@ -553,8 +539,6 @@ showExpressiveModalBottomSheet<void>(
 ```
 
 #### • `ExpressiveAlertDialog` & `showExpressiveAlertDialog`
-28dp rounded Material 3 Expressive alert dialog with responsive `maxWidth` (`400dp` standard / `480dp` for `isForm: true`), optional `ExpressiveBadge` icon, destructive mode, loading state, and `ExpressiveButton` actions:
-
 ```dart
 showExpressiveAlertDialog<bool>(
   context: context,
@@ -567,8 +551,8 @@ showExpressiveAlertDialog<bool>(
 );
 ```
 
-#### • `ExpressiveDatePicker`
-Material 3 Expressive calendar and period pickers for single day, single month, month range, and 12-year range selection across mobile, web, and desktop:
+#### • `ExpressiveDatePicker` & `ExpressiveDatePickerDialog`
+Supports day, single month, month range, and 12-year range selection:
 
 ```dart
 final day = await ExpressiveDatePicker.showDayPicker(context: context);
@@ -577,68 +561,39 @@ final monthRange = await ExpressiveDatePicker.showMonthRangePicker(context: cont
 final yearRange = await ExpressiveDatePicker.showYearRangePicker(context: context);
 ```
 
-#### • `ExpressiveCardGroup`
-Curved card container with outer boundary isolation and divided inner rows:
-
+#### • `ExpressiveCarousel`
 ```dart
-ExpressiveCardGroup(
-  children: [
-    ExpressiveListTile(
-      title: 'Notifications',
-      trailing: ExpressiveSwitch(value: true, onChanged: (_) {}),
-    ),
-    ExpressiveListTile(
-      title: 'Dark Mode',
-      trailing: ExpressiveSwitch(value: false, onChanged: (_) {}),
+ExpressiveCarousel(
+  height: 180,
+  itemExtent: 220,
+  items: [
+    ExpressiveCarouselItem(
+      onTap: () {},
+      child: const Center(child: Text('Item #1')),
     ),
   ],
 )
 ```
 
-#### • `ExpressiveCarousel`
-Multi-browse horizontal carousel with auto-peeking items and spring drag snapping:
-
+#### • `ExpressiveFab`, `ExpressiveExtendedFab` & `ExpressiveFabMenu`
 ```dart
-ExpressiveCarousel(
-  height: 220,
-  itemCount: items.length,
-  itemBuilder: (context, index) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.primaryContainer,
-        borderRadius: BorderRadius.circular(24),
-      ),
-      child: Center(child: Text('Item #$index')),
-    );
-  },
-)
-```
-
-#### • `ExpressiveFab` & `ExpressiveFabMenu`
-Floating action buttons and expandable action speed dials:
-
-```dart
-// Standard FAB
 ExpressiveFab(
-  icon: const HugeIcon(icon: HugeIcons.strokeRoundedPlusSign),
-  label: 'New Task',
-  isExtended: true,
+  icon: const HugeIcon(icon: HugeIcons.strokeRoundedAdd01),
+  size: ExpressiveFabSize.regular, // .small, .regular, .large
   onPressed: () {},
 )
 
-// Expandable Speed Dial Menu
+ExpressiveExtendedFab(
+  icon: const HugeIcon(icon: HugeIcons.strokeRoundedTaskAdd01),
+  label: 'New Task',
+  onPressed: () {},
+)
+
 ExpressiveFabMenu(
-  icon: const HugeIcon(icon: HugeIcons.strokeRoundedPlusSign),
-  activeIcon: const HugeIcon(icon: HugeIcons.strokeRoundedCancel01),
   items: [
     ExpressiveFabMenuItem(
       label: 'Document',
       icon: const HugeIcon(icon: HugeIcons.strokeRoundedFile01),
-      onTap: () {},
-    ),
-    ExpressiveFabMenuItem(
-      label: 'Camera',
-      icon: const HugeIcon(icon: HugeIcons.strokeRoundedCamera01),
       onTap: () {},
     ),
   ],
@@ -647,47 +602,31 @@ ExpressiveFabMenu(
 
 ---
 
-## 5. Migration & Replacement Guide
+## 6. Migration & Replacement Guide
 
-When auditing or refactoring an existing Flutter project, use the following mapping table to replace legacy widgets:
-
-| Legacy Widget | `expressive_kit` Equivalent | Key Upgrades |
-| :--- | :--- | :--- |
-| `ElevatedButton` / `FilledButton` | `ExpressiveButton(variant: ExpressiveButtonVariant.filled)` | 24dp pill shape, spring feedback, `isLoading` support |
-| `OutlinedButton` | `ExpressiveButton(variant: ExpressiveButtonVariant.outlined)` | Expressive border stroke & press animation |
-| `TextButton` | `ExpressiveButton(variant: ExpressiveButtonVariant.tonal)` | Subtle tonal container background |
-| `IconButton` | `ExpressiveIconButton.circle(...)` or `.squircle(...)` | Pill/squircle geometry, built-in badge counter/dot |
-| `SegmentedButton` | `ExpressiveButtonGroup<T>(...)` | Spring-physics sliding background pill |
-| `CircularProgressIndicator` | `ExpressiveLoadingIndicator.circular(isWavy: true)` | Sinusoidal wavy animation |
-| `LinearProgressIndicator` | `ExpressiveLoadingIndicator.linear(isWavy: true)` | Wavy path with track gap spacing |
-| `Switch` / `CupertinoSwitch` | `ExpressiveSwitch(...)` | Tactile spring drag, inner icon badges |
-| `Slider` | `ExpressiveSlider(...)` | Floating callout, custom step intervals, spring snap |
-| `AppBar` | `ExpressiveTopAppBar(...)` | 28dp bottom curves, integrated subtitle, badge icons |
-| `NavigationBar` / `BottomNavigationBar` | `ExpressiveNavigationBar(...)` | Dynamic pill indicator, badge counters |
-| `ListTile` | `ExpressiveListTile(...)` | Tonal container, rounded edges, haptic feedback |
-| `Card` / Multiple `Card`s | `ExpressiveCardGroup(children: [...])` | Unified rounded container with internal dividers |
-| `PageView.builder` (Carousels) | `ExpressiveCarousel(...)` | Automatic neighbor peeking and M3 carousel physics |
-| `FloatingActionButton` | `ExpressiveFab(...)` or `ExpressiveFabMenu(...)` | Organic shape, spring expand menu |
-| `TextField` (search bar) | `ExpressiveSearchBar(...)` | Built-in clear button, custom icons, pill shape |
-| `TextFormField` / `TextField` | `ExpressiveTextFormField.filled(...)` / `.outlined(...)` / `.tonal(...)` | 20dp→24dp focus morphing, `Form` validation, clear & password toggle |
-| `DropdownButton` / `DropdownButtonFormField` | `ExpressiveDropdownButton<T>(...)` | `ExpressiveCardGroup` trigger + 28dp modal bottom sheet picker |
-| `showModalBottomSheet(...)` | `showExpressiveModalBottomSheet(...)` / `ExpressiveListTile.modal(...)` | 28dp rounded top corners, drag handle, `SafeArea`, auto-scroll, and one-line list tile modal trigger |
-| `AlertDialog` / `showDialog` | `ExpressiveAlertDialog(...)` / `showExpressiveAlertDialog(...)` | 28dp corners, `ExpressiveBadge` icon, destructive/form presets, `ExpressiveButton` actions |
-| `showDatePicker` / custom month pickers | `ExpressiveDatePicker.showDayPicker(...)` / `.showMonthPicker(...)` / `.showMonthRangePicker(...)` / `.showYearRangePicker(...)` | Unified day, month, month-range, and year-range pickers with M3 Expressive range connectors |
-| `SnackBar` / `ScaffoldMessenger.showSnackBar` | `showExpressiveSnackBar(...)` / `ExpressiveSnackBar.build(...)` | 20dp floating pill, 5 semantic tonal variants, `HugeIcons`, responsive desktop/mobile width |
-| `ThemeData(...)` | `ExpressiveTheme.light(...)` / `.dark(...)` | Automatic M3 expressive color schemes & elevation |
-| `GoogleFonts.xxx()` | `ExpressiveFonts.xxx` | Zero-network bundled variable font assets |
-| `Icon(Icons.xxx)` | `HugeIcon(icon: HugeIcons.xxx)` | Clean, cohesive iconography across all devices |
-
-### Migration Checklist for Existing Projects:
-
-1. **Update `pubspec.yaml`**:
-   Add `expressive_kit` and `hugeicons`. Remove redundant icon sets if applicable.
-2. **Global Theme Replacement**:
-   Open `main.dart` or your theme definition file and replace `ThemeData` with `ExpressiveTheme.light` and `ExpressiveTheme.dark`. Select an appropriate font from `ExpressiveFonts` (such as `ExpressiveFonts.googleSansFlex`).
-3. **Migrate Icons**:
-   Locate all instances of `Icons.<name>` and replace with `HugeIcon(icon: HugeIcons.<name>)`.
-4. **Transform Containers & Cards**:
-   Replace loose `Card(child: ListTile(...))` lists with `ExpressiveCardGroup` to provide cohesive rounded grouped surfaces.
-5. **Elevate Feedback & Loading States**:
-   Replace plain spinners with `ExpressiveLoadingIndicator.circular(isWavy: true)` or buttons with `ExpressiveButton(isLoading: isSubmitting)`.
+| Legacy Widget | `expressive_kit` Equivalent |
+| :--- | :--- |
+| `ElevatedButton` / `FilledButton` | `ExpressiveButton.filled(...)` / `.elevated(...)` |
+| `OutlinedButton` / `TextButton` | `ExpressiveButton.outlined(...)` / `.text(...)` / `.tonal(...)` |
+| `IconButton` | `ExpressiveIconButton.circle(...)` / `.squircle(...)` |
+| `SegmentedButton` | `ExpressiveButtonGroup<T>(...)` |
+| `Radio` / `RadioListTile` | `ExpressiveRadioButton<T>(...)` |
+| `Switch` / `CupertinoSwitch` | `ExpressiveSwitch(...)` |
+| `Slider` | `ExpressiveSlider(...)` |
+| `TextFormField` / `TextField` | `ExpressiveTextFormField.filled(...)` / `.outlined(...)` / `.tonal(...)` |
+| `DropdownButton` | `ExpressiveDropdownButton<T>(...)` |
+| `SearchBar` | `ExpressiveSearchBar(...)` |
+| `LinearProgressIndicator` | `ExpressiveLinearProgressIndicator(...)` |
+| `CircularProgressIndicator` | `ExpressiveCircularProgressIndicator(...)` |
+| `SnackBar` | `showExpressiveSnackBar(...)` / `ExpressiveSnackBar` |
+| `AppBar` | `ExpressiveTopAppBar(...)` / `ExpressiveTopAppBar.large(...)` |
+| `NavigationBar` / `BottomNavigationBar` | `ExpressiveNavigationBar(...)` |
+| `ListTile` | `ExpressiveListTile(...)` / `.modal(...)` / `.switchTile(...)` |
+| `Card` | `ExpressiveCard(...)` / `ExpressiveCardGroup(...)` |
+| `showModalBottomSheet` | `showExpressiveModalBottomSheet(...)` |
+| `AlertDialog` / `showDialog` | `ExpressiveAlertDialog(...)` / `showExpressiveAlertDialog(...)` |
+| `showDatePicker` | `ExpressiveDatePicker.showDayPicker(...)` / `.showMonthPicker(...)` / `.showMonthRangePicker(...)` / `.showYearRangePicker(...)` |
+| `FloatingActionButton` | `ExpressiveFab(...)` / `ExpressiveExtendedFab(...)` / `ExpressiveFabMenu(...)` |
+| `ThemeData(...)` | `ExpressiveTheme.light(...)` / `.dark(...)` |
+| `GoogleFonts.xxx()` | `ExpressiveFonts.xxx` |
+| `Icon(Icons.xxx)` | `HugeIcon(icon: HugeIcons.xxx)` |

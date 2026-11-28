@@ -9,20 +9,20 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-FFDD00?logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/sanjuanpamk)
 
-A modern, cohesive Flutter design system implementing **Material 3 Expressive** guidelines. `expressive_kit` brings vibrant UI components, authentic spring motion curves, tactile haptic feedback, wavy progress indicators, curated variable fonts, and full dark/light theme support into your Flutter applications.
+A modern, adaptive Flutter design system implementing **Material 3 Expressive** and **Microsoft Fluent 2** guidelines from a single unified `Expressive*` API. `expressive_kit` automatically adapts to the host platform (rendering Fluent 2 on Windows and Material 3 Expressive elsewhere, with subtree and per-widget overrides), bringing vibrant UI components, spring motion curves, tactile feedback, wavy progress indicators, curated variable fonts, and full dark/light theme support into your Flutter applications.
 
 ---
 
 ## Features
 
-- 🎨 **Material 3 Expressive Design**: Styled according to the latest M3 Expressive specifications with 24dp+ rounded corners, organic pill indicators, and vibrant tonal color mapping.
+- 🎨 **Adaptive Multi-Platform Design**: Automatically renders **Microsoft Fluent 2** on Windows (`TargetPlatform.windows`) and **Material 3 Expressive** on mobile, macOS, Linux, and web — or override via `ExpressiveDesignSystemScope` / `designSystem`.
 - ⚡ **Authentic Spring Motion**: Built-in motion tokens (`ExpressiveMotion.springBouncy`, `springGentle`, and `emphasized`) for natural, energetic physical feedback.
 - 🌊 **Wavy Progress Indicators**: Sinusoidal linear and circular progress indicators for both determinate and indeterminate loading states with track spacing.
 - 🔤 **Curated Variable Fonts**: Bundled typography presets via `ExpressiveFonts` (Google Sans Flex, Montserrat, Roboto, Open Sans, Orbitron, and more).
 - 🌍 **Built-in Localization**: Out-of-the-box localizations for theme modes, colors, and languages across 6 languages (`en`, `es`, `it`, `de`, `fr`, `pt`).
-- 📱 **Interactive Controls**: Buttons with loading states, split buttons with contextual dropdowns, segmented pickers, multi-shape icon buttons, switches, sliders, configurable text form fields, and modal dropdown buttons.
-- 🛡️ **100% Test Coverage**: Production-ready, null-safe codebase tested with 100% unit and widget test coverage.
-- 🤖 **AI Agent Ready**: Includes a bundled [`SKILL.md`](SKILL.md) skill guide for any AI coding assistant (Cursor, Antigravity, Claude Code, Copilot) to implement components or migrate existing codebases.
+- 📱 **Interactive Controls**: 5-variant/5-size buttons with loading states, split buttons, segmented/tablist pickers, multi-shape icon buttons, radio buttons, switches, sliders, configurable text form fields, and modal dropdown buttons.
+- 🛡️ **100% Test Coverage**: Production-ready, null-safe codebase tested with 100.00% unit and widget test coverage (`230` tests across `81` mirrored test files).
+- 🤖 **AI Agent Ready**: Includes a bundled [`SKILL.md`](SKILL.md) skill guide for any AI coding assistant (Cursor, Antigravity, Claude Code, Copilot) to implement components or migrate existing codebases using the unified `Expressive*` API.
 
 ---
 
@@ -32,7 +32,7 @@ Add `expressive_kit` and `hugeicons` to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  expressive_kit: ^0.1.3
+  expressive_kit: ^1.0.0
   hugeicons: ^4.4.0
 ```
 
@@ -65,6 +65,26 @@ MaterialApp(
 );
 ```
 
+### Adaptive Design System (`ExpressiveDesignSystem`)
+
+Every `Expressive*` component uses `ExpressiveDesignSystem.auto` by default, resolving to Fluent 2 on Windows and Material 3 Expressive elsewhere. You can override the design system for a subtree with `ExpressiveDesignSystemScope` or per widget via `designSystem`:
+
+```dart
+ExpressiveDesignSystemScope(
+  designSystem: ExpressiveDesignSystem.fluent,
+  child: Column(
+    children: [
+      ExpressiveButton(label: 'Follows Scope', onPressed: () {}),
+      ExpressiveButton(
+        label: 'Force Material',
+        designSystem: ExpressiveDesignSystem.material,
+        onPressed: () {},
+      ),
+    ],
+  ),
+);
+```
+
 ### 🤖 AI Agent Skill & Migration Guide
 
 This repository includes a dedicated [`SKILL.md`](SKILL.md) designed for AI coding assistants (such as **Antigravity**, **Cursor**, **Windsurf**, **Claude Code**, or **GitHub Copilot**).
@@ -82,20 +102,22 @@ You can prompt or point your agent to [`SKILL.md`](SKILL.md) to:
 
 Interactive input widgets and action triggers crafted with physical feedback and customizable shapes.
 
-![Controls Components](screenshots/controls_components.png)
+| Material 3 Expressive | Microsoft Fluent 2 |
+| :---: | :---: |
+| ![Controls Material](screenshots/controls_material.gif) | ![Controls Fluent](screenshots/controls_fluent.gif) |
 
 #### • ExpressiveButton
-Versatile action buttons supporting filled, tonal, and outlined variants with built-in loading states and full-width expansion:
+Versatile action buttons supporting `filled`, `tonal`, `outlined`, `elevated`, and `text` variants (plus named constructors `.filled()`, `.tonal()`, `.outlined()`, `.elevated()`, `.text()`), 5 `ExpressiveButtonSize` tiers (`extraSmall` to `extraLarge`), loading states, `trailingIcon`, and full-width expansion:
 
 ```dart
-ExpressiveButton(
+ExpressiveButton.filled(
   label: 'With Icon',
   icon: const HugeIcon(icon: HugeIcons.strokeRoundedStar, size: 20),
-  variant: ExpressiveButtonVariant.filled,
+  size: ExpressiveButtonSize.medium,
   onPressed: () {},
 )
 
-ExpressiveButton(
+ExpressiveButton.tonal(
   label: 'Loading State',
   isLoading: true,
   onPressed: () {},
@@ -175,6 +197,20 @@ ExpressiveSwitch(
 )
 ```
 
+#### • ExpressiveRadioButton
+Adaptive radio button supporting `toggleable` deselection, `label`, `subtitle`, `isError`, and custom colors:
+
+```dart
+ExpressiveRadioButton<String>(
+  value: 'standard',
+  groupValue: selectedMode,
+  label: 'Standard Delivery',
+  subtitle: '2-3 business days',
+  toggleable: true,
+  onChanged: (val) => setState(() => selectedMode = val),
+)
+```
+
 #### • ExpressiveSlider
 Continuous and discrete sliders featuring thick capsule tracks, animated spring thumb, `onChangeStart`/`onChangeEnd` callbacks, and automatic `-`/`+` stepper buttons (shown when `divisions` is provided, with optional custom `step`):
 
@@ -250,9 +286,11 @@ ExpressiveDropdownButton<String>(
 
 ### 2. Content & Layout Components
 
-Structured data containers, media carousels, and settings groups inspired by Google Pixel OS design.
+Structured data containers, media carousels, and settings groups inspired by Google Pixel OS and Fluent 2 design.
 
-![Content Components](screenshots/content_components.png)
+| Material 3 Expressive | Microsoft Fluent 2 |
+| :---: | :---: |
+| ![Content Material](screenshots/content_material.gif) | ![Content Fluent](screenshots/content_fluent.gif) |
 
 #### • ExpressiveSearchBar
 Pill-shaped 28dp radius search container with embedded leading icon, customizable trailing actions, and read-only support:
@@ -442,7 +480,9 @@ ExpressiveCard(
 
 Fluid sinusoidal wave loaders and authentic spring physics curves.
 
-![Progress Components](screenshots/progress_components.png)
+| Material 3 Expressive | Microsoft Fluent 2 |
+| :---: | :---: |
+| ![Progress Material](screenshots/progress_material.gif) | ![Progress Fluent](screenshots/progress_fluent.gif) |
 
 #### • ExpressiveLinearProgressIndicator
 Sinusoidal wavy progress indicator supporting determinate progress with end gap or continuous indeterminate waves:
@@ -505,7 +545,9 @@ ExpressivePressable(
 
 Navigation bars, adaptive top app bars, and animated expandable speed dials.
 
-![Navigation Components](screenshots/navigation_components.png)
+| Material 3 Expressive | Microsoft Fluent 2 |
+| :---: | :---: |
+| ![Navigation Material](screenshots/navigation_material.gif) | ![Navigation Fluent](screenshots/navigation_fluent.gif) |
 
 #### • ExpressiveFab & ExpressiveExtendedFab
 Floating action buttons available in three standard Material 3 Expressive sizes plus an extended variant:
@@ -626,7 +668,9 @@ ExpressiveTopAppBar.large(
 
 Curated variable fonts bundled locally with zero network requests, optical weight variations, and live global theme switching.
 
-![Typography Components](screenshots/fonts_components.png)
+| Material 3 Expressive | Microsoft Fluent 2 |
+| :---: | :---: |
+| ![Typography Material](screenshots/fonts_material.gif) | ![Typography Fluent](screenshots/fonts_fluent.gif) |
 
 #### • ExpressiveFonts
 Easily apply bundled variable fonts to your themes or individual text styles:

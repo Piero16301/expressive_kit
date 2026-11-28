@@ -1,4 +1,4 @@
-import 'package:expressive_kit/src/widgets/widgets.dart';
+import 'package:expressive_kit/expressive_kit.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -139,6 +139,33 @@ void main() {
         ),
         throwsAssertionError,
       );
+    });
+
+    testWidgets('dispatches to Fluent when designSystem is fluent', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            bottomNavigationBar: ExpressiveNavigationBar(
+              selectedIndex: 0,
+              designSystem: ExpressiveDesignSystem.fluent,
+              onDestinationSelected: (_) {},
+              destinations: const [
+                ExpressiveNavigationDestination(
+                  icon: Icon(Icons.home),
+                  label: 'Home',
+                ),
+                ExpressiveNavigationDestination(
+                  icon: Icon(Icons.person),
+                  label: 'Profile',
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+      expect(find.text('Home'), findsOneWidget);
     });
   });
 }

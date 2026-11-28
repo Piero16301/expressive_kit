@@ -1,4 +1,4 @@
-import 'package:expressive_kit/src/widgets/widgets.dart';
+import 'package:expressive_kit/expressive_kit.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -94,5 +94,26 @@ void main() {
         expect(selected, 'A');
       },
     );
+
+    testWidgets('dispatches to Fluent when designSystem is fluent', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: ExpressiveButtonGroup<String>(
+              items: const [
+                ExpressiveButtonGroupItem(value: 'a', label: 'A'),
+                ExpressiveButtonGroupItem(value: 'b', label: 'B'),
+              ],
+              selectedValue: 'a',
+              designSystem: ExpressiveDesignSystem.fluent,
+              onSelected: (_) {},
+            ),
+          ),
+        ),
+      );
+      expect(find.byType(ExpressiveButtonGroup<String>), findsOneWidget);
+    });
   });
 }

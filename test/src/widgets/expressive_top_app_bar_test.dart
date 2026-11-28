@@ -1,4 +1,4 @@
-import 'package:expressive_kit/src/widgets/widgets.dart';
+import 'package:expressive_kit/expressive_kit.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -145,6 +145,25 @@ void main() {
         find.byType(ExpressiveTopAppBar),
       );
       expect(appBar.preferredSize.height, 136);
+    });
+
+    testWidgets('dispatches standard and large to Fluent', (tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(
+            appBar: ExpressiveTopAppBar.large(
+              titleText: 'Large Fluent',
+              designSystem: ExpressiveDesignSystem.fluent,
+            ),
+            body: ExpressiveTopAppBar(
+              title: Text('Std Fluent'),
+              designSystem: ExpressiveDesignSystem.fluent,
+            ),
+          ),
+        ),
+      );
+      expect(find.text('Large Fluent'), findsOneWidget);
+      expect(find.text('Std Fluent'), findsOneWidget);
     });
   });
 }

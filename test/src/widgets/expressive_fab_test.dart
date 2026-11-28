@@ -1,4 +1,4 @@
-import 'package:expressive_kit/src/widgets/widgets.dart';
+import 'package:expressive_kit/expressive_kit.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -105,5 +105,33 @@ void main() {
 
       expect(extendedTapped, isTrue);
     });
+
+    testWidgets(
+      'dispatches ExpressiveFab and ExpressiveExtendedFab to Fluent',
+      (tester) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: Column(
+                children: [
+                  ExpressiveFab(
+                    icon: const Icon(Icons.add),
+                    designSystem: ExpressiveDesignSystem.fluent,
+                    onPressed: () {},
+                  ),
+                  ExpressiveExtendedFab(
+                    label: 'Create',
+                    icon: const Icon(Icons.add),
+                    designSystem: ExpressiveDesignSystem.fluent,
+                    onPressed: () {},
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+        expect(find.text('Create'), findsOneWidget);
+      },
+    );
   });
 }

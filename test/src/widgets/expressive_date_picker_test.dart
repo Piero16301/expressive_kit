@@ -368,5 +368,77 @@ void main() {
         expect(range!.start.year, 2024);
       },
     );
+
+    testWidgets('dispatches all picker modes and dialog to Fluent', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Builder(
+              builder: (context) => Column(
+                children: [
+                  ElevatedButton(
+                    onPressed: () => ExpressiveDatePicker.showDayPicker(
+                      context: context,
+                      designSystem: ExpressiveDesignSystem.fluent,
+                    ),
+                    child: const Text('Day'),
+                  ),
+                  ElevatedButton(
+                    onPressed: () => ExpressiveDatePicker.showMonthPicker(
+                      context: context,
+                      designSystem: ExpressiveDesignSystem.fluent,
+                    ),
+                    child: const Text('Month'),
+                  ),
+                  ElevatedButton(
+                    onPressed: () => ExpressiveDatePicker.showMonthRangePicker(
+                      context: context,
+                      designSystem: ExpressiveDesignSystem.fluent,
+                    ),
+                    child: const Text('MonthRange'),
+                  ),
+                  ElevatedButton(
+                    onPressed: () => ExpressiveDatePicker.showYearRangePicker(
+                      context: context,
+                      designSystem: ExpressiveDesignSystem.fluent,
+                    ),
+                    child: const Text('YearRange'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+
+      for (final label in ['Day', 'Month', 'MonthRange', 'YearRange']) {
+        await tester.tap(find.text(label));
+        await tester.pumpAndSettle();
+        Navigator.of(tester.element(find.byType(Dialog))).pop();
+        await tester.pumpAndSettle();
+      }
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: Column(
+                children: [
+                  ExpressiveDatePickerDialog(
+                    designSystem: ExpressiveDesignSystem.fluent,
+                  ),
+                  const ExpressiveDatePickerDialog(
+                    designSystem: ExpressiveDesignSystem.material,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+      expect(find.byType(ExpressiveDatePickerDialog), findsNWidgets(2));
+    });
   });
 }

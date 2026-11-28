@@ -1,4 +1,4 @@
-import 'package:expressive_kit/src/widgets/widgets.dart';
+import 'package:expressive_kit/expressive_kit.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -84,6 +84,21 @@ void main() {
 
       expect(find.text('Static search'), findsOneWidget);
       expect(find.byType(ExpressivePressable), findsNothing);
+    });
+
+    testWidgets('dispatches to Fluent when designSystem is fluent', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(
+            body: ExpressiveSearchBar(
+              designSystem: ExpressiveDesignSystem.fluent,
+            ),
+          ),
+        ),
+      );
+      expect(find.byType(ExpressiveSearchBar), findsOneWidget);
     });
   });
 }

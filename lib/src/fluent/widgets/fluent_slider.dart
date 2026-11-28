@@ -148,7 +148,13 @@ class _FluentSliderState extends State<FluentSlider> {
 
     final activeTrackColor =
         widget.activeColor ??
-        (isEnabled ? fluent.brandBackground : fluent.neutralForegroundDisabled);
+        (isEnabled
+            ? (_isDragging
+                  ? fluent.brandBackgroundPressed
+                  : _isHovered
+                  ? fluent.brandBackgroundHover
+                  : fluent.brandBackground)
+            : fluent.neutralForegroundDisabled);
     final inactiveTrackColor =
         widget.inactiveColor ??
         (isEnabled
@@ -164,10 +170,11 @@ class _FluentSliderState extends State<FluentSlider> {
                   : fluent.brandBackground)
             : fluent.neutralForegroundDisabled);
 
-    final effectiveTrackHeight = widget.trackHeight == 18.0
+    final effectiveTrackHeight = widget.trackHeight == 16.0
         ? 4.0
         : widget.trackHeight;
-    final thumbDiameter = widget.thumbWidth == 16.0 ? 18.0 : widget.thumbWidth;
+    final thumbDiameter = widget.thumbWidth == 4.0 ? 18.0 : widget.thumbWidth;
+    final innerDiameter = (thumbDiameter - 6.0).clamp(4.0, thumbDiameter);
     final showStepperButtons =
         widget.showSteppers &&
         widget.divisions != null &&
@@ -248,7 +255,7 @@ class _FluentSliderState extends State<FluentSlider> {
                   onTapUp: isEnabled ? (_) => _endInteraction() : null,
                   child: SizedBox(
                     width: trackWidth,
-                    height: thumbDiameter + 8,
+                    height: thumbDiameter < 18.0 ? 24.0 : thumbDiameter + 6,
                     child: Stack(
                       alignment: Alignment.centerLeft,
                       children: [
@@ -288,11 +295,16 @@ class _FluentSliderState extends State<FluentSlider> {
                                             MainAxisAlignment.spaceBetween,
                                         children: List.generate(
                                           widget.divisions! + 1,
-                                          (index) => Container(
-                                            width: 1,
-                                            height: effectiveTrackHeight,
-                                            color: fluent.neutralBackground1,
-                                          ),
+                                          (index) =>
+                                              index > 0 &&
+                                                  index < widget.divisions!
+                                              ? Container(
+                                                  width: 1,
+                                                  height: effectiveTrackHeight,
+                                                  color:
+                                                      fluent.neutralBackground1,
+                                                )
+                                              : const SizedBox.shrink(),
                                         ),
                                       ),
                                     ),
@@ -320,16 +332,8 @@ class _FluentSliderState extends State<FluentSlider> {
                               child: AnimatedContainer(
                                 duration: FluentTokens.durationUltraFast,
                                 curve: ExpressiveMotion.springGentle,
-                                width: _isDragging
-                                    ? thumbDiameter * 0.56
-                                    : _isHovered
-                                    ? thumbDiameter * 0.72
-                                    : thumbDiameter * 0.67,
-                                height: _isDragging
-                                    ? thumbDiameter * 0.56
-                                    : _isHovered
-                                    ? thumbDiameter * 0.72
-                                    : thumbDiameter * 0.67,
+                                width: innerDiameter,
+                                height: innerDiameter,
                                 decoration: BoxDecoration(
                                   color: coreColor,
                                   shape: BoxShape.circle,

@@ -516,6 +516,10 @@ class _FluentDatePickerDialogState extends State<FluentDatePickerDialog> {
   }) {
     final theme = Theme.of(context);
     final fluent = FluentColors.of(context);
+    final colorScheme = theme.colorScheme;
+    final rangeColor = theme.brightness == Brightness.light
+        ? Color.lerp(colorScheme.primaryContainer, colorScheme.primary, 0.12)!
+        : colorScheme.primaryContainer;
 
     return GestureDetector(
       onTap: onTap,
@@ -527,7 +531,7 @@ class _FluentDatePickerDialogState extends State<FluentDatePickerDialog> {
           color: isSelected
               ? fluent.brandBackground
               : isInRange
-              ? fluent.brandBackgroundTint
+              ? rangeColor
               : Colors.transparent,
           border: isToday && !isSelected
               ? Border.all(color: fluent.brandBackground, width: 1.5)

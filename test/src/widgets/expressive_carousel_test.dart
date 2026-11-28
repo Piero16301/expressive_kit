@@ -1,4 +1,4 @@
-import 'package:expressive_kit/src/widgets/widgets.dart';
+import 'package:expressive_kit/expressive_kit.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -36,6 +36,22 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(itemTapped, isTrue);
+    });
+
+    testWidgets('dispatches to Fluent when designSystem is fluent', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(
+            body: ExpressiveCarousel(
+              designSystem: ExpressiveDesignSystem.fluent,
+              items: [ExpressiveCarouselItem(child: Text('Fluent Slide'))],
+            ),
+          ),
+        ),
+      );
+      expect(find.text('Fluent Slide'), findsOneWidget);
     });
   });
 }

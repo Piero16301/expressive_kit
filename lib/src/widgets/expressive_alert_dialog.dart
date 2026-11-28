@@ -1,5 +1,6 @@
 import 'package:expressive_kit/src/design_system/design_system.dart';
 import 'package:expressive_kit/src/fluent/fluent.dart';
+import 'package:expressive_kit/src/material/material.dart';
 import 'package:expressive_kit/src/widgets/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -29,9 +30,8 @@ Future<T?> showExpressiveAlertDialog<T>({
   bool useRootNavigator = true,
   ExpressiveDesignSystem designSystem = ExpressiveDesignSystem.auto,
 }) {
-  if (resolveDesignSystem(context, designSystem) ==
-      ExpressiveDesignSystem.fluent) {
-    return showFluentAlertDialog<T>(
+  return switch (resolveDesignSystem(context, designSystem)) {
+    ExpressiveDesignSystem.fluent => showFluentAlertDialog<T>(
       context: context,
       title: title,
       content: content,
@@ -52,19 +52,16 @@ Future<T?> showExpressiveAlertDialog<T>({
       borderRadius: borderRadius,
       barrierDismissible: barrierDismissible,
       useRootNavigator: useRootNavigator,
-    );
-  }
-
-  return showDialog<T>(
-    context: context,
-    barrierDismissible: barrierDismissible,
-    useRootNavigator: useRootNavigator,
-    builder: (dialogContext) => ExpressiveAlertDialog(
+    ),
+    ExpressiveDesignSystem.material ||
+    ExpressiveDesignSystem.auto => showMaterialExpressiveAlertDialog<T>(
+      context: context,
       title: title,
       content: content,
+      child: child,
       icon: icon,
-      onConfirm: onConfirm ?? () => Navigator.of(dialogContext).pop(true),
-      onCancel: onCancel ?? () => Navigator.of(dialogContext).pop(false),
+      onConfirm: onConfirm,
+      onCancel: onCancel,
       confirmLabel: confirmLabel,
       cancelLabel: cancelLabel,
       showCancelButton: showCancelButton,
@@ -76,18 +73,14 @@ Future<T?> showExpressiveAlertDialog<T>({
       maxWidth: maxWidth,
       backgroundColor: backgroundColor,
       borderRadius: borderRadius,
-      designSystem: designSystem,
-      child: child,
+      barrierDismissible: barrierDismissible,
+      useRootNavigator: useRootNavigator,
     ),
-  );
+  };
 }
 
-/// Diálogo de alerta Material 3 Expressive adaptable a móvil, web y escritorio.
-///
-/// Soporta contenido de texto simple ([content]) o un widget personalizado
-/// ([child], útil para formularios con [isForm]: `true`), icono superior dentro
-/// de un [ExpressiveBadge], estado destructivo ([isDestructive]) y acciones
-/// con física elástica mediante [ExpressiveButton].
+/// Diálogo de alerta adaptativo que renderiza Material 3 Expressive o
+/// Microsoft Fluent 2 según [designSystem].
 class ExpressiveAlertDialog extends StatelessWidget {
   const ExpressiveAlertDialog({
     required this.title,
@@ -174,9 +167,8 @@ class ExpressiveAlertDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (resolveDesignSystem(context, designSystem) ==
-        ExpressiveDesignSystem.fluent) {
-      return FluentAlertDialog(
+    return switch (resolveDesignSystem(context, designSystem)) {
+      ExpressiveDesignSystem.fluent => FluentAlertDialog(
         title: title,
         content: content,
         icon: icon,
@@ -194,95 +186,27 @@ class ExpressiveAlertDialog extends StatelessWidget {
         backgroundColor: backgroundColor,
         borderRadius: borderRadius,
         child: child,
-      );
-    }
-
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-    final l10n = MaterialLocalizations.of(context);
-
-    final effectiveConfirmLabel = confirmLabel ?? l10n.okButtonLabel;
-    final effectiveCancelLabel = cancelLabel ?? l10n.cancelButtonLabel;
-    final effectiveRadius = borderRadius ?? BorderRadius.circular(28);
-    final effectiveMaxWidth = maxWidth ?? (isForm ? 480.0 : 400.0);
-
-    final Widget? bodyContent =
-        child ??
-        (content != null
-            ? Text(
-                content!,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: colorScheme.onSurfaceVariant,
-                ),
-              )
-            : null);
-
-    return AlertDialog(
-      backgroundColor: backgroundColor ?? colorScheme.surfaceContainerHigh,
-      surfaceTintColor: Colors.transparent,
-      shape: RoundedRectangleBorder(borderRadius: effectiveRadius),
-      insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
-      icon: icon != null
-          ? Center(
-              child: ExpressiveBadge(
-                icon: icon!,
-                size: 48,
-                iconSize: 24,
-                backgroundColor: isDestructive
-                    ? colorScheme.errorContainer
-                    : colorScheme.primaryContainer,
-                foregroundColor: isDestructive
-                    ? colorScheme.onErrorContainer
-                    : colorScheme.onPrimaryContainer,
-              ),
-            )
-          : null,
-      title: Text(
-        title,
-        textAlign: icon != null ? TextAlign.center : TextAlign.start,
-        style: theme.textTheme.titleLarge?.copyWith(
-          fontWeight: FontWeight.w700,
-          color: colorScheme.onSurface,
-        ),
       ),
-      content: bodyContent != null
-          ? ConstrainedBox(
-              constraints: BoxConstraints(maxWidth: effectiveMaxWidth),
-              child: SizedBox(
-                width: isForm ? double.maxFinite : null,
-                child: SingleChildScrollView(child: bodyContent),
-              ),
-            )
-          : null,
-      actions: [
-        ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: effectiveMaxWidth),
-          child: Row(
-            spacing: 10,
-            children: [
-              if (showCancelButton)
-                Expanded(
-                  child: ExpressiveButton(
-                    variant: cancelVariant,
-                    onPressed:
-                        onCancel ?? () => Navigator.of(context).maybePop(),
-                    label: effectiveCancelLabel,
-                  ),
-                ),
-              Expanded(
-                child: ExpressiveButton(
-                  variant: confirmVariant,
-                  isLoading: isConfirmLoading,
-                  backgroundColor: isDestructive ? colorScheme.error : null,
-                  foregroundColor: isDestructive ? colorScheme.onError : null,
-                  onPressed: onConfirm,
-                  label: effectiveConfirmLabel,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
+      ExpressiveDesignSystem.material ||
+      ExpressiveDesignSystem.auto => MaterialExpressiveAlertDialog(
+        title: title,
+        content: content,
+        icon: icon,
+        onConfirm: onConfirm,
+        onCancel: onCancel,
+        confirmLabel: confirmLabel,
+        cancelLabel: cancelLabel,
+        showCancelButton: showCancelButton,
+        isForm: isForm,
+        isDestructive: isDestructive,
+        isConfirmLoading: isConfirmLoading,
+        confirmVariant: confirmVariant,
+        cancelVariant: cancelVariant,
+        maxWidth: maxWidth,
+        backgroundColor: backgroundColor,
+        borderRadius: borderRadius,
+        child: child,
+      ),
+    };
   }
 }

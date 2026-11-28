@@ -117,5 +117,44 @@ void main() {
       await tester.pumpAndSettle();
       expect(result, isFalse);
     });
+
+    testWidgets('dispatches to Fluent when designSystem is fluent', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Builder(
+              builder: (context) => ElevatedButton(
+                onPressed: () => showExpressiveAlertDialog<void>(
+                  context: context,
+                  title: 'Fluent Dialog',
+                  content: 'Body',
+                  designSystem: ExpressiveDesignSystem.fluent,
+                ),
+                child: const Text('Open Fluent'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('Open Fluent'));
+      await tester.pumpAndSettle();
+      expect(find.text('Fluent Dialog'), findsOneWidget);
+      Navigator.of(tester.element(find.text('Fluent Dialog'))).pop();
+      await tester.pumpAndSettle();
+
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(
+            body: ExpressiveAlertDialog(
+              title: 'Direct Fluent Dialog',
+              designSystem: ExpressiveDesignSystem.fluent,
+            ),
+          ),
+        ),
+      );
+      expect(find.text('Direct Fluent Dialog'), findsOneWidget);
+    });
   });
 }

@@ -3,14 +3,15 @@ import 'package:expressive_kit/src/fluent/theme/fluent_tokens.dart';
 import 'package:expressive_kit/src/widgets/expressive_button_group.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Grupo de botones segmentados análogo de Microsoft Fluent 2 Web con borde de
-/// 4px, superficie neutral y acento inferior de marca en la opción activa.
+/// Grupo de opciones análogo al Tablist horizontal de Microsoft Fluent 2 Web
+/// (`Icon before` + texto, estilo `Subtle`, altura de 44px, fondo sutil en la
+/// pestaña activa e indicador inferior de marca de 3px).
 class FluentButtonGroup<T> extends StatelessWidget {
   const FluentButtonGroup({
     required this.items,
     required this.selectedValue,
     required this.onSelected,
-    this.height = 36,
+    this.height = 44,
     this.borderRadius,
     this.backgroundColor,
     this.selectedColor,
@@ -33,47 +34,62 @@ class FluentButtonGroup<T> extends StatelessWidget {
     final fluent = FluentColors.of(context);
     final radius =
         borderRadius ?? BorderRadius.circular(FluentTokens.radiusMedium);
-    final bg = backgroundColor ?? fluent.neutralBackground3;
-    final activeBg = selectedColor ?? fluent.neutralBackground1;
-    final itemRadius = BorderRadius.circular(FluentTokens.radiusSmall);
-    final effectiveHeight = height == 48 ? 36.0 : height;
+    final effectiveHeight = height == 48 ? 44.0 : height;
 
     return Container(
       height: effectiveHeight,
-      padding: const EdgeInsets.all(2),
       decoration: BoxDecoration(
-        color: bg,
+        color: backgroundColor ?? Colors.transparent,
         borderRadius: radius,
-        border: Border.all(color: fluent.neutralStroke2, width: 1),
       ),
       child: Row(
         mainAxisSize: isExpanded ? MainAxisSize.max : MainAxisSize.min,
         children: items.map((item) {
           final isSelected = item.value == selectedValue;
 
-          final segment = FluentPressable(
+          final tab = FluentPressable(
             onTap: () => onSelected(item.value),
             builder: (context, isHovered, isPressed) {
-              final segmentBg = isSelected
-                  ? activeBg
+              final iconColor = isSelected
+                  ? fluent.brandForeground
+                  : isHovered || isPressed
+                  ? fluent.neutralForeground1
+                  : fluent.neutralForeground2;
+
+              final textColor = isSelected || isHovered || isPressed
+                  ? fluent.neutralForeground1
+                  : fluent.neutralForeground2;
+
+              final indicatorColor = isSelected
+                  ? (isPressed
+                        ? fluent.brandBackgroundPressed
+                        : isHovered
+                        ? fluent.brandBackgroundHover
+                        : fluent.brandBackground)
+                  : isHovered || isPressed
+                  ? fluent.neutralStroke1Hover
+                  : Colors.transparent;
+
+              final tabBg = isSelected
+                  ? (selectedColor ??
+                        (isPressed
+                            ? fluent.subtleBackgroundPressed
+                            : fluent.brightness == Brightness.dark
+                            ? fluent.subtleBackgroundHover
+                            : fluent.subtleBackgroundPressed))
                   : isPressed
                   ? fluent.subtleBackgroundPressed
                   : isHovered
                   ? fluent.subtleBackgroundHover
                   : Colors.transparent;
 
-              final fg = isSelected
-                  ? fluent.neutralForeground1
-                  : fluent.neutralForeground2;
-
               return Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12),
+                padding: const EdgeInsets.symmetric(horizontal: 10),
                 decoration: BoxDecoration(
-                  color: segmentBg,
-                  borderRadius: itemRadius,
-                  boxShadow: isSelected
-                      ? FluentTokens.shadow2(fluent.brightness)
-                      : null,
+                  color: tabBg,
+                  borderRadius: BorderRadius.circular(
+                    FluentTokens.radiusMedium,
+                  ),
                 ),
                 child: Stack(
                   alignment: Alignment.center,
@@ -85,45 +101,51 @@ class FluentButtonGroup<T> extends StatelessWidget {
                         children: [
                           if (item.icon != null) ...[
                             IconTheme(
-                              data: IconThemeData(color: fg, size: 16),
+                              data: IconThemeData(color: iconColor, size: 20),
                               child: item.icon!,
                             ),
                             const SizedBox(width: 6),
                           ],
-                          Text(
-                            item.label,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: theme.textTheme.labelMedium?.copyWith(
-                              fontWeight: isSelected
-                                  ? FontWeight.w600
-                                  : FontWeight.w400,
-                              color: fg,
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 2),
+                            child: Text(
+                              item.label,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                fontSize: 14,
+                                height: 20 / 14,
+                                fontWeight: isSelected
+                                    ? FontWeight.w600
+                                    : FontWeight.w400,
+                                color: textColor,
+                              ),
                             ),
                           ),
                         ],
                       ),
                     ),
-                    if (isSelected)
-                      Positioned(
-                        bottom: 0,
-                        left: 8,
-                        right: 8,
-                        child: Container(
-                          height: 2,
-                          decoration: BoxDecoration(
-                            color: fluent.brandBackground,
-                            borderRadius: BorderRadius.circular(1),
+                    Positioned(
+                      bottom: 0,
+                      left: 12,
+                      right: 12,
+                      child: Container(
+                        height: 3,
+                        decoration: BoxDecoration(
+                          color: indicatorColor,
+                          borderRadius: BorderRadius.circular(
+                            FluentTokens.radiusCircular,
                           ),
                         ),
                       ),
+                    ),
                   ],
                 ),
               );
             },
           );
 
-          return isExpanded ? Expanded(child: segment) : segment;
+          return isExpanded ? Expanded(child: tab) : tab;
         }).toList(),
       ),
     );
