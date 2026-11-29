@@ -7,126 +7,158 @@ class AppDeviceInfo extends Equatable {
   /// {@macro app_device_info}
   const AppDeviceInfo({
     required this.id,
+    this.platform,
     this.versionRelease,
-    this.sdkInt,
+    this.osBuild,
     this.securityPatch,
     this.model,
     this.brand,
+    this.architecture,
+    this.processor,
+    this.cpuCores,
+    this.physicalRamMb,
+    this.availableRamMb,
     this.isLowRamDevice,
     this.isPhysicalDevice,
-    this.processor,
-    this.physicalRamSize,
-    this.availableRamSize,
   });
 
   /// Crea una instancia de [AppDeviceInfo] a partir de un [Map].
   factory AppDeviceInfo.fromJson(Map<String, dynamic> json) {
     return AppDeviceInfo(
       id: json['id'] as String? ?? '',
+      platform: json['platform'] as String?,
       versionRelease: json['versionRelease'] as String?,
-      sdkInt: (json['sdkInt'] as num?)?.toInt(),
+      osBuild: (json['osBuild'] as num? ?? json['sdkInt'] as num?)?.toInt(),
       securityPatch: json['securityPatch'] as String?,
       model: json['model'] as String?,
       brand: json['brand'] as String?,
+      architecture: json['architecture'] as String?,
+      processor: json['processor'] as String?,
+      cpuCores: (json['cpuCores'] as num?)?.toInt(),
+      physicalRamMb:
+          (json['physicalRamMb'] as num? ?? json['physicalRamSize'] as num?)
+              ?.toInt(),
+      availableRamMb:
+          (json['availableRamMb'] as num? ?? json['availableRamSize'] as num?)
+              ?.toInt(),
       isLowRamDevice: json['isLowRamDevice'] as bool?,
       isPhysicalDevice: json['isPhysicalDevice'] as bool?,
-      processor: json['processor'] as String?,
-      physicalRamSize: (json['physicalRamSize'] as num?)?.toInt(),
-      availableRamSize: (json['availableRamSize'] as num?)?.toInt(),
     );
   }
 
-  /// Crea un [Map] a partir de una instancia de [AppDeviceInfo].
+  /// Crea un [Map] a partir de una instancia de [AppDeviceInfo],
+  /// omitiendo los campos con valor `null` para mantener limpio Firestore.
   Map<String, dynamic> toJson() {
     return <String, dynamic>{
       'id': id,
-      'versionRelease': versionRelease,
-      'sdkInt': sdkInt,
-      'securityPatch': securityPatch,
-      'model': model,
-      'brand': brand,
-      'isLowRamDevice': isLowRamDevice,
-      'isPhysicalDevice': isPhysicalDevice,
-      'processor': processor,
-      'physicalRamSize': physicalRamSize,
-      'availableRamSize': availableRamSize,
+      if (platform != null) 'platform': platform,
+      if (versionRelease != null) 'versionRelease': versionRelease,
+      if (osBuild != null) 'osBuild': osBuild,
+      if (securityPatch != null) 'securityPatch': securityPatch,
+      if (model != null) 'model': model,
+      if (brand != null) 'brand': brand,
+      if (architecture != null) 'architecture': architecture,
+      if (processor != null) 'processor': processor,
+      if (cpuCores != null) 'cpuCores': cpuCores,
+      if (physicalRamMb != null) 'physicalRamMb': physicalRamMb,
+      if (availableRamMb != null) 'availableRamMb': availableRamMb,
+      if (isLowRamDevice != null) 'isLowRamDevice': isLowRamDevice,
+      if (isPhysicalDevice != null) 'isPhysicalDevice': isPhysicalDevice,
     };
   }
 
   /// Crea una copia de este [AppDeviceInfo] con los campos actualizados.
   AppDeviceInfo copyWith({
     String? id,
+    String? platform,
     String? versionRelease,
-    int? sdkInt,
+    int? osBuild,
     String? securityPatch,
     String? model,
     String? brand,
+    String? architecture,
+    String? processor,
+    int? cpuCores,
+    int? physicalRamMb,
+    int? availableRamMb,
     bool? isLowRamDevice,
     bool? isPhysicalDevice,
-    String? processor,
-    int? physicalRamSize,
-    int? availableRamSize,
   }) {
     return AppDeviceInfo(
       id: id ?? this.id,
+      platform: platform ?? this.platform,
       versionRelease: versionRelease ?? this.versionRelease,
-      sdkInt: sdkInt ?? this.sdkInt,
+      osBuild: osBuild ?? this.osBuild,
       securityPatch: securityPatch ?? this.securityPatch,
       model: model ?? this.model,
       brand: brand ?? this.brand,
+      architecture: architecture ?? this.architecture,
+      processor: processor ?? this.processor,
+      cpuCores: cpuCores ?? this.cpuCores,
+      physicalRamMb: physicalRamMb ?? this.physicalRamMb,
+      availableRamMb: availableRamMb ?? this.availableRamMb,
       isLowRamDevice: isLowRamDevice ?? this.isLowRamDevice,
       isPhysicalDevice: isPhysicalDevice ?? this.isPhysicalDevice,
-      processor: processor ?? this.processor,
-      physicalRamSize: physicalRamSize ?? this.physicalRamSize,
-      availableRamSize: availableRamSize ?? this.availableRamSize,
     );
   }
 
   /// ID único del dispositivo.
   final String id;
 
-  /// Versión de Android u OS.
+  /// Plataforma del sistema operativo (`wearos`, `android`, `ios`, `windows`, `macos`, `linux`).
+  final String? platform;
+
+  /// Versión del sistema operativo.
   final String? versionRelease;
 
-  /// Nivel de API de Android.
-  final int? sdkInt;
+  /// Número de compilación o nivel de API del sistema operativo (p. ej. `sdkInt` en Android/WearOS o `buildNumber` en Windows).
+  final int? osBuild;
 
-  /// Parche de seguridad de Android.
+  /// Parche de seguridad (principalmente Android/WearOS).
   final String? securityPatch;
 
-  /// Modelo del dispositivo.
+  /// Modelo o nombre del dispositivo.
   final String? model;
 
-  /// Marca del dispositivo.
+  /// Marca o fabricante del dispositivo.
   final String? brand;
 
-  /// Indica si el dispositivo es de gama baja.
+  /// Arquitectura de CPU (p. ej. `arm64-v8a`, `arm64`, `x86_64`).
+  final String? architecture;
+
+  /// Nombre o identificador del procesador / hardware.
+  final String? processor;
+
+  /// Cantidad de núcleos de CPU.
+  final int? cpuCores;
+
+  /// Tamaño de la memoria RAM física en megabytes (MB).
+  final int? physicalRamMb;
+
+  /// Tamaño de la memoria RAM disponible en megabytes (MB).
+  final int? availableRamMb;
+
+  /// Indica si el dispositivo es de gama baja / poca RAM.
   final bool? isLowRamDevice;
 
   /// Indica si el dispositivo es físico.
   final bool? isPhysicalDevice;
 
-  /// Procesador del dispositivo.
-  final String? processor;
-
-  /// Tamaño de la memoria RAM física del dispositivo.
-  final int? physicalRamSize;
-
-  /// Tamaño de la memoria RAM disponible del dispositivo.
-  final int? availableRamSize;
-
   @override
   List<Object?> get props => [
     id,
+    platform,
     versionRelease,
-    sdkInt,
+    osBuild,
     securityPatch,
     model,
     brand,
+    architecture,
+    processor,
+    cpuCores,
+    physicalRamMb,
+    availableRamMb,
     isLowRamDevice,
     isPhysicalDevice,
-    processor,
-    physicalRamSize,
-    availableRamSize,
   ];
 }

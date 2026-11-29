@@ -32,7 +32,7 @@ Add `expressive_kit` and `hugeicons` to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  expressive_kit: ^1.0.1
+  expressive_kit: ^2.0.0
   hugeicons: ^4.4.0
 ```
 
@@ -780,18 +780,21 @@ final loadedTheme = ThemeHelper.getThemeByName(storedKey, fallback: ThemeMode.li
 Unified, immutable data models built with `Equatable` for sharing device and package metadata across your Flutter ecosystem:
 
 #### • AppDeviceInfo
-Captures hardware and platform specifications (ID, brand, model, Android SDK/release, RAM capacities, low-RAM flags, and processor):
+Captures cross-platform hardware and OS specifications (ID, platform, brand, model, OS version/build, CPU architecture/cores/processor, RAM capacities in MB, and device flags), omitting `null` fields in `toJson()` and supporting legacy keys in `fromJson()`:
 
 ```dart
 final deviceInfo = AppDeviceInfo(
   id: 'device_01',
+  platform: 'android',
   model: 'Pixel 9 Pro',
   brand: 'Google',
   versionRelease: '14',
-  sdkInt: 34,
+  osBuild: 34,
+  architecture: 'arm64-v8a',
   processor: 'Tensor G4',
-  physicalRamSize: 17179869184,
-  availableRamSize: 8589934592,
+  cpuCores: 8,
+  physicalRamMb: 16384,
+  availableRamMb: 8192,
   isLowRamDevice: false,
   isPhysicalDevice: true,
 );
@@ -808,7 +811,7 @@ Encapsulates runtime application package metadata with UTC ISO 8601 timestamps:
 ```dart
 final packageInfo = AppPackageInfo(
   appName: 'My App',
-  version: '1.0.1',
+  version: '2.0.0',
   buildNumber: '1',
   updateTime: DateTime.now(),
 );
@@ -816,7 +819,7 @@ final packageInfo = AppPackageInfo(
 // Serialization and copying
 final json = packageInfo.toJson(); // updateTime formatted as ISO 8601 UTC
 final restored = AppPackageInfo.fromJson(json);
-final modified = packageInfo.copyWith(version: '1.0.1');
+final modified = packageInfo.copyWith(version: '2.0.0');
 ```
 
 ---

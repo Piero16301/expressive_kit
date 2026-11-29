@@ -1,3 +1,14 @@
+## 2.0.0
+
+* **Breaking Changes (`AppDeviceInfo`)**:
+  * Generalized `AppDeviceInfo` for cross-platform OS and hardware reporting (`wearos`, `android`, `ios`, `windows`, `macos`, `linux`).
+  * Added `platform` (`String?`), `architecture` (`String?`), and `cpuCores` (`int?`) properties.
+  * Renamed `sdkInt` to `osBuild`, `physicalRamSize` to `physicalRamMb` (MB), and `availableRamSize` to `availableRamMb` (MB).
+  * Updated `AppDeviceInfo.fromJson()` with backwards-compatible fallbacks for legacy keys (`sdkInt`, `physicalRamSize`, `availableRamSize`).
+  * Updated `AppDeviceInfo.toJson()` to omit `null` fields for cleaner serialization (e.g., Firestore).
+* **Tests**:
+  * Updated `test/src/models/app_device_info_test.dart` for the new fields, `toJson()` null-omission, and `fromJson()` legacy key fallbacks.
+
 ## 1.0.1
 
 * **Single Year Picker (`ExpressiveDatePicker.showYearPicker`)**:

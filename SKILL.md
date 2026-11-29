@@ -24,7 +24,7 @@ Ensure `pubspec.yaml` includes `expressive_kit` and `hugeicons`:
 dependencies:
   flutter:
     sdk: flutter
-  expressive_kit: ^1.0.1
+  expressive_kit: ^2.0.0
   hugeicons: ^4.4.0
 ```
 
@@ -161,20 +161,23 @@ Immutable `Equatable` models with `toJson()`, `fromJson()`, and `copyWith()`:
 ```dart
 final deviceInfo = AppDeviceInfo(
   id: 'device_01',
+  platform: 'android',
   model: 'Pixel 9 Pro',
   brand: 'Google',
   versionRelease: '14',
-  sdkInt: 34,
+  osBuild: 34,
+  architecture: 'arm64-v8a',
   processor: 'Tensor G4',
-  physicalRamSize: 17179869184,
-  availableRamSize: 8589934592,
+  cpuCores: 8,
+  physicalRamMb: 16384,
+  availableRamMb: 8192,
   isLowRamDevice: false,
   isPhysicalDevice: true,
 );
 
 final packageInfo = AppPackageInfo(
   appName: 'Expressive Showcase',
-  version: '1.0.1',
+  version: '2.0.0',
   buildNumber: '1',
   updateTime: DateTime.now(),
 );
