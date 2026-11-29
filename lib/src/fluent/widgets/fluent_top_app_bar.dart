@@ -1,79 +1,40 @@
 import 'package:expressive_kit/src/fluent/theme/fluent_tokens.dart';
 import 'package:expressive_kit/src/fluent/widgets/fluent_icon_button.dart';
 import 'package:hugeicons/hugeicons.dart';
+import 'package:expressive_kit/src/widgets/expressive_top_app_bar.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Barra superior análoga de Microsoft Fluent 2 Web con borde inferior sutil
 /// `neutralStroke2` y botón de retroceso de 4px.
 class FluentTopAppBar extends StatelessWidget implements PreferredSizeWidget {
-  const FluentTopAppBar({
-    required this.title,
-    this.leading,
-    this.actions,
-    this.centerTitle = false,
-    this.backgroundColor,
-    this.elevation = 0,
-    this.showBackButton = true,
-    this.onBack,
-    this.toolbarHeight,
-    this.titleSpacing,
-    super.key,
-  }) : isLarge = false,
-       largeTitleText = null;
+  const FluentTopAppBar({required this.appBar, super.key});
 
-  const FluentTopAppBar.large({
-    required String titleText,
-    this.leading,
-    this.actions,
-    this.backgroundColor,
-    this.elevation = 0,
-    this.showBackButton = true,
-    this.onBack,
-    this.toolbarHeight,
-    this.titleSpacing,
-    super.key,
-  }) : isLarge = true,
-       largeTitleText = titleText,
-       title = null,
-       centerTitle = false;
-
-  final Widget? title;
-  final String? largeTitleText;
-  final Widget? leading;
-  final List<Widget>? actions;
-  final bool centerTitle;
-  final Color? backgroundColor;
-  final double elevation;
-  final bool showBackButton;
-  final VoidCallback? onBack;
-  final bool isLarge;
-  final double? toolbarHeight;
-  final double? titleSpacing;
+  final ExpressiveTopAppBar appBar;
 
   @override
   Size get preferredSize =>
-      Size.fromHeight(isLarge ? 112 : (toolbarHeight ?? 52));
+      Size.fromHeight(appBar.isLarge ? 112 : (appBar.toolbarHeight ?? 52));
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final fluent = FluentColors.of(context);
-    final bg = backgroundColor ?? fluent.neutralBackground2;
+    final bg = appBar.backgroundColor ?? fluent.neutralBackground2;
 
-    var effectiveLeading = leading;
+    var effectiveLeading = appBar.leading;
     if (effectiveLeading == null &&
-        showBackButton &&
+        appBar.showBackButton &&
         Navigator.of(context).canPop()) {
       effectiveLeading = Padding(
         padding: const EdgeInsets.all(6),
         child: FluentIconButton(
           icon: const HugeIcon(icon: HugeIcons.strokeRoundedArrowLeft01),
-          onPressed: onBack ?? () => Navigator.of(context).maybePop(),
+          onPressed: appBar.onBack ?? () => Navigator.of(context).maybePop(),
         ),
       );
     }
 
-    if (isLarge) {
+    if (appBar.isLarge) {
       return Container(
         decoration: BoxDecoration(
           color: bg,
@@ -89,12 +50,18 @@ class FluentTopAppBar extends StatelessWidget implements PreferredSizeWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Row(children: [?effectiveLeading, const Spacer(), ...?actions]),
+                Row(
+                  children: [
+                    ?effectiveLeading,
+                    const Spacer(),
+                    ...?appBar.actions,
+                  ],
+                ),
                 const SizedBox(height: 6),
                 Padding(
                   padding: const EdgeInsets.only(left: 12),
                   child: Text(
-                    largeTitleText ?? '',
+                    appBar.largeTitleText ?? '',
                     style: theme.textTheme.headlineMedium?.copyWith(
                       fontSize: 28,
                       fontWeight: FontWeight.w600,
@@ -117,16 +84,17 @@ class FluentTopAppBar extends StatelessWidget implements PreferredSizeWidget {
         ),
       ),
       child: AppBar(
-        title: title,
+        title: appBar.title,
         leading: effectiveLeading,
-        automaticallyImplyLeading: showBackButton && effectiveLeading == null,
-        actions: actions,
-        centerTitle: centerTitle,
+        automaticallyImplyLeading:
+            appBar.showBackButton && effectiveLeading == null,
+        actions: appBar.actions,
+        centerTitle: appBar.centerTitle,
         backgroundColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
-        toolbarHeight: toolbarHeight ?? 52,
-        titleSpacing: titleSpacing,
+        toolbarHeight: appBar.toolbarHeight ?? 52,
+        titleSpacing: appBar.titleSpacing,
         titleTextStyle: theme.textTheme.titleMedium?.copyWith(
           fontSize: 18,
           fontWeight: FontWeight.w600,

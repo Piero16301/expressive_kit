@@ -1,3 +1,4 @@
+import 'package:expressive_kit/src/widgets/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Implementación Material 3 Expressive de `ExpressiveCard`.
@@ -46,54 +47,35 @@ class MaterialExpressiveCard extends StatelessWidget {
 
 /// Implementación Material 3 Expressive de `ExpressiveCardGroup`.
 class MaterialExpressiveCardGroup extends StatelessWidget {
-  const MaterialExpressiveCardGroup({
-    required this.children,
-    this.title,
-    this.backgroundColor,
-    this.borderRadius,
-    this.margin = const EdgeInsets.symmetric(horizontal: 16),
-    this.titlePadding,
-    this.showDividers = true,
-    this.dividerIndent = 16,
-    this.dividerEndIndent = 16,
-    super.key,
-  });
+  const MaterialExpressiveCardGroup({required this.card, super.key});
 
-  final List<Widget> children;
-  final String? title;
-  final Color? backgroundColor;
-  final BorderRadius? borderRadius;
-  final EdgeInsetsGeometry margin;
-  final EdgeInsetsGeometry? titlePadding;
-  final bool showDividers;
-  final double dividerIndent;
-  final double dividerEndIndent;
+  final ExpressiveCardGroup card;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-    final radius = borderRadius ?? BorderRadius.circular(24);
-    final bg = backgroundColor ?? colorScheme.surfaceContainerLow;
+    final radius = card.borderRadius ?? BorderRadius.circular(24);
+    final bg = card.backgroundColor ?? colorScheme.surfaceContainerLow;
 
     final dividedChildren = <Widget>[];
-    for (var i = 0; i < children.length; i++) {
-      dividedChildren.add(children[i]);
-      if (showDividers && i < children.length - 1) {
+    for (var i = 0; i < card.children.length; i++) {
+      dividedChildren.add(card.children[i]);
+      if (card.showDividers && i < card.children.length - 1) {
         dividedChildren.add(
           Divider(
             height: 1,
             thickness: 1,
-            indent: dividerIndent,
-            endIndent: dividerEndIndent,
+            indent: card.dividerIndent,
+            endIndent: card.dividerEndIndent,
             color: colorScheme.outlineVariant.withValues(alpha: 0.25),
           ),
         );
       }
     }
 
-    final card = Container(
-      margin: margin,
+    final container = Container(
+      margin: card.margin,
       decoration: BoxDecoration(color: bg, borderRadius: radius),
       clipBehavior: Clip.antiAlias,
       child: Column(
@@ -103,8 +85,8 @@ class MaterialExpressiveCardGroup extends StatelessWidget {
       ),
     );
 
-    if (title == null) {
-      return card;
+    if (card.title == null) {
+      return container;
     }
 
     return Column(
@@ -113,17 +95,17 @@ class MaterialExpressiveCardGroup extends StatelessWidget {
       children: [
         Padding(
           padding:
-              titlePadding ??
+              card.titlePadding ??
               const EdgeInsets.only(left: 24, top: 14, bottom: 8, right: 16),
           child: Text(
-            title!,
+            card.title!,
             style: theme.textTheme.titleSmall?.copyWith(
               fontWeight: FontWeight.w600,
               color: colorScheme.primary,
             ),
           ),
         ),
-        card,
+        container,
       ],
     );
   }

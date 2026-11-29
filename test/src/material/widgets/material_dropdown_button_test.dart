@@ -10,10 +10,12 @@ void main() {
         MaterialApp(
           home: Scaffold(
             body: MaterialExpressiveDropdownButton<String>(
-              label: 'Region',
-              value: 'us',
-              items: const [ExpressiveDropdownItem(value: 'us', label: 'US')],
-              onChanged: (_) {},
+              dropdown: ExpressiveDropdownButton<String>(
+                label: 'Region',
+                value: 'us',
+                items: const [ExpressiveDropdownItem(value: 'us', label: 'US')],
+                onChanged: (_) {},
+              ),
             ),
           ),
         ),

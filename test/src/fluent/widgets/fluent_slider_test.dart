@@ -31,22 +31,26 @@ void main() {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   FluentSlider(
-                    value: value,
-                    min: 0,
-                    max: 1,
-                    title: 'Volume',
-                    subtitle: 'Adjust output',
-                    trackHeight: 16,
-                    thumbWidth: 4,
-                    onChangeStart: (v) => startVal = v,
-                    onChanged: (v) => setState(() => value = v),
-                    onChangeEnd: (v) => endVal = v,
+                    slider: ExpressiveSlider(
+                      value: value,
+                      min: 0,
+                      max: 1,
+                      title: 'Volume',
+                      subtitle: 'Adjust output',
+                      trackHeight: 16,
+                      thumbWidth: 4,
+                      onChangeStart: (v) => startVal = v,
+                      onChanged: (v) => setState(() => value = v),
+                      onChangeEnd: (v) => endVal = v,
+                    ),
                   ),
-                  const FluentSlider(
-                    value: 0.5,
-                    trackHeight: 6,
-                    thumbWidth: 14,
-                    onChanged: null,
+                  FluentSlider(
+                    slider: ExpressiveSlider(
+                      value: 0.5,
+                      trackHeight: 6,
+                      thumbWidth: 14,
+                      onChanged: null,
+                    ),
                   ),
                 ],
               );
@@ -92,13 +96,15 @@ void main() {
           StatefulBuilder(
             builder: (context, setState) {
               return FluentSlider(
-                value: value,
-                min: 0,
-                max: 100,
-                divisions: 5,
-                step: 10,
-                showSteppers: true,
-                onChanged: (v) => setState(() => value = v),
+                slider: ExpressiveSlider(
+                  value: value,
+                  min: 0,
+                  max: 100,
+                  divisions: 5,
+                  step: 10,
+                  showSteppers: true,
+                  onChanged: (v) => setState(() => value = v),
+                ),
               );
             },
           ),

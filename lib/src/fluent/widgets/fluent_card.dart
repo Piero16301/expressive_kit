@@ -1,5 +1,6 @@
 import 'package:expressive_kit/src/fluent/theme/fluent_pressable.dart';
 import 'package:expressive_kit/src/fluent/theme/fluent_tokens.dart';
+import 'package:expressive_kit/src/widgets/expressive_card_group.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Tarjeta individual análoga de Microsoft Fluent 2 Web con esquinas de 8px
@@ -81,55 +82,36 @@ class FluentCard extends StatelessWidget {
 /// Grupo de tarjetas o lista segmentada de Microsoft Fluent 2 Web con esquinas
 /// de 8px, borde sutil `neutralStroke2` y divisores horizontales de 1px.
 class FluentCardGroup extends StatelessWidget {
-  const FluentCardGroup({
-    required this.children,
-    this.title,
-    this.backgroundColor,
-    this.borderRadius,
-    this.margin = const EdgeInsets.symmetric(horizontal: 16),
-    this.titlePadding,
-    this.showDividers = true,
-    this.dividerIndent = 16,
-    this.dividerEndIndent = 16,
-    super.key,
-  });
+  const FluentCardGroup({required this.card, super.key});
 
-  final List<Widget> children;
-  final String? title;
-  final Color? backgroundColor;
-  final BorderRadius? borderRadius;
-  final EdgeInsetsGeometry margin;
-  final EdgeInsetsGeometry? titlePadding;
-  final bool showDividers;
-  final double dividerIndent;
-  final double dividerEndIndent;
+  final ExpressiveCardGroup card;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final fluent = FluentColors.of(context);
     final radius =
-        borderRadius ?? BorderRadius.circular(FluentTokens.radiusMedium);
-    final bg = backgroundColor ?? fluent.neutralBackground1;
+        card.borderRadius ?? BorderRadius.circular(FluentTokens.radiusMedium);
+    final bg = card.backgroundColor ?? fluent.neutralBackground1;
 
     final dividedChildren = <Widget>[];
-    for (var i = 0; i < children.length; i++) {
-      dividedChildren.add(children[i]);
-      if (showDividers && i < children.length - 1) {
+    for (var i = 0; i < card.children.length; i++) {
+      dividedChildren.add(card.children[i]);
+      if (card.showDividers && i < card.children.length - 1) {
         dividedChildren.add(
           Divider(
             height: 1,
             thickness: 1,
-            indent: dividerIndent,
-            endIndent: dividerEndIndent,
+            indent: card.dividerIndent,
+            endIndent: card.dividerEndIndent,
             color: fluent.neutralStroke2,
           ),
         );
       }
     }
 
-    final card = Container(
-      margin: margin,
+    final container = Container(
+      margin: card.margin,
       decoration: BoxDecoration(
         color: bg,
         borderRadius: radius,
@@ -144,8 +126,8 @@ class FluentCardGroup extends StatelessWidget {
       ),
     );
 
-    if (title == null) {
-      return card;
+    if (card.title == null) {
+      return container;
     }
 
     return Column(
@@ -154,17 +136,17 @@ class FluentCardGroup extends StatelessWidget {
       children: [
         Padding(
           padding:
-              titlePadding ??
+              card.titlePadding ??
               const EdgeInsets.only(left: 20, top: 14, bottom: 8, right: 16),
           child: Text(
-            title!,
+            card.title!,
             style: theme.textTheme.titleSmall?.copyWith(
               fontWeight: FontWeight.w600,
               color: fluent.neutralForeground2,
             ),
           ),
         ),
-        card,
+        container,
       ],
     );
   }

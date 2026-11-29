@@ -30,25 +30,31 @@ void main() {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   FluentRadioButton<String>(
-                    value: 'a',
-                    groupValue: group,
-                    toggleable: true,
-                    label: 'Option A',
-                    subtitle: 'Subtitle A',
-                    onChanged: (v) => setState(() => group = v),
+                    radio: ExpressiveRadioButton<String>(
+                      value: 'a',
+                      groupValue: group,
+                      toggleable: true,
+                      label: 'Option A',
+                      subtitle: 'Subtitle A',
+                      onChanged: (v) => setState(() => group = v),
+                    ),
                   ),
                   FluentRadioButton<String>(
-                    value: 'b',
-                    groupValue: group,
-                    isError: true,
-                    onChanged: (v) => setState(() => group = v),
+                    radio: ExpressiveRadioButton<String>(
+                      value: 'b',
+                      groupValue: group,
+                      isError: true,
+                      onChanged: (v) => setState(() => group = v),
+                    ),
                   ),
-                  const FluentRadioButton<String>(
-                    value: 'c',
-                    groupValue: 'c',
-                    onChanged: null,
-                    label: 'Disabled',
-                    subtitle: 'Disabled sub',
+                  FluentRadioButton<String>(
+                    radio: const ExpressiveRadioButton<String>(
+                      value: 'c',
+                      groupValue: 'c',
+                      onChanged: null,
+                      label: 'Disabled',
+                      subtitle: 'Disabled sub',
+                    ),
                   ),
                 ],
               );
@@ -90,9 +96,11 @@ void main() {
           home: Scaffold(
             body: Center(
               child: FluentRadioButton<String>(
-                value: 'x',
-                groupValue: 'y',
-                onChanged: (_) {},
+                radio: ExpressiveRadioButton<String>(
+                  value: 'x',
+                  groupValue: 'y',
+                  onChanged: (_) {},
+                ),
               ),
             ),
           ),

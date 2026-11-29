@@ -29,51 +29,59 @@ void main() {
                 return Column(
                   children: [
                     FluentDropdownButton<String>(
-                      label: 'Region',
-                      value: selected,
-                      hintText: 'Pick',
-                      errorText: 'Err',
-                      items: const [
-                        ExpressiveDropdownItem(
-                          value: 'a',
-                          label: 'US',
-                          subtitle: 'North America',
-                          icon: Icon(Icons.flag),
-                        ),
-                        ExpressiveDropdownItem(
-                          value: 'b',
-                          label: 'EU',
-                          icon: Icon(Icons.public),
-                        ),
-                        ExpressiveDropdownItem(
-                          value: 'c',
-                          label: 'Disabled',
-                          enabled: false,
-                        ),
-                      ],
-                      onChanged: (v) => setState(() => selected = v),
+                      dropdown: ExpressiveDropdownButton<String>(
+                        label: 'Region',
+                        value: selected,
+                        hintText: 'Pick',
+                        errorText: 'Err',
+                        items: const [
+                          ExpressiveDropdownItem(
+                            value: 'a',
+                            label: 'US',
+                            subtitle: 'North America',
+                            icon: Icon(Icons.flag),
+                          ),
+                          ExpressiveDropdownItem(
+                            value: 'b',
+                            label: 'EU',
+                            icon: Icon(Icons.public),
+                          ),
+                          ExpressiveDropdownItem(
+                            value: 'c',
+                            label: 'Disabled',
+                            enabled: false,
+                          ),
+                        ],
+                        onChanged: (v) => setState(() => selected = v),
+                      ),
                     ),
                     FluentDropdownButton<String>(
-                      label: 'Empty',
-                      emptyText: 'Nothing here',
-                      showBadge: false,
-                      placeholderIcon: const Icon(Icons.info),
-                      items: const [],
-                      onChanged: (_) {},
+                      dropdown: ExpressiveDropdownButton<String>(
+                        label: 'Empty',
+                        emptyText: 'Nothing here',
+                        showBadge: false,
+                        placeholderIcon: const Icon(Icons.info),
+                        items: const [],
+                        onChanged: (_) {},
+                      ),
                     ),
-                    const FluentDropdownButton<String>(
-                      label: 'Disabled Badge',
-                      placeholderIcon: Icon(Icons.lock),
-                      items: [],
-                      onChanged: null,
+                    FluentDropdownButton<String>(
+                      dropdown: const ExpressiveDropdownButton<String>(
+                        label: 'Disabled Badge',
+                        placeholderIcon: Icon(Icons.lock),
+                        items: [],
+                        onChanged: null,
+                      ),
                     ),
-                    const FluentDropdownButton<String>(
-                      label: 'Disabled',
-                      hintText: 'Disabled hint',
-                      showBadge: false,
-                      placeholderIcon: Icon(Icons.lock),
-                      items: [],
-                      onChanged: null,
+                    FluentDropdownButton<String>(
+                      dropdown: const ExpressiveDropdownButton<String>(
+                        label: 'Disabled',
+                        hintText: 'Disabled hint',
+                        showBadge: false,
+                        placeholderIcon: Icon(Icons.lock),
+                        items: [],
+                        onChanged: null,
+                      ),
                     ),
                   ],
                 );

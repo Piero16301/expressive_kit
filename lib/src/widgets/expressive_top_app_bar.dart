@@ -60,57 +60,10 @@ class ExpressiveTopAppBar extends StatelessWidget
 
   @override
   Widget build(BuildContext context) {
-    return switch (resolveDesignSystem(context, designSystem)) {
-      ExpressiveDesignSystem.fluent =>
-        isLarge
-            ? FluentTopAppBar.large(
-                titleText: largeTitleText ?? '',
-                leading: leading,
-                actions: actions,
-                backgroundColor: backgroundColor,
-                elevation: elevation,
-                showBackButton: showBackButton,
-                onBack: onBack,
-                toolbarHeight: toolbarHeight,
-                titleSpacing: titleSpacing,
-              )
-            : FluentTopAppBar(
-                title: title,
-                leading: leading,
-                actions: actions,
-                centerTitle: centerTitle,
-                backgroundColor: backgroundColor,
-                elevation: elevation,
-                showBackButton: showBackButton,
-                onBack: onBack,
-                toolbarHeight: toolbarHeight,
-                titleSpacing: titleSpacing,
-              ),
-      ExpressiveDesignSystem.material || ExpressiveDesignSystem.auto =>
-        isLarge
-            ? MaterialExpressiveTopAppBar.large(
-                titleText: largeTitleText ?? '',
-                leading: leading,
-                actions: actions,
-                backgroundColor: backgroundColor,
-                elevation: elevation,
-                showBackButton: showBackButton,
-                onBack: onBack,
-                toolbarHeight: toolbarHeight,
-                titleSpacing: titleSpacing,
-              )
-            : MaterialExpressiveTopAppBar(
-                title: title,
-                leading: leading,
-                actions: actions,
-                centerTitle: centerTitle,
-                backgroundColor: backgroundColor,
-                elevation: elevation,
-                showBackButton: showBackButton,
-                onBack: onBack,
-                toolbarHeight: toolbarHeight,
-                titleSpacing: titleSpacing,
-              ),
-    };
+    if (resolveDesignSystem(context, designSystem) ==
+        ExpressiveDesignSystem.fluent) {
+      return FluentTopAppBar(appBar: this);
+    }
+    return MaterialExpressiveTopAppBar(appBar: this);
   }
 }

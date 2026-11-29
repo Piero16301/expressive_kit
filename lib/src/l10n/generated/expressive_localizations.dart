@@ -315,6 +315,12 @@ abstract class ExpressiveLocalizations {
   /// **'Select month range'**
   String get datePickerSelectMonthRange;
 
+  /// No description provided for @datePickerSelectYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Select year'**
+  String get datePickerSelectYear;
+
   /// No description provided for @datePickerSelectYearRange.
   ///
   /// In en, this message translates to:
@@ -338,6 +344,12 @@ abstract class ExpressiveLocalizations {
   /// In en, this message translates to:
   /// **'Choose months'**
   String get datePickerChooseMonths;
+
+  /// No description provided for @datePickerChooseYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a year'**
+  String get datePickerChooseYear;
 
   /// No description provided for @datePickerChooseYears.
   ///

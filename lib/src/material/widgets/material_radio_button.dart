@@ -1,76 +1,42 @@
 import 'package:expressive_kit/src/widgets/widgets.dart';
+import 'package:expressive_kit/src/shared/radio_base.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Implementación Material 3 Expressive de [ExpressiveRadioButton] (sin física
 /// de resorte).
-class MaterialExpressiveRadioButton<T> extends StatelessWidget {
-  const MaterialExpressiveRadioButton({
-    required this.value,
-    required this.groupValue,
-    required this.onChanged,
-    this.label,
-    this.subtitle,
-    this.activeColor,
-    this.inactiveColor,
-    this.toggleable = false,
-    this.isError = false,
-    super.key,
-  });
-
-  final T value;
-  final T? groupValue;
-  final ValueChanged<T?>? onChanged;
-  final String? label;
-  final String? subtitle;
-  final Color? activeColor;
-  final Color? inactiveColor;
-  final bool toggleable;
-  final bool isError;
-
-  bool get _isSelected => value == groupValue;
-  bool get _isEnabled => onChanged != null;
-
-  void _handleTap() {
-    if (!_isEnabled) return;
-    if (_isSelected) {
-      if (toggleable) {
-        onChanged!(null);
-      }
-    } else {
-      onChanged!(value);
-    }
-  }
+class MaterialExpressiveRadioButton<T> extends ExpressiveBaseRadioButton<T> {
+  const MaterialExpressiveRadioButton({required super.radio, super.key});
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
 
-    final selectedColor = isError
+    final selectedColor = radio.isError
         ? colorScheme.error
-        : (activeColor ?? colorScheme.primary);
-    final unselectedColor = isError
+        : (radio.activeColor ?? colorScheme.primary);
+    final unselectedColor = radio.isError
         ? colorScheme.error
-        : (inactiveColor ?? colorScheme.onSurfaceVariant);
+        : (radio.inactiveColor ?? colorScheme.onSurfaceVariant);
 
-    final effectiveRingColor = !_isEnabled
+    final effectiveRingColor = !isEnabled
         ? colorScheme.onSurface.withValues(alpha: 0.38)
-        : _isSelected
+        : isSelected
         ? selectedColor
         : unselectedColor;
 
-    final effectiveDotColor = !_isEnabled
+    final effectiveDotColor = !isEnabled
         ? colorScheme.onSurface.withValues(alpha: 0.38)
         : selectedColor;
 
     return _MaterialRadioButtonView(
-      isSelected: _isSelected,
-      isEnabled: _isEnabled,
+      isSelected: isSelected,
+      isEnabled: isEnabled,
       selectedColor: selectedColor,
       effectiveRingColor: effectiveRingColor,
       effectiveDotColor: effectiveDotColor,
-      label: label,
-      subtitle: subtitle,
-      onTap: _handleTap,
+      label: radio.label,
+      subtitle: radio.subtitle,
+      onTap: handleTap,
     );
   }
 }

@@ -32,7 +32,7 @@ Add `expressive_kit` and `hugeicons` to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  expressive_kit: ^1.0.0
+  expressive_kit: ^1.0.1
   hugeicons: ^4.4.0
 ```
 
@@ -431,12 +431,13 @@ showExpressiveAlertDialog<bool>(
 ```
 
 #### • ExpressiveDatePicker
-Calendar and period pickers supporting single day, single month, month range, and 12-year range selection across mobile, web, and desktop:
+Calendar and period pickers supporting single day, single month, month range, single year, and 12-year range selection across mobile, web, and desktop:
 
 ```dart
 final day = await ExpressiveDatePicker.showDayPicker(context: context);
 final month = await ExpressiveDatePicker.showMonthPicker(context: context);
 final monthRange = await ExpressiveDatePicker.showMonthRangePicker(context: context);
+final year = await ExpressiveDatePicker.showYearPicker(context: context);
 final yearRange = await ExpressiveDatePicker.showYearRangePicker(context: context);
 ```
 
@@ -807,7 +808,7 @@ Encapsulates runtime application package metadata with UTC ISO 8601 timestamps:
 ```dart
 final packageInfo = AppPackageInfo(
   appName: 'My App',
-  version: '1.0.0',
+  version: '1.0.1',
   buildNumber: '1',
   updateTime: DateTime.now(),
 );

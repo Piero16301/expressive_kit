@@ -1,3 +1,4 @@
+import 'package:expressive_kit/expressive_kit.dart';
 import 'package:expressive_kit/src/material/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -9,8 +10,10 @@ void main() {
         const MaterialApp(
           home: Scaffold(
             body: MaterialExpressiveCardGroup(
-              title: 'Settings',
-              children: [MaterialExpressiveCard(child: Text('Item'))],
+              card: ExpressiveCardGroup(
+                title: 'Settings',
+                children: [MaterialExpressiveCard(child: Text('Item'))],
+              ),
             ),
           ),
         ),

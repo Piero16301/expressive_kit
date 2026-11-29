@@ -24,7 +24,7 @@ Ensure `pubspec.yaml` includes `expressive_kit` and `hugeicons`:
 dependencies:
   flutter:
     sdk: flutter
-  expressive_kit: ^1.0.0
+  expressive_kit: ^1.0.1
   hugeicons: ^4.4.0
 ```
 
@@ -174,7 +174,7 @@ final deviceInfo = AppDeviceInfo(
 
 final packageInfo = AppPackageInfo(
   appName: 'Expressive Showcase',
-  version: '1.0.0',
+  version: '1.0.1',
   buildNumber: '1',
   updateTime: DateTime.now(),
 );
@@ -552,12 +552,13 @@ showExpressiveAlertDialog<bool>(
 ```
 
 #### • `ExpressiveDatePicker` & `ExpressiveDatePickerDialog`
-Supports day, single month, month range, and 12-year range selection:
+Supports day, single month, month range, single year, and 12-year range selection:
 
 ```dart
 final day = await ExpressiveDatePicker.showDayPicker(context: context);
 final month = await ExpressiveDatePicker.showMonthPicker(context: context);
 final monthRange = await ExpressiveDatePicker.showMonthRangePicker(context: context);
+final year = await ExpressiveDatePicker.showYearPicker(context: context);
 final yearRange = await ExpressiveDatePicker.showYearRangePicker(context: context);
 ```
 
@@ -625,7 +626,7 @@ ExpressiveFabMenu(
 | `Card` | `ExpressiveCard(...)` / `ExpressiveCardGroup(...)` |
 | `showModalBottomSheet` | `showExpressiveModalBottomSheet(...)` |
 | `AlertDialog` / `showDialog` | `ExpressiveAlertDialog(...)` / `showExpressiveAlertDialog(...)` |
-| `showDatePicker` | `ExpressiveDatePicker.showDayPicker(...)` / `.showMonthPicker(...)` / `.showMonthRangePicker(...)` / `.showYearRangePicker(...)` |
+| `showDatePicker` | `ExpressiveDatePicker.showDayPicker(...)` / `.showMonthPicker(...)` / `.showMonthRangePicker(...)` / `.showYearPicker(...)` / `.showYearRangePicker(...)` |
 | `FloatingActionButton` | `ExpressiveFab(...)` / `ExpressiveExtendedFab(...)` / `ExpressiveFabMenu(...)` |
 | `ThemeData(...)` | `ExpressiveTheme.light(...)` / `.dark(...)` |
 | `GoogleFonts.xxx()` | `ExpressiveFonts.xxx` |

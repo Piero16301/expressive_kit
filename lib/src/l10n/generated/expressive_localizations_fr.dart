@@ -115,6 +115,9 @@ class ExpressiveLocalizationsFr extends ExpressiveLocalizations {
   String get datePickerSelectMonthRange => 'Sélectionner une plage de mois';
 
   @override
+  String get datePickerSelectYear => 'Sélectionner l\'année';
+
+  @override
   String get datePickerSelectYearRange => 'Sélectionner une plage d\'années';
 
   @override
@@ -125,6 +128,9 @@ class ExpressiveLocalizationsFr extends ExpressiveLocalizations {
 
   @override
   String get datePickerChooseMonths => 'Choisir des mois';
+
+  @override
+  String get datePickerChooseYear => 'Choisir une année';
 
   @override
   String get datePickerChooseYears => 'Choisir des années';

@@ -30,15 +30,16 @@ Future<T?> showExpressiveAlertDialog<T>({
   bool useRootNavigator = true,
   ExpressiveDesignSystem designSystem = ExpressiveDesignSystem.auto,
 }) {
-  return switch (resolveDesignSystem(context, designSystem)) {
-    ExpressiveDesignSystem.fluent => showFluentAlertDialog<T>(
-      context: context,
+  return showDialog<T>(
+    context: context,
+    barrierDismissible: barrierDismissible,
+    useRootNavigator: useRootNavigator,
+    builder: (dialogContext) => ExpressiveAlertDialog(
       title: title,
       content: content,
-      child: child,
       icon: icon,
-      onConfirm: onConfirm,
-      onCancel: onCancel,
+      onConfirm: onConfirm ?? () => Navigator.of(dialogContext).pop(true),
+      onCancel: onCancel ?? () => Navigator.of(dialogContext).pop(false),
       confirmLabel: confirmLabel,
       cancelLabel: cancelLabel,
       showCancelButton: showCancelButton,
@@ -50,33 +51,10 @@ Future<T?> showExpressiveAlertDialog<T>({
       maxWidth: maxWidth,
       backgroundColor: backgroundColor,
       borderRadius: borderRadius,
-      barrierDismissible: barrierDismissible,
-      useRootNavigator: useRootNavigator,
-    ),
-    ExpressiveDesignSystem.material ||
-    ExpressiveDesignSystem.auto => showMaterialExpressiveAlertDialog<T>(
-      context: context,
-      title: title,
-      content: content,
+      designSystem: designSystem,
       child: child,
-      icon: icon,
-      onConfirm: onConfirm,
-      onCancel: onCancel,
-      confirmLabel: confirmLabel,
-      cancelLabel: cancelLabel,
-      showCancelButton: showCancelButton,
-      isForm: isForm,
-      isDestructive: isDestructive,
-      isConfirmLoading: isConfirmLoading,
-      confirmVariant: confirmVariant,
-      cancelVariant: cancelVariant,
-      maxWidth: maxWidth,
-      backgroundColor: backgroundColor,
-      borderRadius: borderRadius,
-      barrierDismissible: barrierDismissible,
-      useRootNavigator: useRootNavigator,
     ),
-  };
+  );
 }
 
 /// Diálogo de alerta adaptativo que renderiza Material 3 Expressive o
@@ -167,46 +145,10 @@ class ExpressiveAlertDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return switch (resolveDesignSystem(context, designSystem)) {
-      ExpressiveDesignSystem.fluent => FluentAlertDialog(
-        title: title,
-        content: content,
-        icon: icon,
-        onConfirm: onConfirm,
-        onCancel: onCancel,
-        confirmLabel: confirmLabel,
-        cancelLabel: cancelLabel,
-        showCancelButton: showCancelButton,
-        isForm: isForm,
-        isDestructive: isDestructive,
-        isConfirmLoading: isConfirmLoading,
-        confirmVariant: confirmVariant,
-        cancelVariant: cancelVariant,
-        maxWidth: maxWidth,
-        backgroundColor: backgroundColor,
-        borderRadius: borderRadius,
-        child: child,
-      ),
-      ExpressiveDesignSystem.material ||
-      ExpressiveDesignSystem.auto => MaterialExpressiveAlertDialog(
-        title: title,
-        content: content,
-        icon: icon,
-        onConfirm: onConfirm,
-        onCancel: onCancel,
-        confirmLabel: confirmLabel,
-        cancelLabel: cancelLabel,
-        showCancelButton: showCancelButton,
-        isForm: isForm,
-        isDestructive: isDestructive,
-        isConfirmLoading: isConfirmLoading,
-        confirmVariant: confirmVariant,
-        cancelVariant: cancelVariant,
-        maxWidth: maxWidth,
-        backgroundColor: backgroundColor,
-        borderRadius: borderRadius,
-        child: child,
-      ),
-    };
+    if (resolveDesignSystem(context, designSystem) ==
+        ExpressiveDesignSystem.fluent) {
+      return FluentAlertDialog(dialog: this);
+    }
+    return MaterialExpressiveAlertDialog(dialog: this);
   }
 }

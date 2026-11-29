@@ -14,6 +14,9 @@ enum ExpressiveDatePickerMode {
   /// Selección de un rango de meses (inicio y fin).
   monthRange,
 
+  /// Selección de un único año.
+  year,
+
   /// Selección de un rango de años (inicio y fin).
   yearRange,
 }
@@ -33,9 +36,10 @@ abstract final class ExpressiveDatePicker {
     String? confirmLabel,
     ExpressiveDesignSystem designSystem = ExpressiveDesignSystem.auto,
   }) {
-    return switch (resolveDesignSystem(context, designSystem)) {
-      ExpressiveDesignSystem.fluent => FluentDatePicker.showDayPicker(
-        context: context,
+    return showDialog<DateTime>(
+      context: context,
+      builder: (_) => ExpressiveDatePickerDialog(
+        mode: ExpressiveDatePickerMode.day,
         initialDate: initialDate,
         firstDate: firstDate,
         lastDate: lastDate,
@@ -43,19 +47,9 @@ abstract final class ExpressiveDatePicker {
         helpText: helpText,
         cancelLabel: cancelLabel,
         confirmLabel: confirmLabel,
+        designSystem: designSystem,
       ),
-      ExpressiveDesignSystem.material ||
-      ExpressiveDesignSystem.auto => MaterialExpressiveDatePicker.showDayPicker(
-        context: context,
-        initialDate: initialDate,
-        firstDate: firstDate,
-        lastDate: lastDate,
-        locale: locale,
-        helpText: helpText,
-        cancelLabel: cancelLabel,
-        confirmLabel: confirmLabel,
-      ),
-    };
+    );
   }
 
   /// Abre un diálogo para seleccionar un mes en particular.
@@ -70,9 +64,10 @@ abstract final class ExpressiveDatePicker {
     String? confirmLabel,
     ExpressiveDesignSystem designSystem = ExpressiveDesignSystem.auto,
   }) {
-    return switch (resolveDesignSystem(context, designSystem)) {
-      ExpressiveDesignSystem.fluent => FluentDatePicker.showMonthPicker(
-        context: context,
+    return showDialog<DateTime>(
+      context: context,
+      builder: (_) => ExpressiveDatePickerDialog(
+        mode: ExpressiveDatePickerMode.month,
         initialDate: initialDate,
         firstDate: firstDate,
         lastDate: lastDate,
@@ -80,19 +75,9 @@ abstract final class ExpressiveDatePicker {
         helpText: helpText,
         cancelLabel: cancelLabel,
         confirmLabel: confirmLabel,
+        designSystem: designSystem,
       ),
-      ExpressiveDesignSystem.material || ExpressiveDesignSystem.auto =>
-        MaterialExpressiveDatePicker.showMonthPicker(
-          context: context,
-          initialDate: initialDate,
-          firstDate: firstDate,
-          lastDate: lastDate,
-          locale: locale,
-          helpText: helpText,
-          cancelLabel: cancelLabel,
-          confirmLabel: confirmLabel,
-        ),
-    };
+    );
   }
 
   /// Abre un diálogo para seleccionar un rango de meses.
@@ -108,9 +93,10 @@ abstract final class ExpressiveDatePicker {
     String? confirmLabel,
     ExpressiveDesignSystem designSystem = ExpressiveDesignSystem.auto,
   }) {
-    return switch (resolveDesignSystem(context, designSystem)) {
-      ExpressiveDesignSystem.fluent => FluentDatePicker.showMonthRangePicker(
-        context: context,
+    return showDialog<DateTimeRange>(
+      context: context,
+      builder: (_) => ExpressiveDatePickerDialog(
+        mode: ExpressiveDatePickerMode.monthRange,
         initialStartDate: initialStartDate,
         initialEndDate: initialEndDate,
         firstDate: firstDate,
@@ -119,20 +105,37 @@ abstract final class ExpressiveDatePicker {
         helpText: helpText,
         cancelLabel: cancelLabel,
         confirmLabel: confirmLabel,
+        designSystem: designSystem,
       ),
-      ExpressiveDesignSystem.material || ExpressiveDesignSystem.auto =>
-        MaterialExpressiveDatePicker.showMonthRangePicker(
-          context: context,
-          initialStartDate: initialStartDate,
-          initialEndDate: initialEndDate,
-          firstDate: firstDate,
-          lastDate: lastDate,
-          locale: locale,
-          helpText: helpText,
-          cancelLabel: cancelLabel,
-          confirmLabel: confirmLabel,
-        ),
-    };
+    );
+  }
+
+  /// Abre un diálogo para seleccionar un año en particular.
+  static Future<DateTime?> showYearPicker({
+    required BuildContext context,
+    DateTime? initialDate,
+    DateTime? firstDate,
+    DateTime? lastDate,
+    Locale? locale,
+    String? helpText,
+    String? cancelLabel,
+    String? confirmLabel,
+    ExpressiveDesignSystem designSystem = ExpressiveDesignSystem.auto,
+  }) {
+    return showDialog<DateTime>(
+      context: context,
+      builder: (_) => ExpressiveDatePickerDialog(
+        mode: ExpressiveDatePickerMode.year,
+        initialDate: initialDate,
+        firstDate: firstDate,
+        lastDate: lastDate,
+        locale: locale,
+        helpText: helpText,
+        cancelLabel: cancelLabel,
+        confirmLabel: confirmLabel,
+        designSystem: designSystem,
+      ),
+    );
   }
 
   /// Abre un diálogo para seleccionar un rango de años.
@@ -148,9 +151,10 @@ abstract final class ExpressiveDatePicker {
     String? confirmLabel,
     ExpressiveDesignSystem designSystem = ExpressiveDesignSystem.auto,
   }) {
-    return switch (resolveDesignSystem(context, designSystem)) {
-      ExpressiveDesignSystem.fluent => FluentDatePicker.showYearRangePicker(
-        context: context,
+    return showDialog<DateTimeRange>(
+      context: context,
+      builder: (_) => ExpressiveDatePickerDialog(
+        mode: ExpressiveDatePickerMode.yearRange,
         initialStartDate: initialStartDate,
         initialEndDate: initialEndDate,
         firstDate: firstDate,
@@ -159,20 +163,9 @@ abstract final class ExpressiveDatePicker {
         helpText: helpText,
         cancelLabel: cancelLabel,
         confirmLabel: confirmLabel,
+        designSystem: designSystem,
       ),
-      ExpressiveDesignSystem.material || ExpressiveDesignSystem.auto =>
-        MaterialExpressiveDatePicker.showYearRangePicker(
-          context: context,
-          initialStartDate: initialStartDate,
-          initialEndDate: initialEndDate,
-          firstDate: firstDate,
-          lastDate: lastDate,
-          locale: locale,
-          helpText: helpText,
-          cancelLabel: cancelLabel,
-          confirmLabel: confirmLabel,
-        ),
-    };
+    );
   }
 }
 

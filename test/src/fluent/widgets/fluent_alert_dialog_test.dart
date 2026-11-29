@@ -28,22 +28,24 @@ void main() {
               children: [
                 ElevatedButton(
                   onPressed: () async {
-                    result = await showFluentAlertDialog<bool>(
+                    result = await showExpressiveAlertDialog<bool>(
                       context: context,
                       title: 'Delete',
                       content: 'Are you sure?',
                       icon: const Icon(Icons.warning),
                       isDestructive: true,
+                      designSystem: ExpressiveDesignSystem.fluent,
                     );
                   },
                   child: const Text('Open Destructive'),
                 ),
                 ElevatedButton(
                   onPressed: () async {
-                    result = await showFluentAlertDialog<bool>(
+                    result = await showExpressiveAlertDialog<bool>(
                       context: context,
                       title: 'Cancel Test',
                       content: 'Tap cancel',
+                      designSystem: ExpressiveDesignSystem.fluent,
                     );
                   },
                   child: const Text('Open Cancel'),
@@ -70,17 +72,29 @@ void main() {
       await tester.pumpWidget(
         _wrapFluent(
           const FluentAlertDialog(
-            title: 'Form',
-            icon: Icon(Icons.edit),
-            isForm: true,
-            isConfirmLoading: true,
-            showCancelButton: false,
-            child: Text('Form content'),
+            dialog: ExpressiveAlertDialog(
+              title: 'Form',
+              icon: Icon(Icons.edit),
+              isForm: true,
+              isConfirmLoading: true,
+              showCancelButton: false,
+              child: Text('Form content'),
+            ),
           ),
         ),
       );
       await tester.pump(const Duration(milliseconds: 100));
       expect(find.text('Form content'), findsOneWidget);
+
+      await tester.pumpWidget(
+        _wrapFluent(
+          const FluentAlertDialog(
+            dialog: ExpressiveAlertDialog(title: 'Default Cancel'),
+          ),
+        ),
+      );
+      await tester.tap(find.byType(FluentButton).first);
+      await tester.pumpAndSettle();
     });
   });
 }

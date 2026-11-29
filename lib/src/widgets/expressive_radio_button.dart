@@ -54,30 +54,10 @@ class ExpressiveRadioButton<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return switch (resolveDesignSystem(context, designSystem)) {
-      ExpressiveDesignSystem.fluent => FluentRadioButton<T>(
-        value: value,
-        groupValue: groupValue,
-        onChanged: onChanged,
-        label: label,
-        subtitle: subtitle,
-        activeColor: activeColor,
-        inactiveColor: inactiveColor,
-        toggleable: toggleable,
-        isError: isError,
-      ),
-      ExpressiveDesignSystem.material ||
-      ExpressiveDesignSystem.auto => MaterialExpressiveRadioButton<T>(
-        value: value,
-        groupValue: groupValue,
-        onChanged: onChanged,
-        label: label,
-        subtitle: subtitle,
-        activeColor: activeColor,
-        inactiveColor: inactiveColor,
-        toggleable: toggleable,
-        isError: isError,
-      ),
-    };
+    if (resolveDesignSystem(context, designSystem) ==
+        ExpressiveDesignSystem.fluent) {
+      return FluentRadioButton<T>(radio: this);
+    }
+    return MaterialExpressiveRadioButton<T>(radio: this);
   }
 }

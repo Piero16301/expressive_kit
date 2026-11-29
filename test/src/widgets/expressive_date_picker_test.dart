@@ -400,6 +400,13 @@ void main() {
                     child: const Text('MonthRange'),
                   ),
                   ElevatedButton(
+                    onPressed: () => ExpressiveDatePicker.showYearPicker(
+                      context: context,
+                      designSystem: ExpressiveDesignSystem.fluent,
+                    ),
+                    child: const Text('Year'),
+                  ),
+                  ElevatedButton(
                     onPressed: () => ExpressiveDatePicker.showYearRangePicker(
                       context: context,
                       designSystem: ExpressiveDesignSystem.fluent,
@@ -413,7 +420,7 @@ void main() {
         ),
       );
 
-      for (final label in ['Day', 'Month', 'MonthRange', 'YearRange']) {
+      for (final label in ['Day', 'Month', 'MonthRange', 'Year', 'YearRange']) {
         await tester.tap(find.text(label));
         await tester.pumpAndSettle();
         Navigator.of(tester.element(find.byType(Dialog))).pop();
@@ -439,6 +446,65 @@ void main() {
         ),
       );
       expect(find.byType(ExpressiveDatePickerDialog), findsNWidgets(2));
+    });
+
+    testWidgets('year mode selects a single year in Material and Fluent', (
+      tester,
+    ) async {
+      DateTime? materialYear;
+      DateTime? fluentYear;
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Builder(
+              builder: (context) => Column(
+                children: [
+                  ElevatedButton(
+                    onPressed: () async {
+                      materialYear = await ExpressiveDatePicker.showYearPicker(
+                        context: context,
+                        initialDate: DateTime(2026),
+                        firstDate: DateTime(2020),
+                        lastDate: DateTime(2030),
+                        designSystem: ExpressiveDesignSystem.material,
+                      );
+                    },
+                    child: const Text('Open Material Year'),
+                  ),
+                  ElevatedButton(
+                    onPressed: () async {
+                      fluentYear = await ExpressiveDatePicker.showYearPicker(
+                        context: context,
+                        firstDate: DateTime(2020),
+                        lastDate: DateTime(2030),
+                        designSystem: ExpressiveDesignSystem.fluent,
+                      );
+                    },
+                    child: const Text('Open Fluent Year'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+
+      await tester.tap(find.text('Open Material Year'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('2025'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+      expect(materialYear?.year, 2025);
+
+      await tester.tap(find.text('Open Fluent Year'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('2027'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+      expect(fluentYear?.year, 2027);
     });
   });
 }

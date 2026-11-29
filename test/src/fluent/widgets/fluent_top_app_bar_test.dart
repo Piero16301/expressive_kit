@@ -1,3 +1,4 @@
+import 'package:expressive_kit/expressive_kit.dart';
 import 'package:expressive_kit/src/fluent/fluent.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -11,22 +12,29 @@ void main() {
         MaterialApp(
           home: Scaffold(
             appBar: const FluentTopAppBar(
-              title: Text('Top'),
-              centerTitle: true,
-              actions: [Icon(Icons.search)],
+              appBar: ExpressiveTopAppBar(
+                title: Text('Top'),
+                centerTitle: true,
+                actions: [Icon(Icons.search)],
+              ),
             ),
             body: Column(
               children: [
-                const FluentTopAppBar.large(
-                  titleText: 'Large Title',
-                  actions: [Icon(Icons.more_vert)],
+                const FluentTopAppBar(
+                  appBar: ExpressiveTopAppBar.large(
+                    titleText: 'Large Title',
+                    leading: Icon(Icons.menu),
+                    actions: [Icon(Icons.more_vert)],
+                  ),
                 ),
                 Builder(
                   builder: (context) => ElevatedButton(
                     onPressed: () => Navigator.of(context).push(
                       MaterialPageRoute<void>(
                         builder: (_) => const Scaffold(
-                          appBar: FluentTopAppBar(title: Text('Pushed')),
+                          appBar: FluentTopAppBar(
+                            appBar: ExpressiveTopAppBar(title: Text('Pushed')),
+                          ),
                           body: SizedBox.shrink(),
                         ),
                       ),

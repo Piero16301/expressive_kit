@@ -6,75 +6,35 @@ import 'package:material_ui/material_ui.dart';
 /// Implementación Material 3 Expressive de [ExpressiveTopAppBar].
 class MaterialExpressiveTopAppBar extends StatelessWidget
     implements PreferredSizeWidget {
-  const MaterialExpressiveTopAppBar({
-    required this.title,
-    this.leading,
-    this.actions,
-    this.centerTitle = true,
-    this.backgroundColor,
-    this.elevation = 0,
-    this.showBackButton = true,
-    this.onBack,
-    this.toolbarHeight,
-    this.titleSpacing,
-    super.key,
-  }) : isLarge = false,
-       largeTitleText = null;
+  const MaterialExpressiveTopAppBar({required this.appBar, super.key});
 
-  const MaterialExpressiveTopAppBar.large({
-    required String titleText,
-    this.leading,
-    this.actions,
-    this.backgroundColor,
-    this.elevation = 0,
-    this.showBackButton = true,
-    this.onBack,
-    this.toolbarHeight,
-    this.titleSpacing,
-    super.key,
-  }) : isLarge = true,
-       largeTitleText = titleText,
-       title = null,
-       centerTitle = false;
-
-  final Widget? title;
-  final String? largeTitleText;
-  final Widget? leading;
-  final List<Widget>? actions;
-  final bool centerTitle;
-  final Color? backgroundColor;
-  final double elevation;
-  final bool showBackButton;
-  final VoidCallback? onBack;
-  final bool isLarge;
-  final double? toolbarHeight;
-  final double? titleSpacing;
+  final ExpressiveTopAppBar appBar;
 
   @override
   Size get preferredSize =>
-      Size.fromHeight(isLarge ? 136 : (toolbarHeight ?? 64));
+      Size.fromHeight(appBar.isLarge ? 136 : (appBar.toolbarHeight ?? 64));
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-    final bg = backgroundColor ?? Colors.transparent;
+    final bg = appBar.backgroundColor ?? Colors.transparent;
 
-    var effectiveLeading = leading;
+    var effectiveLeading = appBar.leading;
     if (effectiveLeading == null &&
-        showBackButton &&
+        appBar.showBackButton &&
         Navigator.of(context).canPop()) {
       effectiveLeading = Padding(
         padding: const EdgeInsets.all(8),
         child: ExpressiveIconButton.circle(
           designSystem: ExpressiveDesignSystem.material,
           icon: const HugeIcon(icon: HugeIcons.strokeRoundedArrowLeft01),
-          onPressed: onBack ?? () => Navigator.of(context).maybePop(),
+          onPressed: appBar.onBack ?? () => Navigator.of(context).maybePop(),
         ),
       );
     }
 
-    if (isLarge) {
+    if (appBar.isLarge) {
       return ColoredBox(
         color: bg,
         child: SafeArea(
@@ -85,12 +45,18 @@ class MaterialExpressiveTopAppBar extends StatelessWidget
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Row(children: [?effectiveLeading, const Spacer(), ...?actions]),
+                Row(
+                  children: [
+                    ?effectiveLeading,
+                    const Spacer(),
+                    ...?appBar.actions,
+                  ],
+                ),
                 const SizedBox(height: 8),
                 Padding(
                   padding: const EdgeInsets.only(left: 16),
                   child: Text(
-                    largeTitleText ?? '',
+                    appBar.largeTitleText ?? '',
                     style: theme.textTheme.headlineMedium?.copyWith(
                       fontWeight: FontWeight.w400,
                       color: colorScheme.onSurface,
@@ -106,16 +72,17 @@ class MaterialExpressiveTopAppBar extends StatelessWidget
     }
 
     return AppBar(
-      title: title,
+      title: appBar.title,
       leading: effectiveLeading,
-      automaticallyImplyLeading: showBackButton && effectiveLeading == null,
-      actions: actions,
-      centerTitle: centerTitle,
+      automaticallyImplyLeading:
+          appBar.showBackButton && effectiveLeading == null,
+      actions: appBar.actions,
+      centerTitle: appBar.centerTitle,
       backgroundColor: bg,
-      elevation: elevation,
+      elevation: appBar.elevation,
       scrolledUnderElevation: 0,
-      toolbarHeight: toolbarHeight ?? 64,
-      titleSpacing: titleSpacing,
+      toolbarHeight: appBar.toolbarHeight ?? 64,
+      titleSpacing: appBar.titleSpacing,
       titleTextStyle: theme.textTheme.titleLarge?.copyWith(
         fontWeight: FontWeight.w400,
         color: colorScheme.onSurface,

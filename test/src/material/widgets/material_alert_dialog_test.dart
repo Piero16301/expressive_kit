@@ -1,3 +1,4 @@
+import 'package:expressive_kit/expressive_kit.dart';
 import 'package:expressive_kit/src/material/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -10,14 +11,17 @@ void main() {
         MaterialApp(
           home: Scaffold(
             body: MaterialExpressiveAlertDialog(
-              title: 'Confirm',
-              content: 'Proceed?',
-              onConfirm: () => confirmed = true,
+              dialog: ExpressiveAlertDialog(
+                title: 'Confirm',
+                content: 'Proceed?',
+                onConfirm: () => confirmed = true,
+              ),
             ),
           ),
         ),
       );
       expect(find.text('Confirm'), findsOneWidget);
+      await tester.tap(find.byType(MaterialExpressiveButton).first);
       await tester.tap(find.byType(MaterialExpressiveButton).last);
       expect(confirmed, isTrue);
     });

@@ -1,3 +1,11 @@
+## 1.0.1
+
+* **Single Year Picker (`ExpressiveDatePicker.showYearPicker`)**:
+  * Added `ExpressiveDatePickerMode.year` and `ExpressiveDatePicker.showYearPicker(...)` (returning `Future<DateTime?>`) across both Material 3 Expressive and Microsoft Fluent 2, with 12-year page navigation, `firstDate`/`lastDate` bounds, and localized prompts (`datePickerSelectYear`, `datePickerChooseYear`) across all 6 supported languages (`en`, `es`, `fr`, `de`, `it`, `pt`).
+  * Added a `Pick Year` interactive demo button to `example/lib/pages/content_page.dart`.
+* **Internal Deduplication & Test Coverage**:
+  * Consolidated shared state and boilerplate across Material and Fluent implementations (`ExpressiveBaseDatePickerDialog`, `ExpressiveBaseSlider`, `ExpressiveBaseRadioButton`, and unified `Expressive*` wrapper forwarding) while maintaining **100.00% line coverage** (`4945/4945` lines, 235 tests).
+
 ## 1.0.0
 
 * **Adaptive Multi-Platform Design System (`ExpressiveDesignSystem`)**:

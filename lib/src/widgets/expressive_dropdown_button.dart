@@ -139,54 +139,10 @@ class ExpressiveDropdownButton<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return switch (resolveDesignSystem(context, designSystem)) {
-      ExpressiveDesignSystem.fluent => FluentDropdownButton<T>(
-        label: label,
-        items: items,
-        onChanged: onChanged,
-        value: value,
-        hintText: hintText,
-        modalTitle: modalTitle,
-        emptyText: emptyText,
-        errorText: errorText,
-        placeholderIcon: placeholderIcon,
-        trailingIcon: trailingIcon,
-        selectedIcon: selectedIcon,
-        showBadge: showBadge,
-        showDragHandle: showDragHandle,
-        enabled: enabled,
-        maxHeightFraction: maxHeightFraction,
-        margin: margin,
-        borderRadius: borderRadius,
-        backgroundColor: backgroundColor,
-        modalBackgroundColor: modalBackgroundColor,
-        badgeBackgroundColor: badgeBackgroundColor,
-        badgeForegroundColor: badgeForegroundColor,
-      ),
-      ExpressiveDesignSystem.material ||
-      ExpressiveDesignSystem.auto => MaterialExpressiveDropdownButton<T>(
-        label: label,
-        items: items,
-        onChanged: onChanged,
-        value: value,
-        hintText: hintText,
-        modalTitle: modalTitle,
-        emptyText: emptyText,
-        errorText: errorText,
-        placeholderIcon: placeholderIcon,
-        trailingIcon: trailingIcon,
-        selectedIcon: selectedIcon,
-        showBadge: showBadge,
-        showDragHandle: showDragHandle,
-        enabled: enabled,
-        maxHeightFraction: maxHeightFraction,
-        margin: margin,
-        borderRadius: borderRadius,
-        backgroundColor: backgroundColor,
-        modalBackgroundColor: modalBackgroundColor,
-        badgeBackgroundColor: badgeBackgroundColor,
-        badgeForegroundColor: badgeForegroundColor,
-      ),
-    };
+    if (resolveDesignSystem(context, designSystem) ==
+        ExpressiveDesignSystem.fluent) {
+      return FluentDropdownButton<T>(dropdown: this);
+    }
+    return MaterialExpressiveDropdownButton<T>(dropdown: this);
   }
 }

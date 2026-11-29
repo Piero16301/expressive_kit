@@ -32,22 +32,24 @@ void main() {
               children: [
                 ElevatedButton(
                   onPressed: () async {
-                    pickedDay = await FluentDatePicker.showDayPicker(
+                    pickedDay = await ExpressiveDatePicker.showDayPicker(
                       context: context,
                       initialDate: DateTime(2026, 6, 15),
                       firstDate: DateTime(2026, 6, 5),
                       lastDate: DateTime(2026, 6, 25),
+                      designSystem: ExpressiveDesignSystem.fluent,
                     );
                   },
                   child: const Text('Day'),
                 ),
                 ElevatedButton(
                   onPressed: () async {
-                    pickedMonth = await FluentDatePicker.showMonthPicker(
+                    pickedMonth = await ExpressiveDatePicker.showMonthPicker(
                       context: context,
                       initialDate: DateTime(2026, 6),
                       firstDate: DateTime(2026, 2),
                       lastDate: DateTime(2026, 11),
+                      designSystem: ExpressiveDesignSystem.fluent,
                     );
                   },
                   child: const Text('Month'),
@@ -55,10 +57,11 @@ void main() {
                 ElevatedButton(
                   onPressed: () async {
                     pickedMonthRange =
-                        await FluentDatePicker.showMonthRangePicker(
+                        await ExpressiveDatePicker.showMonthRangePicker(
                           context: context,
                           initialStartDate: DateTime(2026, 2),
                           initialEndDate: DateTime(2026, 5),
+                          designSystem: ExpressiveDesignSystem.fluent,
                         );
                   },
                   child: const Text('MonthRange'),
@@ -66,12 +69,13 @@ void main() {
                 ElevatedButton(
                   onPressed: () async {
                     pickedYearRange =
-                        await FluentDatePicker.showYearRangePicker(
+                        await ExpressiveDatePicker.showYearRangePicker(
                           context: context,
                           initialStartDate: DateTime(2024),
                           initialEndDate: DateTime(2027),
                           firstDate: DateTime(2020),
                           lastDate: DateTime(2030),
+                          designSystem: ExpressiveDesignSystem.fluent,
                         );
                   },
                   child: const Text('YearRange'),

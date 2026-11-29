@@ -1,3 +1,4 @@
+import 'package:expressive_kit/expressive_kit.dart';
 import 'package:expressive_kit/src/material/material.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -12,24 +13,30 @@ void main() {
             body: Column(
               children: [
                 MaterialExpressiveRadioButton<int>(
-                  value: 1,
-                  groupValue: 1,
-                  label: 'Selected',
-                  subtitle: 'Sub',
-                  onChanged: (_) {},
+                  radio: ExpressiveRadioButton<int>(
+                    value: 1,
+                    groupValue: 1,
+                    label: 'Selected',
+                    subtitle: 'Sub',
+                    onChanged: (_) {},
+                  ),
                 ),
                 MaterialExpressiveRadioButton<int>(
-                  value: 2,
-                  groupValue: 1,
-                  label: 'Unselected',
-                  onChanged: (_) {},
+                  radio: ExpressiveRadioButton<int>(
+                    value: 2,
+                    groupValue: 1,
+                    label: 'Unselected',
+                    onChanged: (_) {},
+                  ),
                 ),
                 const MaterialExpressiveRadioButton<int>(
-                  value: 3,
-                  groupValue: 1,
-                  label: 'Disabled',
-                  subtitle: 'Disabled sub',
-                  onChanged: null,
+                  radio: ExpressiveRadioButton<int>(
+                    value: 3,
+                    groupValue: 1,
+                    label: 'Disabled',
+                    subtitle: 'Disabled sub',
+                    onChanged: null,
+                  ),
                 ),
               ],
             ),

@@ -10,62 +10,16 @@ import 'package:material_ui/material_ui.dart';
 /// Selector desplegable análogo de Microsoft Fluent 2 Web con borde de 4px,
 /// línea inferior de acento y menú de opciones con indicador lateral de marca.
 class FluentDropdownButton<T> extends StatelessWidget {
-  const FluentDropdownButton({
-    required this.label,
-    required this.items,
-    required this.onChanged,
-    this.value,
-    this.hintText,
-    this.modalTitle,
-    this.emptyText,
-    this.errorText,
-    this.placeholderIcon,
-    this.trailingIcon,
-    this.selectedIcon,
-    this.showBadge = true,
-    this.showDragHandle = true,
-    this.enabled = true,
-    this.maxHeightFraction = 0.65,
-    this.margin = EdgeInsets.zero,
-    this.borderRadius,
-    this.backgroundColor,
-    this.modalBackgroundColor,
-    this.badgeBackgroundColor,
-    this.badgeForegroundColor,
-    super.key,
-  }) : assert(
-         maxHeightFraction > 0 && maxHeightFraction <= 1,
-         'maxHeightFraction must be between 0 (exclusive) and 1 (inclusive).',
-       );
+  const FluentDropdownButton({required this.dropdown, super.key});
 
-  final String label;
-  final List<ExpressiveDropdownItem<T>> items;
-  final ValueChanged<T>? onChanged;
-  final T? value;
-  final String? hintText;
-  final String? modalTitle;
-  final String? emptyText;
-  final String? errorText;
-  final Widget? placeholderIcon;
-  final Widget? trailingIcon;
-  final Widget? selectedIcon;
-  final bool showBadge;
-  final bool showDragHandle;
-  final bool enabled;
-  final double maxHeightFraction;
-  final EdgeInsetsGeometry margin;
-  final BorderRadius? borderRadius;
-  final Color? backgroundColor;
-  final Color? modalBackgroundColor;
-  final Color? badgeBackgroundColor;
-  final Color? badgeForegroundColor;
+  final ExpressiveDropdownButton<T> dropdown;
 
-  bool get _isInteractive => enabled && onChanged != null;
+  bool get _isInteractive => dropdown.enabled && dropdown.onChanged != null;
 
   ExpressiveDropdownItem<T>? _findSelectedItem() {
-    if (value == null) return null;
-    for (final item in items) {
-      if (item.value == value) return item;
+    if (dropdown.value == null) return null;
+    for (final item in dropdown.items) {
+      if (item.value == dropdown.value) return item;
     }
     return null;
   }
@@ -76,15 +30,15 @@ class FluentDropdownButton<T> extends StatelessWidget {
 
     await showFluentModalBottomSheet<void>(
       context: context,
-      title: modalTitle ?? label,
-      showDragHandle: showDragHandle,
-      maxHeightFraction: maxHeightFraction,
-      backgroundColor: modalBackgroundColor,
-      builder: items.isEmpty
+      title: dropdown.modalTitle ?? dropdown.label,
+      showDragHandle: dropdown.showDragHandle,
+      maxHeightFraction: dropdown.maxHeightFraction,
+      backgroundColor: dropdown.modalBackgroundColor,
+      builder: dropdown.items.isEmpty
           ? (modalContext) => Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
               child: Text(
-                emptyText ?? hintText ?? '',
+                dropdown.emptyText ?? dropdown.hintText ?? '',
                 textAlign: TextAlign.center,
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: fluent.neutralForeground2,
@@ -92,10 +46,10 @@ class FluentDropdownButton<T> extends StatelessWidget {
               ),
             )
           : null,
-      itemsBuilder: items.isEmpty
+      itemsBuilder: dropdown.items.isEmpty
           ? null
-          : (modalContext) => items.map((item) {
-              final isSelected = value == item.value;
+          : (modalContext) => dropdown.items.map((item) {
+              final isSelected = dropdown.value == item.value;
               final itemIconColor = !item.enabled
                   ? fluent.neutralForegroundDisabled
                   : isSelected
@@ -144,7 +98,7 @@ class FluentDropdownButton<T> extends StatelessWidget {
                       )
                     : null,
                 trailing: isSelected
-                    ? (selectedIcon ??
+                    ? (dropdown.selectedIcon ??
                           HugeIcon(
                             icon: HugeIcons.strokeRoundedTick01,
                             color: fluent.brandForeground,
@@ -153,7 +107,7 @@ class FluentDropdownButton<T> extends StatelessWidget {
                     : null,
                 onTap: item.enabled
                     ? () {
-                        onChanged?.call(item.value);
+                        dropdown.onChanged?.call(item.value);
                         Navigator.pop(modalContext);
                       }
                     : null,
@@ -167,22 +121,24 @@ class FluentDropdownButton<T> extends StatelessWidget {
     final theme = Theme.of(context);
     final fluent = FluentColors.of(context);
     final selectedItem = _findSelectedItem();
-    final effectiveIcon = selectedItem?.icon ?? placeholderIcon;
-    final subtitleText = selectedItem?.label ?? hintText;
-    final hasError = errorText != null && errorText!.isNotEmpty;
+    final effectiveIcon = selectedItem?.icon ?? dropdown.placeholderIcon;
+    final subtitleText = selectedItem?.label ?? dropdown.hintText;
+    final hasError =
+        dropdown.errorText != null && dropdown.errorText!.isNotEmpty;
     final radius =
-        borderRadius ?? BorderRadius.circular(FluentTokens.radiusMedium);
+        dropdown.borderRadius ??
+        BorderRadius.circular(FluentTokens.radiusMedium);
 
     Widget? leadingWidget;
     if (effectiveIcon != null) {
-      leadingWidget = showBadge
+      leadingWidget = dropdown.showBadge
           ? FluentBadge(
               icon: effectiveIcon,
               backgroundColor: _isInteractive
-                  ? badgeBackgroundColor
+                  ? dropdown.badgeBackgroundColor
                   : fluent.neutralBackgroundDisabled,
               foregroundColor: _isInteractive
-                  ? badgeForegroundColor
+                  ? dropdown.badgeForegroundColor
                   : fluent.neutralForegroundDisabled,
             )
           : IconTheme(
@@ -197,7 +153,7 @@ class FluentDropdownButton<T> extends StatelessWidget {
     }
 
     final effectiveTrailing =
-        trailingIcon ??
+        dropdown.trailingIcon ??
         HugeIcon(
           icon: HugeIcons.strokeRoundedArrowDown01,
           size: 18,
@@ -216,7 +172,7 @@ class FluentDropdownButton<T> extends StatelessWidget {
             ? fluent.neutralBackground1Pressed
             : isHovered
             ? fluent.neutralBackground1Hover
-            : (backgroundColor ?? fluent.neutralBackground1);
+            : (dropdown.backgroundColor ?? fluent.neutralBackground1);
 
         return Container(
           decoration: BoxDecoration(
@@ -254,7 +210,7 @@ class FluentDropdownButton<T> extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Text(
-                            label,
+                            dropdown.label,
                             style: theme.textTheme.bodyMedium?.copyWith(
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
@@ -299,7 +255,7 @@ class FluentDropdownButton<T> extends StatelessWidget {
     );
 
     return Padding(
-      padding: margin,
+      padding: dropdown.margin,
       child: hasError
           ? Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -308,7 +264,7 @@ class FluentDropdownButton<T> extends StatelessWidget {
                 trigger,
                 const SizedBox(height: 4),
                 Text(
-                  errorText!,
+                  dropdown.errorText!,
                   style: theme.textTheme.bodySmall?.copyWith(
                     fontSize: 12,
                     color: fluent.dangerBackground,

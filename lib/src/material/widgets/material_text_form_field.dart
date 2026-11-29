@@ -1,91 +1,42 @@
 import 'package:expressive_kit/src/l10n/generated/expressive_localizations.dart';
 import 'package:expressive_kit/src/l10n/generated/expressive_localizations_en.dart';
 import 'package:expressive_kit/src/widgets/widgets.dart';
-import 'package:flutter/services.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Implementación Material 3 Expressive para [ExpressiveTextFormField].
 Widget buildMaterialExpressiveTextFormField({
   required BuildContext context,
+  required ExpressiveTextFormField field,
   required TextEditingController controller,
   required FocusNode focusNode,
   required bool isFocused,
   required bool obscureText,
-  required bool enabled,
-  required ExpressiveTextFormFieldVariant variant,
   required FormFieldState<String> fieldState,
   required VoidCallback onClear,
   required VoidCallback onTogglePassword,
-  String? labelText,
-  String? hintText,
-  String? helperText,
-  String? errorText,
-  String? prefixText,
-  String? suffixText,
-  String? counterText,
-  Widget? prefixIcon,
-  Widget? suffixIcon,
-  FloatingLabelBehavior? floatingLabelBehavior,
-  BorderRadius? borderRadius,
-  BorderRadius? focusedBorderRadius,
-  Color? backgroundColor,
-  Color? focusedBackgroundColor,
-  Color? borderColor,
-  Color? focusedBorderColor,
-  Color? errorColor,
-  EdgeInsetsGeometry? contentPadding,
-  EdgeInsetsGeometry margin = EdgeInsets.zero,
-  bool isDense = false,
-  bool showClearButton = false,
-  bool showPasswordToggle = false,
-  TextStyle? style,
-  TextStyle? labelStyle,
-  TextStyle? hintStyle,
-  TextStyle? helperStyle,
-  TextStyle? errorStyle,
-  TextInputType? keyboardType,
-  TextInputAction? textInputAction,
-  TextCapitalization textCapitalization = TextCapitalization.none,
-  TextAlign textAlign = TextAlign.start,
-  TextDirection? textDirection,
-  bool autofocus = false,
-  bool readOnly = false,
-  bool widgetObscureText = false,
-  String obscuringCharacter = '•',
-  bool autocorrect = true,
-  bool enableSuggestions = true,
-  int? maxLines = 1,
-  int? minLines,
-  bool expands = false,
-  int? maxLength,
-  MaxLengthEnforcement? maxLengthEnforcement,
-  List<TextInputFormatter>? inputFormatters,
-  Iterable<String>? autofillHints,
-  bool? enableInteractiveSelection,
-  EdgeInsets scrollPadding = const EdgeInsets.all(20),
-  ValueChanged<String>? onChanged,
-  ValueChanged<String>? onFieldSubmitted,
-  VoidCallback? onEditingComplete,
-  GestureTapCallback? onTap,
-  TapRegionCallback? onTapOutside,
 }) {
   final theme = Theme.of(context);
+  final labelText = field.labelText;
+  final helperText = field.helperText;
+  final prefixIcon = field.prefixIcon;
+  final suffixIcon = field.suffixIcon;
+  final maxLines = field.maxLines;
   final colorScheme = theme.colorScheme;
   final expressiveL10n =
       ExpressiveLocalizations.of(context) ?? ExpressiveLocalizationsEn();
-  final effectiveErrorText = errorText ?? fieldState.errorText;
+  final effectiveErrorText = field.errorText ?? fieldState.errorText;
   final hasError = effectiveErrorText != null && effectiveErrorText.isNotEmpty;
-  final resolvedErrorColor = errorColor ?? colorScheme.error;
+  final resolvedErrorColor = field.errorColor ?? colorScheme.error;
 
   Color defaultBg;
   Color defaultFocusedBg;
   Color defaultBorder;
   final Color defaultFocusedBorder = colorScheme.primary;
 
-  switch (variant) {
+  switch (field.variant) {
     case ExpressiveTextFormFieldVariant.filled:
-      defaultBg = enabled
+      defaultBg = field.enabled
           ? (hasError
                 ? colorScheme.errorContainer.withValues(alpha: 0.25)
                 : colorScheme.surfaceContainerHighest)
@@ -93,19 +44,19 @@ Widget buildMaterialExpressiveTextFormField({
       defaultFocusedBg = hasError
           ? colorScheme.errorContainer.withValues(alpha: 0.32)
           : colorScheme.surfaceContainerHighest;
-      defaultBorder = enabled
+      defaultBorder = field.enabled
           ? colorScheme.onSurfaceVariant
           : colorScheme.onSurface.withValues(alpha: 0.38);
     case ExpressiveTextFormFieldVariant.outlined:
-      defaultBg = enabled
+      defaultBg = field.enabled
           ? Colors.transparent
           : colorScheme.onSurface.withValues(alpha: 0.04);
       defaultFocusedBg = Colors.transparent;
-      defaultBorder = enabled
+      defaultBorder = field.enabled
           ? colorScheme.outline
           : colorScheme.onSurface.withValues(alpha: 0.12);
     case ExpressiveTextFormFieldVariant.tonal:
-      defaultBg = enabled
+      defaultBg = field.enabled
           ? (hasError
                 ? colorScheme.errorContainer.withValues(alpha: 0.32)
                 : colorScheme.secondaryContainer.withValues(alpha: 0.45))
@@ -117,76 +68,81 @@ Widget buildMaterialExpressiveTextFormField({
   }
 
   final effectiveBg = isFocused
-      ? (focusedBackgroundColor ?? defaultFocusedBg)
-      : (backgroundColor ?? defaultBg);
+      ? (field.focusedBackgroundColor ?? defaultFocusedBg)
+      : (field.backgroundColor ?? defaultBg);
 
   final effectiveBorderColor = hasError
       ? resolvedErrorColor
       : isFocused
-      ? (focusedBorderColor ?? defaultFocusedBorder)
-      : (borderColor ?? defaultBorder);
+      ? (field.focusedBorderColor ?? defaultFocusedBorder)
+      : (field.borderColor ?? defaultBorder);
 
-  final isFilled = variant == ExpressiveTextFormFieldVariant.filled;
+  final isFilled = field.variant == ExpressiveTextFormFieldVariant.filled;
   final borderWidth = isFilled
       ? ((isFocused || hasError) ? 2.0 : 1.0)
       : (isFocused ? 2.0 : 1.0);
 
-  final defaultBaseRadius = switch (variant) {
+  final defaultBaseRadius = switch (field.variant) {
     ExpressiveTextFormFieldVariant.filled => const BorderRadius.vertical(
       top: Radius.circular(4),
     ),
     ExpressiveTextFormFieldVariant.outlined => BorderRadius.circular(4),
     ExpressiveTextFormFieldVariant.tonal => BorderRadius.circular(12),
   };
-  final baseRadius = borderRadius ?? defaultBaseRadius;
-  final activeRadius = focusedBorderRadius ?? baseRadius;
+  final baseRadius = field.borderRadius ?? defaultBaseRadius;
+  final activeRadius = field.focusedBorderRadius ?? baseRadius;
   final effectiveRadius = isFocused ? activeRadius : baseRadius;
 
-  final iconColor = !enabled
+  final iconColor = !field.enabled
       ? colorScheme.onSurface.withValues(alpha: 0.38)
       : hasError
       ? resolvedErrorColor
       : isFocused
-      ? (focusedBorderColor ?? colorScheme.primary)
+      ? (field.focusedBorderColor ?? colorScheme.primary)
       : colorScheme.onSurfaceVariant;
 
-  final isMultiline = expands || maxLines == null || maxLines > 1;
+  final isMultiline = field.expands || maxLines == null || maxLines > 1;
 
   final showClear =
-      showClearButton && enabled && !readOnly && controller.text.isNotEmpty;
+      field.showClearButton &&
+      field.enabled &&
+      !field.readOnly &&
+      controller.text.isNotEmpty;
 
-  final showPassword = widgetObscureText && showPasswordToggle;
+  final showPassword = field.obscureText && field.showPasswordToggle;
 
   final effectiveContentPadding =
-      contentPadding ??
-      EdgeInsets.symmetric(horizontal: 16, vertical: isDense ? 10 : 14);
+      field.contentPadding ??
+      EdgeInsets.symmetric(horizontal: 16, vertical: field.isDense ? 10 : 14);
 
   final defaultTextStyle = theme.textTheme.bodyLarge?.copyWith(
-    color: enabled
+    color: field.enabled
         ? colorScheme.onSurface
         : colorScheme.onSurface.withValues(alpha: 0.38),
   );
 
   final defaultLabelStyle = theme.textTheme.bodyMedium?.copyWith(
-    color: !enabled
+    color: !field.enabled
         ? colorScheme.onSurface.withValues(alpha: 0.38)
         : hasError
         ? resolvedErrorColor
         : isFocused
-        ? (focusedBorderColor ?? colorScheme.primary)
+        ? (field.focusedBorderColor ?? colorScheme.primary)
         : colorScheme.onSurfaceVariant,
     fontWeight: isFocused ? FontWeight.w600 : FontWeight.w500,
   );
 
   final defaultHintStyle = theme.textTheme.bodyLarge?.copyWith(
     color: colorScheme.onSurfaceVariant.withValues(
-      alpha: enabled ? 0.72 : 0.38,
+      alpha: field.enabled ? 0.72 : 0.38,
     ),
   );
 
   final effectiveCounterText =
-      counterText ??
-      (maxLength != null ? '${controller.text.length}/$maxLength' : null);
+      field.counterText ??
+      (field.maxLength != null
+          ? '${controller.text.length}/${field.maxLength}'
+          : null);
 
   final hasFooter =
       hasError ||
@@ -194,18 +150,18 @@ Widget buildMaterialExpressiveTextFormField({
       (effectiveCounterText != null && effectiveCounterText.isNotEmpty);
 
   return Padding(
-    padding: margin,
+    padding: field.margin,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
         GestureDetector(
-          onTap: enabled
+          onTap: field.enabled
               ? () {
                   if (!focusNode.hasFocus) {
                     focusNode.requestFocus();
                   }
-                  onTap?.call();
+                  field.onTap?.call();
                 }
               : null,
           behavior: HitTestBehavior.translucent,
@@ -254,49 +210,51 @@ Widget buildMaterialExpressiveTextFormField({
                     child: TextField(
                       controller: controller,
                       focusNode: focusNode,
-                      enabled: enabled,
-                      readOnly: readOnly,
-                      autofocus: autofocus,
+                      enabled: field.enabled,
+                      readOnly: field.readOnly,
+                      autofocus: field.autofocus,
                       obscureText: obscureText,
-                      obscuringCharacter: obscuringCharacter,
-                      autocorrect: autocorrect,
-                      enableSuggestions: enableSuggestions,
-                      keyboardType: keyboardType,
-                      textInputAction: textInputAction,
-                      textCapitalization: textCapitalization,
-                      textAlign: textAlign,
-                      textDirection: textDirection,
+                      obscuringCharacter: field.obscuringCharacter,
+                      autocorrect: field.autocorrect,
+                      enableSuggestions: field.enableSuggestions,
+                      keyboardType: field.keyboardType,
+                      textInputAction: field.textInputAction,
+                      textCapitalization: field.textCapitalization,
+                      textAlign: field.textAlign,
+                      textDirection: field.textDirection,
                       maxLines: maxLines,
-                      minLines: minLines,
-                      expands: expands,
-                      maxLength: maxLength,
-                      maxLengthEnforcement: maxLengthEnforcement,
-                      inputFormatters: inputFormatters,
-                      autofillHints: autofillHints,
-                      enableInteractiveSelection: enableInteractiveSelection,
-                      scrollPadding: scrollPadding,
-                      style: style ?? defaultTextStyle,
+                      minLines: field.minLines,
+                      expands: field.expands,
+                      maxLength: field.maxLength,
+                      maxLengthEnforcement: field.maxLengthEnforcement,
+                      inputFormatters: field.inputFormatters,
+                      autofillHints: field.autofillHints,
+                      enableInteractiveSelection:
+                          field.enableInteractiveSelection,
+                      scrollPadding: field.scrollPadding,
+                      style: field.style ?? defaultTextStyle,
                       cursorColor: hasError
                           ? resolvedErrorColor
-                          : (focusedBorderColor ?? colorScheme.primary),
+                          : (field.focusedBorderColor ?? colorScheme.primary),
                       onChanged: (val) {
                         fieldState.didChange(val);
-                        onChanged?.call(val);
+                        field.onChanged?.call(val);
                       },
-                      onSubmitted: onFieldSubmitted,
-                      onEditingComplete: onEditingComplete,
-                      onTap: onTap,
-                      onTapOutside: onTapOutside,
+                      onSubmitted: field.onFieldSubmitted,
+                      onEditingComplete: field.onEditingComplete,
+                      onTap: field.onTap,
+                      onTapOutside: field.onTapOutside,
                       decoration: InputDecoration(
                         labelText: labelText,
-                        hintText: hintText,
-                        prefixText: prefixText,
-                        suffixText: suffixText,
-                        labelStyle: labelStyle ?? defaultLabelStyle,
-                        floatingLabelStyle: labelStyle ?? defaultLabelStyle,
-                        hintStyle: hintStyle ?? defaultHintStyle,
-                        floatingLabelBehavior: floatingLabelBehavior,
-                        isDense: isDense,
+                        hintText: field.hintText,
+                        prefixText: field.prefixText,
+                        suffixText: field.suffixText,
+                        labelStyle: field.labelStyle ?? defaultLabelStyle,
+                        floatingLabelStyle:
+                            field.labelStyle ?? defaultLabelStyle,
+                        hintStyle: field.hintStyle ?? defaultHintStyle,
+                        floatingLabelBehavior: field.floatingLabelBehavior,
+                        isDense: field.isDense,
                         contentPadding: effectiveContentPadding,
                         counterText: '',
                         border: InputBorder.none,
@@ -383,7 +341,7 @@ Widget buildMaterialExpressiveTextFormField({
                             ? Text(
                                 effectiveErrorText,
                                 style:
-                                    errorStyle ??
+                                    field.errorStyle ??
                                     theme.textTheme.bodySmall?.copyWith(
                                       color: resolvedErrorColor,
                                       fontWeight: FontWeight.w500,
@@ -393,7 +351,7 @@ Widget buildMaterialExpressiveTextFormField({
                             ? Text(
                                 helperText,
                                 style:
-                                    helperStyle ??
+                                    field.helperStyle ??
                                     theme.textTheme.bodySmall?.copyWith(
                                       color: colorScheme.onSurfaceVariant,
                                     ),

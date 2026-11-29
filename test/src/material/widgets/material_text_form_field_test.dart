@@ -15,16 +15,17 @@ void main() {
             body: FormField<String>(
               builder: (field) => buildMaterialExpressiveTextFormField(
                 context: field.context,
+                field: ExpressiveTextFormField(
+                  variant: ExpressiveTextFormFieldVariant.filled,
+                  labelText: 'Email',
+                ),
                 controller: controller,
                 focusNode: focusNode,
                 isFocused: false,
                 obscureText: false,
-                enabled: true,
-                variant: ExpressiveTextFormFieldVariant.filled,
                 fieldState: field,
                 onClear: () {},
                 onTogglePassword: () {},
-                labelText: 'Email',
               ),
             ),
           ),

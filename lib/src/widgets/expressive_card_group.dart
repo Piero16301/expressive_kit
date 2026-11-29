@@ -79,30 +79,10 @@ class ExpressiveCardGroup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return switch (resolveDesignSystem(context, designSystem)) {
-      ExpressiveDesignSystem.fluent => FluentCardGroup(
-        title: title,
-        backgroundColor: backgroundColor,
-        borderRadius: borderRadius,
-        margin: margin,
-        titlePadding: titlePadding,
-        showDividers: showDividers,
-        dividerIndent: dividerIndent,
-        dividerEndIndent: dividerEndIndent,
-        children: children,
-      ),
-      ExpressiveDesignSystem.material ||
-      ExpressiveDesignSystem.auto => MaterialExpressiveCardGroup(
-        title: title,
-        backgroundColor: backgroundColor,
-        borderRadius: borderRadius,
-        margin: margin,
-        titlePadding: titlePadding,
-        showDividers: showDividers,
-        dividerIndent: dividerIndent,
-        dividerEndIndent: dividerEndIndent,
-        children: children,
-      ),
-    };
+    if (resolveDesignSystem(context, designSystem) ==
+        ExpressiveDesignSystem.fluent) {
+      return FluentCardGroup(card: this);
+    }
+    return MaterialExpressiveCardGroup(card: this);
   }
 }

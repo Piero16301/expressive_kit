@@ -32,11 +32,13 @@ void main() {
                 child: const Text('Interactive'),
               ),
               const FluentCardGroup(
-                title: 'Group',
-                children: [
-                  FluentListTile(title: Text('Row 1')),
-                  FluentListTile(title: Text('Row 2')),
-                ],
+                card: ExpressiveCardGroup(
+                  title: 'Group',
+                  children: [
+                    FluentListTile(title: Text('Row 1')),
+                    FluentListTile(title: Text('Row 2')),
+                  ],
+                ),
               ),
             ],
           ),
@@ -65,9 +67,11 @@ void main() {
       await tester.pumpWidget(
         _wrapFluent(
           const FluentCardGroup(
-            title: 'Dark Group',
-            showDividers: false,
-            children: [FluentCard(child: Text('Dark Card'))],
+            card: ExpressiveCardGroup(
+              title: 'Dark Group',
+              showDividers: false,
+              children: [FluentCard(child: Text('Dark Card'))],
+            ),
           ),
           brightness: Brightness.dark,
         ),

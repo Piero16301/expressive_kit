@@ -59,45 +59,9 @@ class ExpressiveSlider extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return switch (resolveDesignSystem(context, designSystem)) {
-      ExpressiveDesignSystem.fluent => FluentSlider(
-        value: value,
-        onChanged: onChanged,
-        onChangeStart: onChangeStart,
-        onChangeEnd: onChangeEnd,
-        min: min,
-        max: max,
-        divisions: divisions,
-        step: step,
-        title: title,
-        subtitle: subtitle,
-        showSteppers: showSteppers,
-        activeColor: activeColor,
-        inactiveColor: inactiveColor,
-        thumbColor: thumbColor,
-        trackHeight: trackHeight,
-        thumbWidth: thumbWidth,
-        thumbHeight: thumbHeight,
-      ),
+      ExpressiveDesignSystem.fluent => FluentSlider(slider: this),
       ExpressiveDesignSystem.material ||
-      ExpressiveDesignSystem.auto => MaterialExpressiveSlider(
-        value: value,
-        onChanged: onChanged,
-        onChangeStart: onChangeStart,
-        onChangeEnd: onChangeEnd,
-        min: min,
-        max: max,
-        divisions: divisions,
-        step: step,
-        title: title,
-        subtitle: subtitle,
-        showSteppers: showSteppers,
-        activeColor: activeColor,
-        inactiveColor: inactiveColor,
-        thumbColor: thumbColor,
-        trackHeight: trackHeight,
-        thumbWidth: thumbWidth,
-        thumbHeight: thumbHeight,
-      ),
+      ExpressiveDesignSystem.auto => MaterialExpressiveSlider(slider: this),
     };
   }
 }

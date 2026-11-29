@@ -1,48 +1,14 @@
 import 'package:expressive_kit/src/fluent/theme/fluent_pressable.dart';
 import 'package:expressive_kit/src/fluent/theme/fluent_tokens.dart';
 import 'package:expressive_kit/src/motion/expressive_motion.dart';
+import 'package:expressive_kit/src/shared/radio_base.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Botón de opción (Radio) análogo de Microsoft Fluent 2 Web:
 /// indicador circular de `16×16` con borde de `1.5px`, punto interior de
 /// `8×8`, estados `hover`/`pressed` instantáneos y etiqueta opcional.
-class FluentRadioButton<T> extends StatelessWidget {
-  const FluentRadioButton({
-    required this.value,
-    required this.groupValue,
-    required this.onChanged,
-    this.label,
-    this.subtitle,
-    this.activeColor,
-    this.inactiveColor,
-    this.toggleable = false,
-    this.isError = false,
-    super.key,
-  });
-
-  final T value;
-  final T? groupValue;
-  final ValueChanged<T?>? onChanged;
-  final String? label;
-  final String? subtitle;
-  final Color? activeColor;
-  final Color? inactiveColor;
-  final bool toggleable;
-  final bool isError;
-
-  bool get _isSelected => value == groupValue;
-  bool get _isEnabled => onChanged != null;
-
-  void _handleTap() {
-    if (!_isEnabled) return;
-    if (_isSelected) {
-      if (toggleable) {
-        onChanged!(null);
-      }
-    } else {
-      onChanged!(value);
-    }
-  }
+class FluentRadioButton<T> extends ExpressiveBaseRadioButton<T> {
+  const FluentRadioButton({required super.radio, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -50,21 +16,21 @@ class FluentRadioButton<T> extends StatelessWidget {
     final fluent = FluentColors.of(context);
 
     final indicator = FluentPressable(
-      enabled: _isEnabled,
-      onTap: _handleTap,
+      enabled: isEnabled,
+      onTap: handleTap,
       builder: (context, isHovered, isPressed) {
         final Color ringColor;
         final Color dotColor;
 
-        if (!_isEnabled) {
+        if (!isEnabled) {
           ringColor = fluent.neutralStrokeDisabled;
           dotColor = fluent.neutralForegroundDisabled;
-        } else if (isError) {
+        } else if (radio.isError) {
           ringColor = fluent.dangerBackground;
           dotColor = fluent.dangerBackground;
-        } else if (_isSelected) {
-          final base = activeColor ?? fluent.brandBackground;
-          final effective = activeColor != null
+        } else if (isSelected) {
+          final base = radio.activeColor ?? fluent.brandBackground;
+          final effective = radio.activeColor != null
               ? base
               : isPressed
               ? fluent.brandBackgroundPressed
@@ -75,13 +41,13 @@ class FluentRadioButton<T> extends StatelessWidget {
           dotColor = effective;
         } else {
           ringColor =
-              inactiveColor ??
+              radio.inactiveColor ??
               (isPressed
                   ? fluent.neutralForeground1
                   : isHovered
                   ? fluent.neutralForeground2
                   : fluent.neutralStrokeAccessible);
-          dotColor = activeColor ?? fluent.brandBackground;
+          dotColor = radio.activeColor ?? fluent.brandBackground;
         }
 
         final radioCircle = Container(
@@ -89,14 +55,14 @@ class FluentRadioButton<T> extends StatelessWidget {
           height: 16,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: !_isEnabled && _isSelected
+            color: !isEnabled && isSelected
                 ? fluent.neutralBackgroundDisabled
                 : Colors.transparent,
             border: Border.all(color: ringColor, width: 1.5),
           ),
           child: Center(
             child: AnimatedScale(
-              scale: _isSelected ? 1.0 : 0.0,
+              scale: isSelected ? 1.0 : 0.0,
               duration: ExpressiveMotion.durationShort,
               curve: ExpressiveMotion.springGentle,
               child: Container(
@@ -111,7 +77,7 @@ class FluentRadioButton<T> extends StatelessWidget {
           ),
         );
 
-        if (label == null && subtitle == null) {
+        if (radio.label == null && radio.subtitle == null) {
           return Padding(padding: const EdgeInsets.all(4), child: radioCircle);
         }
 
@@ -119,12 +85,12 @@ class FluentRadioButton<T> extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 4),
           child: Row(
             mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: subtitle != null
+            crossAxisAlignment: radio.subtitle != null
                 ? CrossAxisAlignment.start
                 : CrossAxisAlignment.center,
             children: [
               Padding(
-                padding: EdgeInsets.only(top: subtitle != null ? 2 : 0),
+                padding: EdgeInsets.only(top: radio.subtitle != null ? 2 : 0),
                 child: radioCircle,
               ),
               const SizedBox(width: 8),
@@ -133,23 +99,23 @@ class FluentRadioButton<T> extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    if (label != null)
+                    if (radio.label != null)
                       Text(
-                        label!,
+                        radio.label!,
                         style: theme.textTheme.bodyMedium?.copyWith(
                           fontSize: 14,
-                          color: _isEnabled
+                          color: isEnabled
                               ? fluent.neutralForeground1
                               : fluent.neutralForegroundDisabled,
                         ),
                       ),
-                    if (subtitle != null) ...[
+                    if (radio.subtitle != null) ...[
                       const SizedBox(height: 2),
                       Text(
-                        subtitle!,
+                        radio.subtitle!,
                         style: theme.textTheme.bodySmall?.copyWith(
                           fontSize: 12,
-                          color: _isEnabled
+                          color: isEnabled
                               ? fluent.neutralForeground2
                               : fluent.neutralForegroundDisabled,
                         ),
@@ -166,9 +132,9 @@ class FluentRadioButton<T> extends StatelessWidget {
 
     return Semantics(
       inMutuallyExclusiveGroup: true,
-      checked: _isSelected,
-      enabled: _isEnabled,
-      label: label,
+      checked: isSelected,
+      enabled: isEnabled,
+      label: radio.label,
       child: indicator,
     );
   }

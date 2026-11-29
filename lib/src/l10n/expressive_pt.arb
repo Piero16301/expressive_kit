@@ -68,6 +68,8 @@
     "@datePickerSelectMonth": {},
     "datePickerSelectMonthRange": "Selecionar intervalo de meses",
     "@datePickerSelectMonthRange": {},
+    "datePickerSelectYear": "Selecionar ano",
+    "@datePickerSelectYear": {},
     "datePickerSelectYearRange": "Selecionar intervalo de anos",
     "@datePickerSelectYearRange": {},
     "datePickerChooseDay": "Escolha um dia",
@@ -76,6 +78,8 @@
     "@datePickerChooseMonth": {},
     "datePickerChooseMonths": "Escolha meses",
     "@datePickerChooseMonths": {},
+    "datePickerChooseYear": "Escolha um ano",
+    "@datePickerChooseYear": {},
     "datePickerChooseYears": "Escolha anos",
     "@datePickerChooseYears": {}
 }

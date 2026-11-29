@@ -1,5 +1,4 @@
 import 'package:expressive_kit/expressive_kit.dart';
-import 'package:expressive_kit/src/fluent/fluent.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -16,7 +15,7 @@ Widget _wrapFluent(Widget child, {Brightness brightness = Brightness.light}) {
 }
 
 void main() {
-  group('FluentTextFormField', () {
+  group('ExpressiveTextFormField', () {
     testWidgets(
       'filled, outlined, tonal variants + focus + clear + toggle + reset',
       (tester) async {
@@ -32,7 +31,7 @@ void main() {
               key: formKey,
               child: Column(
                 children: [
-                  FluentTextFormField(
+                  ExpressiveTextFormField(
                     controller: controller,
                     focusNode: focusNode,
                     variant: ExpressiveTextFormFieldVariant.filled,
@@ -47,25 +46,35 @@ void main() {
                     validator: (v) =>
                         (v == null || v.isEmpty) ? 'Required' : null,
                   ),
-                  FluentTextFormField(
+                  ExpressiveTextFormField(
                     variant: ExpressiveTextFormFieldVariant.outlined,
                     obscureText: true,
                     showPasswordToggle: true,
                     isDense: true,
                     initialValue: 'secret',
                   ),
-                  FluentTextFormField(
+                  ExpressiveTextFormField(
                     variant: ExpressiveTextFormFieldVariant.tonal,
                     readOnly: true,
                     counterText: 'Custom',
                     suffixIcon: const Icon(Icons.check),
                   ),
-                  FluentTextFormField(
+                  ExpressiveTextFormField(
                     enabled: false,
                     labelText: 'Disabled',
                     initialValue: 'disabled',
                   ),
-                  FluentTextFormField(
+                  ExpressiveTextFormField(
+                    variant: ExpressiveTextFormFieldVariant.outlined,
+                    enabled: false,
+                    initialValue: 'disabled outlined',
+                  ),
+                  ExpressiveTextFormField(
+                    variant: ExpressiveTextFormFieldVariant.tonal,
+                    enabled: false,
+                    initialValue: 'disabled tonal',
+                  ),
+                  ExpressiveTextFormField(
                     enabled: false,
                     initialValue: 'err',
                     errorText: 'Forced error',
@@ -110,7 +119,7 @@ void main() {
     testWidgets('dark mode & custom styling', (tester) async {
       await tester.pumpWidget(
         _wrapFluent(
-          FluentTextFormField(
+          ExpressiveTextFormField(
             variant: ExpressiveTextFormFieldVariant.outlined,
             backgroundColor: Colors.black12,
             focusedBackgroundColor: Colors.black26,
@@ -126,7 +135,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.byType(FluentTextFormField), findsOneWidget);
+      expect(find.byType(ExpressiveTextFormField), findsOneWidget);
     });
   });
 }

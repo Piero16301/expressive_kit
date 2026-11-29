@@ -586,7 +586,7 @@ class _ContentPageState extends State<ContentPage> {
         const SizedBox(height: 24),
         const SectionHeader(
           title: 'Date & Month Picker (ExpressiveDatePicker)',
-          subtitle: 'Select a specific day, month, month range, or year range in M3 Expressive style.',
+          subtitle: 'Select a specific day, month, month range, year, or year range in M3 Expressive style.',
         ),
         const SizedBox(height: 8),
         Text(
@@ -656,6 +656,20 @@ class _ContentPageState extends State<ContentPage> {
                     () => _pickedDateLabel =
                         '${range.start.year}-${range.start.month.toString().padLeft(2, '0')} → ${range.end.year}-${range.end.month.toString().padLeft(2, '0')}',
                   );
+                }
+              },
+            ),
+            ExpressiveButton.outlined(
+              label: 'Pick Year',
+              designSystem: widget.designSystem,
+              onPressed: () async {
+                final picked = await ExpressiveDatePicker.showYearPicker(
+                  context: context,
+                  initialDate: DateTime.now(),
+                  designSystem: widget.designSystem,
+                );
+                if (picked != null && mounted) {
+                  setState(() => _pickedDateLabel = '${picked.year}');
                 }
               },
             ),
