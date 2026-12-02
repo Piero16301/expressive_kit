@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 class _TestSlider extends ExpressiveBaseSlider {
-  const _TestSlider({required super.slider});
+  const new({required super.slider});
 
   @override
   State<_TestSlider> createState() => _TestSliderState();
@@ -41,8 +41,8 @@ void main() {
           home: Scaffold(
             body: _TestSlider(
               slider: ExpressiveSlider(
-                value: 5.0,
-                max: 10.0,
+                value: 5,
+                max: 10,
                 divisions: 10,
                 onChanged: changes.add,
                 onChangeStart: (_) {},
@@ -69,13 +69,13 @@ void main() {
       tester,
     ) async {
       await tester.pumpWidget(
-        MaterialApp(
+        const MaterialApp(
           home: Scaffold(
             body: _TestSlider(
               slider: ExpressiveSlider(
-                value: 5.0,
-                min: 5.0,
-                max: 5.0,
+                value: 5,
+                min: 5,
+                max: 5,
                 onChanged: null,
               ),
             ),

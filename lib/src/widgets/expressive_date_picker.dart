@@ -39,7 +39,6 @@ abstract final class ExpressiveDatePicker {
     return showDialog<DateTime>(
       context: context,
       builder: (_) => ExpressiveDatePickerDialog(
-        mode: ExpressiveDatePickerMode.day,
         initialDate: initialDate,
         firstDate: firstDate,
         lastDate: lastDate,
@@ -170,9 +169,10 @@ abstract final class ExpressiveDatePicker {
 }
 
 /// Diálogo de selección de día, mes, rango de meses o rango de años adaptativo
-/// que renderiza Material 3 Expressive o Microsoft Fluent 2 según [designSystem].
+/// que renderiza Material 3 Expressive o Microsoft Fluent 2 según
+/// [designSystem].
 class ExpressiveDatePickerDialog extends StatelessWidget {
-  const ExpressiveDatePickerDialog({
+  const new({
     this.mode = ExpressiveDatePickerMode.day,
     this.initialDate,
     this.initialStartDate,

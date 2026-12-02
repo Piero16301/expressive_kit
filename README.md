@@ -32,7 +32,7 @@ Add `expressive_kit` and `hugeicons` to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  expressive_kit: ^2.0.0
+  expressive_kit: ^2.0.1
   hugeicons: ^4.4.0
 ```
 
@@ -811,7 +811,7 @@ Encapsulates runtime application package metadata with UTC ISO 8601 timestamps:
 ```dart
 final packageInfo = AppPackageInfo(
   appName: 'My App',
-  version: '2.0.0',
+  version: '2.0.1',
   buildNumber: '1',
   updateTime: DateTime.now(),
 );
@@ -819,7 +819,7 @@ final packageInfo = AppPackageInfo(
 // Serialization and copying
 final json = packageInfo.toJson(); // updateTime formatted as ISO 8601 UTC
 final restored = AppPackageInfo.fromJson(json);
-final modified = packageInfo.copyWith(version: '2.0.0');
+final modified = packageInfo.copyWith(version: '2.0.1');
 ```
 
 ---

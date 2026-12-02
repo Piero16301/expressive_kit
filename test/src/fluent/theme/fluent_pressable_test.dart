@@ -24,16 +24,17 @@ void main() {
                   enabled: enabled,
                   onTap: () => tapped = true,
                   onLongPress: () => longPressed = true,
-                  builder: (context, isHovered, isPressed) => Container(
-                    width: 120,
-                    height: 40,
-                    color: isPressed
-                        ? Colors.red
-                        : isHovered
-                        ? Colors.blue
-                        : Colors.grey,
-                    child: const Text('Target'),
-                  ),
+                  builder: (context, isHovered, {required isPressed}) =>
+                      Container(
+                        width: 120,
+                        height: 40,
+                        color: isPressed
+                            ? Colors.red
+                            : isHovered
+                            ? Colors.blue
+                            : Colors.grey,
+                        child: const Text('Target'),
+                      ),
                 );
               },
             ),

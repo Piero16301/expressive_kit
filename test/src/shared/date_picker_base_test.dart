@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 class _TestDatePickerDialog extends ExpressiveBaseDatePickerDialog {
-  const _TestDatePickerDialog();
+  const new();
 
   @override
   State<_TestDatePickerDialog> createState() => _TestDatePickerDialogState();

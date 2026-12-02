@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 /// Split Button análogo de Microsoft Fluent 2 Web con esquinas de 4px,
 /// divisor vertical nítido y estados hover/pressed independientes.
 class FluentSplitButton extends StatelessWidget {
-  const FluentSplitButton({
+  const new({
     required this.label,
     required this.onPressed,
     required this.onTrailingPressed,
@@ -120,7 +120,7 @@ class FluentSplitButton extends StatelessWidget {
               FluentPressable(
                 enabled: onPressed != null,
                 onTap: onPressed,
-                builder: (context, isHovered, isPressed) {
+                builder: (context, isHovered, {required isPressed}) {
                   final bg = onPressed == null
                       ? (variant == ExpressiveButtonVariant.text
                             ? Colors.transparent
@@ -165,7 +165,7 @@ class FluentSplitButton extends StatelessWidget {
               FluentPressable(
                 enabled: onTrailingPressed != null,
                 onTap: onTrailingPressed,
-                builder: (context, isHovered, isPressed) {
+                builder: (context, isHovered, {required isPressed}) {
                   final bg = onTrailingPressed == null
                       ? (variant == ExpressiveButtonVariant.text
                             ? Colors.transparent

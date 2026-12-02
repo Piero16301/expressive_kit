@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Implementación Material 3 Expressive de [ExpressiveAlertDialog].
 class MaterialExpressiveAlertDialog extends StatelessWidget {
-  const MaterialExpressiveAlertDialog({required this.dialog, super.key});
+  const new({required this.dialog, super.key});
 
   final ExpressiveAlertDialog dialog;
 
@@ -20,7 +20,7 @@ class MaterialExpressiveAlertDialog extends StatelessWidget {
     final effectiveMaxWidth =
         dialog.maxWidth ?? (dialog.isForm ? 480.0 : 400.0);
 
-    final Widget? bodyContent =
+    final bodyContent =
         dialog.child ??
         (dialog.content != null
             ? Text(

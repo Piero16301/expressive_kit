@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Base abstracta compartida para las implementaciones de [ExpressiveSlider].
 abstract class ExpressiveBaseSlider extends StatefulWidget {
-  const ExpressiveBaseSlider({required this.slider, super.key});
+  const new({required this.slider, super.key});
 
   final ExpressiveSlider slider;
 }

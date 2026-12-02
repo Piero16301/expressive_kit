@@ -60,7 +60,7 @@ Future<T?> showExpressiveAlertDialog<T>({
 /// Diálogo de alerta adaptativo que renderiza Material 3 Expressive o
 /// Microsoft Fluent 2 según [designSystem].
 class ExpressiveAlertDialog extends StatelessWidget {
-  const ExpressiveAlertDialog({
+  const new({
     required this.title,
     this.content,
     this.child,

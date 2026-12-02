@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Sistemas de diseño disponibles en [expressive_kit].
+/// Sistemas de diseño disponibles en expressive_kit.
 ///
 /// Por defecto ([auto]), cada componente detecta automáticamente el sistema
 /// operativo en ejecución: usa [fluent] (Microsoft Fluent 2) en Windows y
@@ -20,11 +20,7 @@ enum ExpressiveDesignSystem {
 /// Proveedor heredado para configurar el [ExpressiveDesignSystem] de todo un
 /// subárbol de widgets (útil para pruebas o vistas específicas).
 class ExpressiveDesignSystemScope extends InheritedWidget {
-  const ExpressiveDesignSystemScope({
-    required this.designSystem,
-    required super.child,
-    super.key,
-  });
+  const new({required this.designSystem, required super.child, super.key});
 
   /// Sistema de diseño a aplicar en este subárbol.
   final ExpressiveDesignSystem designSystem;
@@ -52,7 +48,8 @@ class ExpressiveDesignSystemScope extends InheritedWidget {
 /// Resuelve el sistema de diseño efectivo para un widget:
 /// 1. Si [designSystem] es distinto de [ExpressiveDesignSystem.auto], lo usa.
 /// 2. Si existe un [ExpressiveDesignSystemScope] distinto de `auto`, lo usa.
-/// 3. Si `Theme.of(context).platform == TargetPlatform.windows`, usa [ExpressiveDesignSystem.fluent];
+/// 3. Si `Theme.of(context).platform == TargetPlatform.windows`, usa
+/// [ExpressiveDesignSystem.fluent];
 ///    en caso contrario usa [ExpressiveDesignSystem.material].
 ExpressiveDesignSystem resolveDesignSystem(
   BuildContext context, [

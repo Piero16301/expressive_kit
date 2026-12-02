@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Base compartida para los diálogos de selector de fecha, mes y rango.
 abstract class ExpressiveBaseDatePickerDialog extends StatefulWidget {
-  const ExpressiveBaseDatePickerDialog({
+  const new({
     this.mode = ExpressiveDatePickerMode.day,
     this.initialDate,
     this.initialStartDate,
@@ -189,7 +189,7 @@ abstract class ExpressiveBaseDatePickerDialogState<
   String formatDate(DateTime date, String pattern, String localeTag) {
     try {
       return DateFormat(pattern, localeTag).format(date);
-    } catch (_) {
+    } on Object catch (_) {
       return DateFormat(pattern).format(date);
     }
   }

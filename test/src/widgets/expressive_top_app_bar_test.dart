@@ -20,7 +20,6 @@ void main() {
               ],
               backgroundColor: Colors.white,
               elevation: 2,
-              centerTitle: true,
               toolbarHeight: 64,
               titleSpacing: 20,
             ),
@@ -51,7 +50,7 @@ void main() {
                   child: const Text('Go to page 2'),
                   onPressed: () {
                     Navigator.of(context).push(
-                      MaterialPageRoute(
+                      MaterialPageRoute<void>(
                         builder: (_) {
                           return Scaffold(
                             appBar: ExpressiveTopAppBar(
@@ -94,7 +93,7 @@ void main() {
                   child: const Text('Go to page 2'),
                   onPressed: () {
                     Navigator.of(context).push(
-                      MaterialPageRoute(
+                      MaterialPageRoute<void>(
                         builder: (_) {
                           return const Scaffold(
                             appBar: ExpressiveTopAppBar(title: Text('Page 2')),
@@ -132,6 +131,7 @@ void main() {
               leading: const Icon(Icons.menu),
               actions: const [Icon(Icons.search)],
               backgroundColor: Colors.transparent,
+              onBack: () {},
             ),
           ),
         ),

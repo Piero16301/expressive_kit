@@ -6,7 +6,7 @@ import 'package:material_ui/material_ui.dart';
 void main() {
   group('MaterialExpressiveAlertDialog', () {
     testWidgets('renders title, content, and confirms', (tester) async {
-      bool confirmed = false;
+      var confirmed = false;
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(

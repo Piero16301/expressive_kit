@@ -8,7 +8,7 @@ import 'package:material_ui/material_ui.dart';
 /// indicador circular de `16×16` con borde de `1.5px`, punto interior de
 /// `8×8`, estados `hover`/`pressed` instantáneos y etiqueta opcional.
 class FluentRadioButton<T> extends ExpressiveBaseRadioButton<T> {
-  const FluentRadioButton({required super.radio, super.key});
+  const new({required super.radio, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +18,7 @@ class FluentRadioButton<T> extends ExpressiveBaseRadioButton<T> {
     final indicator = FluentPressable(
       enabled: isEnabled,
       onTap: handleTap,
-      builder: (context, isHovered, isPressed) {
+      builder: (context, isHovered, {required isPressed}) {
         final Color ringColor;
         final Color dotColor;
 

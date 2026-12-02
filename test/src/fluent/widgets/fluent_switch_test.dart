@@ -21,7 +21,7 @@ void main() {
     testWidgets('toggle, didUpdateWidget, hover, press, and disabled', (
       tester,
     ) async {
-      bool val = false;
+      var val = false;
       await tester.pumpWidget(
         _wrapFluent(
           StatefulBuilder(

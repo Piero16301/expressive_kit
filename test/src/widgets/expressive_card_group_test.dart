@@ -49,7 +49,6 @@ void main() {
         const MaterialApp(
           home: Scaffold(
             body: ExpressiveCardGroup(
-              showDividers: true,
               dividerIndent: 8,
               dividerEndIndent: 8,
               children: [Text('Row 1'), Text('Row 2'), Text('Row 3')],

@@ -39,7 +39,6 @@ void main() {
                   icon: const Icon(Icons.favorite_border),
                   variant: variant,
                   shape: shape,
-                  onPressed: null,
                 ),
               ),
             ),

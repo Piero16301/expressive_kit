@@ -51,10 +51,7 @@ void main() {
     });
 
     test('dark theme builds with custom baseColor and fontFamily', () {
-      final theme = ExpressiveTheme.dark(
-        baseColor: Colors.teal,
-        fontFamily: 'Inter',
-      );
+      final theme = ExpressiveTheme.dark(fontFamily: 'Inter');
       expect(theme.brightness, Brightness.dark);
       expect(theme.textTheme.bodyMedium?.fontFamily, 'Inter');
     });

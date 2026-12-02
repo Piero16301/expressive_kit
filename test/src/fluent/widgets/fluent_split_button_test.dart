@@ -49,7 +49,6 @@ void main() {
                 ),
                 FluentSplitButton(
                   label: 'M Elevated',
-                  size: ExpressiveButtonSize.medium,
                   variant: ExpressiveButtonVariant.elevated,
                   onPressed: () {},
                   onTrailingPressed: () {},
@@ -76,7 +75,6 @@ void main() {
                 ),
                 const FluentSplitButton(
                   label: 'Disabled Fill',
-                  variant: ExpressiveButtonVariant.filled,
                   onPressed: null,
                   onTrailingPressed: null,
                 ),

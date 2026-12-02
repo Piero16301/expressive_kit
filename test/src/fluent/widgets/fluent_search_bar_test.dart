@@ -6,7 +6,7 @@ import 'package:material_ui/material_ui.dart';
 void main() {
   group('FluentSearchBar', () {
     testWidgets('focus, input, submit, and readOnly hover', (tester) async {
-      String query = '';
+      var query = '';
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(

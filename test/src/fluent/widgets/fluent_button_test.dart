@@ -49,11 +49,7 @@ void main() {
                     isExpanded: true,
                     onPressed: () {},
                   ),
-                  FluentButton.outlined(
-                    label: 'Outlined',
-                    size: ExpressiveButtonSize.medium,
-                    onPressed: () {},
-                  ),
+                  FluentButton.outlined(label: 'Outlined', onPressed: () {}),
                   FluentButton.elevated(
                     label: 'Elevated',
                     size: ExpressiveButtonSize.large,
@@ -64,19 +60,9 @@ void main() {
                     size: ExpressiveButtonSize.extraLarge,
                     onPressed: () {},
                   ),
-                  const FluentButton(
-                    label: 'Loading',
-                    isLoading: true,
-                    onPressed: null,
-                  ),
-                  const FluentButton.text(
-                    label: 'DisabledText',
-                    onPressed: null,
-                  ),
-                  const FluentButton.filled(
-                    label: 'DisabledFill',
-                    onPressed: null,
-                  ),
+                  const FluentButton(label: 'Loading', isLoading: true),
+                  const FluentButton.text(label: 'DisabledText'),
+                  const FluentButton.filled(label: 'DisabledFill'),
                 ],
               ),
             ),

@@ -7,10 +7,10 @@ void main() {
   group('ExpressiveBadge', () {
     testWidgets('renders icon with default and custom colors', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(
+        const MaterialApp(
           home: Scaffold(
             body: ExpressiveBadge(
-              icon: const Icon(Icons.star),
+              icon: Icon(Icons.star),
               backgroundColor: Colors.amber,
               foregroundColor: Colors.black,
               size: 48,
@@ -210,39 +210,37 @@ void main() {
       },
     );
 
-    testWidgets(
-      'modal constructor supports modalBuilder, no trailing, and showChevron false',
-      (tester) async {
-        await tester.pumpWidget(
-          MaterialApp(
-            home: Scaffold(
-              body: Column(
-                children: [
-                  ExpressiveListTile.modal(
-                    title: const Text('With Chevron Only'),
-                    modalBuilder: (_) => const Text('Modal Content'),
-                  ),
-                  ExpressiveListTile.modal(
-                    title: const Text('No Chevron'),
-                    trailing: const Icon(Icons.info),
-                    showChevron: false,
-                    modalBuilder: (_) => const Text('Hidden Chevron Modal'),
-                  ),
-                ],
-              ),
+    testWidgets('modal constructor supports modalBuilder, no trailing, '
+        'and showChevron false', (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Column(
+              children: [
+                ExpressiveListTile.modal(
+                  title: const Text('With Chevron Only'),
+                  modalBuilder: (_) => const Text('Modal Content'),
+                ),
+                ExpressiveListTile.modal(
+                  title: const Text('No Chevron'),
+                  trailing: const Icon(Icons.info),
+                  showChevron: false,
+                  modalBuilder: (_) => const Text('Hidden Chevron Modal'),
+                ),
+              ],
             ),
           ),
-        );
+        ),
+      );
 
-        expect(find.byType(HugeIcon), findsOneWidget);
-        expect(find.byIcon(Icons.info), findsOneWidget);
+      expect(find.byType(HugeIcon), findsOneWidget);
+      expect(find.byIcon(Icons.info), findsOneWidget);
 
-        await tester.tap(find.text('With Chevron Only'));
-        await tester.pumpAndSettle();
+      await tester.tap(find.text('With Chevron Only'));
+      await tester.pumpAndSettle();
 
-        expect(find.text('Modal Content'), findsOneWidget);
-      },
-    );
+      expect(find.text('Modal Content'), findsOneWidget);
+    });
 
     testWidgets('modal constructor does not open sheet when disabled', (
       tester,

@@ -1,5 +1,3 @@
-library;
-
 export 'src/design_system/design_system.dart';
 export 'src/l10n/generated/expressive_localizations.dart';
 export 'src/models/models.dart';

@@ -1,7 +1,7 @@
 import 'package:expressive_kit/src/theme/theme.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Configuración de temas Material 3 Expressive para [expressive_kit].
+/// Configuración de temas Material 3 Expressive para `expressive_kit`.
 abstract final class ExpressiveTheme {
   /// Modo de tema predeterminado.
   static const ThemeMode defaultTheme = ThemeMode.system;
@@ -15,10 +15,12 @@ abstract final class ExpressiveTheme {
   /// Clave para tema según el sistema.
   static const String systemKey = 'SYSTEM';
 
-  /// Obtiene el [ThemeMode] a partir de su clave de texto (e.g. 'LIGHT', 'DARK', 'SYSTEM').
+  /// Obtiene el [ThemeMode] a partir de su clave de texto
+  /// (e.g. 'LIGHT', 'DARK', 'SYSTEM').
   ///
   /// La búsqueda es insensible a mayúsculas y minúsculas. Si [key] es nulo o
-  /// desconocido, retorna [defaultTheme] ([ThemeMode.system]) o el [fallback] indicado.
+  /// desconocido, retorna [defaultTheme] ([ThemeMode.system]) o el [fallback]
+  /// indicado.
   static ThemeMode fromKey(String? key, {ThemeMode fallback = defaultTheme}) {
     return switch (key?.toUpperCase()) {
       lightKey => ThemeMode.light,
@@ -28,7 +30,8 @@ abstract final class ExpressiveTheme {
     };
   }
 
-  /// Obtiene la clave de texto estandarizada asociada a un [ThemeMode] ('LIGHT', 'DARK', 'SYSTEM').
+  /// Obtiene la clave de texto estandarizada asociada a un [ThemeMode]
+  /// ('LIGHT', 'DARK', 'SYSTEM').
   static String toKey(ThemeMode theme) {
     return switch (theme) {
       ThemeMode.light => lightKey,
@@ -154,7 +157,8 @@ extension TextThemeFontVariations on TextTheme {
   }
 }
 
-/// Helper utilitario para persistencia y lectura de [ThemeMode] en almacenamiento local.
+/// Helper utilitario para persistencia y lectura de [ThemeMode] en
+/// almacenamiento local.
 abstract final class ThemeHelper {
   /// Clave para tema claro ('LIGHT').
   static const String lightKey = ExpressiveTheme.lightKey;
@@ -165,12 +169,14 @@ abstract final class ThemeHelper {
   /// Clave para tema según el sistema ('SYSTEM').
   static const String systemKey = ExpressiveTheme.systemKey;
 
-  /// Retorna el nombre o clave de texto asociada a un [ThemeMode] ('LIGHT', 'DARK', 'SYSTEM').
+  /// Retorna el nombre o clave de texto asociada a un [ThemeMode] ('LIGHT',
+  /// 'DARK', 'SYSTEM').
   static String getThemeName(ThemeMode theme) => ExpressiveTheme.toKey(theme);
 
   /// Obtiene el [ThemeMode] a partir de su clave o nombre de texto.
   ///
-  /// Si [themeName] es nulo o no coincide, retorna [ExpressiveTheme.defaultTheme]
+  /// Si [themeName] es nulo o no coincide, retorna
+  /// [ExpressiveTheme.defaultTheme]
   /// ([ThemeMode.system]) o el [fallback] indicado.
   static ThemeMode getThemeByName(
     String? themeName, {

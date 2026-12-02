@@ -34,7 +34,6 @@ void main() {
                   ExpressiveTextFormField(
                     controller: controller,
                     focusNode: focusNode,
-                    variant: ExpressiveTextFormFieldVariant.filled,
                     labelText: 'Email',
                     hintText: 'you@example.com',
                     helperText: 'Helper',

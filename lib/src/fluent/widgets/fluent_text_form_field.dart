@@ -134,7 +134,6 @@ Widget buildFluentTextFormField({
               width: 16,
               height: 16,
               child: FittedBox(
-                fit: BoxFit.contain,
                 child: IconTheme(
                   data: IconThemeData(color: iconColor, size: 16),
                   child: suffixIcon,
@@ -260,7 +259,6 @@ Widget buildFluentTextFormField({
                               width: 16,
                               height: 16,
                               child: FittedBox(
-                                fit: BoxFit.contain,
                                 child: IconTheme(
                                   data: IconThemeData(
                                     color: iconColor,

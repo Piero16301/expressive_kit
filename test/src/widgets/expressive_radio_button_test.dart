@@ -45,7 +45,7 @@ void main() {
 
     testWidgets('supports toggleable and disabled states', (tester) async {
       String? group = 'a';
-      var disabledTapped = false;
+      const disabledTapped = false;
 
       await tester.pumpWidget(
         MaterialApp(

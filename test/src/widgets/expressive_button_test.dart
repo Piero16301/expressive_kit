@@ -36,7 +36,6 @@ void main() {
               body: ExpressiveButton(
                 label: 'Disabled ${variant.name}',
                 variant: variant,
-                onPressed: null,
               ),
             ),
           ),

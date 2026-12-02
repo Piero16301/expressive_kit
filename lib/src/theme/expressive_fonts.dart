@@ -1,4 +1,4 @@
-/// Colección y utilidades de tipografías incluidas en [expressive_kit].
+/// Colección y utilidades de tipografías incluidas en `expressive_kit`.
 abstract final class ExpressiveFonts {
   /// Nombre del paquete para resolución de fuentes en Flutter.
   static const String packageName = 'expressive_kit';
@@ -17,7 +17,8 @@ abstract final class ExpressiveFonts {
   /// Tipografía base predeterminada.
   static const String defaultFont = googleSansFlex;
 
-  /// Mapa de fuentes disponibles con nombres legibles e identificadores de familia listos para Flutter.
+  /// Mapa de fuentes disponibles con nombres legibles e identificadores de
+  /// familia listos para Flutter.
   static const Map<String, String> availableFonts = <String, String>{
     'Google Sans Flex': googleSansFlex,
     'Merriweather': merriweather,

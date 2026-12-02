@@ -8,7 +8,7 @@ import 'package:material_ui/material_ui.dart';
 /// Menú flotante análogo de Microsoft Fluent 2 Web con esquinas de 8px,
 /// flyout con borde `neutralStroke2` y sombra `shadow16`.
 class FluentFabMenu extends StatefulWidget {
-  const FluentFabMenu({
+  const new({
     required this.items,
     this.mainIcon = const HugeIcon(icon: HugeIcons.strokeRoundedAdd01),
     this.closeIcon = const HugeIcon(icon: HugeIcons.strokeRoundedCancel01),
@@ -96,7 +96,7 @@ class _FluentFabMenuState extends State<FluentFabMenu>
             ],
             FluentPressable(
               onTap: _toggle,
-              builder: (context, isHovered, isPressed) {
+              builder: (context, isHovered, {required isPressed}) {
                 final bg =
                     widget.backgroundColor ??
                     (isPressed
@@ -144,7 +144,7 @@ class _FluentFabMenuState extends State<FluentFabMenu>
           _toggle();
           item.onTap();
         },
-        builder: (context, isHovered, isPressed) {
+        builder: (context, isHovered, {required isPressed}) {
           final bg = isPressed
               ? fluent.neutralBackground1Pressed
               : isHovered

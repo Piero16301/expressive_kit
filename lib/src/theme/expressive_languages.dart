@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Colección y utilidades de idiomas soportados en [expressive_kit].
+/// Colección y utilidades de idiomas soportados en `expressive_kit`.
 abstract final class ExpressiveLanguages {
   /// Locales individuales listos para usar.
   static const Locale english = Locale('en', 'US');
@@ -23,7 +23,8 @@ abstract final class ExpressiveLanguages {
     portuguese,
   ];
 
-  /// Obtiene el [Locale] correspondiente a partir de un código de idioma (e.g. 'en', 'es', 'es_ES').
+  /// Obtiene el [Locale] correspondiente a partir de un código de idioma
+  /// (e.g. 'en', 'es', 'es_ES').
   /// Si es nulo o no se encuentra, retorna [defaultLocale].
   static Locale fromLanguageCode(String? code) {
     if (code == null) return defaultLocale;

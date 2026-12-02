@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Implementación Material 3 Expressive de `ExpressiveLinearProgressIndicator`.
 class MaterialExpressiveLinearProgressIndicator extends StatefulWidget {
-  const MaterialExpressiveLinearProgressIndicator({
+  const new({
     this.value,
     this.width,
     this.height = 20,
@@ -115,7 +115,7 @@ class _MaterialExpressiveLinearProgressIndicatorState
 }
 
 class _LinearWavyPainter extends CustomPainter {
-  _LinearWavyPainter({
+  new({
     required this.value,
     required this.animationValue,
     required this.activeColor,
@@ -135,7 +135,7 @@ class _LinearWavyPainter extends CustomPainter {
   final double wavelength;
   final double amplitude;
 
-  static const double visibleGap = 8.0;
+  static const double visibleGap = 8;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -196,9 +196,9 @@ class _LinearWavyPainter extends CustomPainter {
         final path = Path();
         final phase = t * 4 * math.pi;
         const dx = 1.0;
-        bool isFirst = true;
+        var isFirst = true;
 
-        for (double x = activeStart; x <= activeEnd; x += dx) {
+        for (var x = activeStart; x <= activeEnd; x += dx) {
           final y =
               y0 + amplitude * math.sin((2 * math.pi * x / wavelength) - phase);
           if (isFirst) {
@@ -253,9 +253,9 @@ class _LinearWavyPainter extends CustomPainter {
         } else {
           final path = Path();
           const dx = 1.0;
-          bool isFirst = true;
+          var isFirst = true;
 
-          for (double x = xMin; x <= xActive; x += dx) {
+          for (var x = xMin; x <= xActive; x += dx) {
             final y =
                 y0 + effAmp * math.sin(2 * math.pi * (x - xMin) / wavelength);
             if (isFirst) {
@@ -275,9 +275,10 @@ class _LinearWavyPainter extends CustomPainter {
   bool shouldRepaint(covariant _LinearWavyPainter oldDelegate) => true;
 }
 
-/// Implementación Material 3 Expressive de `ExpressiveCircularProgressIndicator`.
+/// Implementación Material 3 Expressive de
+/// `ExpressiveCircularProgressIndicator`.
 class MaterialExpressiveCircularProgressIndicator extends StatefulWidget {
-  const MaterialExpressiveCircularProgressIndicator({
+  const new({
     this.value,
     this.size = 64,
     this.strokeWidth = 8,
@@ -375,7 +376,7 @@ class _MaterialExpressiveCircularProgressIndicatorState
 }
 
 class _CircularWavyPainter extends CustomPainter {
-  _CircularWavyPainter({
+  new({
     required this.value,
     required this.animationValue,
     required this.activeColor,
@@ -395,7 +396,7 @@ class _CircularWavyPainter extends CustomPainter {
   final int waveCount;
   final double amplitude;
 
-  static const double visibleGap = 8.0;
+  static const double visibleGap = 8;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -445,10 +446,10 @@ class _CircularWavyPainter extends CustomPainter {
       final path = Path();
       final phase = t * 12 * math.pi;
       const dTheta = 0.03;
-      bool isFirst = true;
-      double lastTh = theta1;
+      var isFirst = true;
+      var lastTh = theta1;
 
-      for (double th = theta1; th <= theta2; th += dTheta) {
+      for (var th = theta1; th <= theta2; th += dTheta) {
         lastTh = th;
         final r = radius + amplitude * math.sin(waveCount * th - phase);
         final x = center.dx + r * math.cos(th);
@@ -513,9 +514,9 @@ class _CircularWavyPainter extends CustomPainter {
         } else {
           final path = Path();
           const dTheta = 0.03;
-          bool isFirst = true;
+          var isFirst = true;
 
-          for (double th = thetaStart; th <= thetaEnd; th += dTheta) {
+          for (var th = thetaStart; th <= thetaEnd; th += dTheta) {
             final r = radius + effAmp * math.sin(waveCount * (th - thetaStart));
             final x = center.dx + r * math.cos(th);
             final y = center.dy + r * math.sin(th);

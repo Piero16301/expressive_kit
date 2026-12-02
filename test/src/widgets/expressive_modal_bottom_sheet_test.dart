@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:expressive_kit/expressive_kit.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -60,14 +62,16 @@ void main() {
                 builder: (context) {
                   return ElevatedButton(
                     onPressed: () {
-                      showExpressiveModalBottomSheet<void>(
-                        context: context,
-                        showDragHandle: false,
-                        maxHeightFraction: 0.5,
-                        backgroundColor: Colors.indigo,
-                        builder: (_) => const Padding(
-                          padding: EdgeInsets.all(16),
-                          child: Text('Custom Body'),
+                      unawaited(
+                        showExpressiveModalBottomSheet<void>(
+                          context: context,
+                          showDragHandle: false,
+                          maxHeightFraction: 0.5,
+                          backgroundColor: Colors.indigo,
+                          builder: (_) => const Padding(
+                            padding: EdgeInsets.all(16),
+                            child: Text('Custom Body'),
+                          ),
                         ),
                       );
                     },

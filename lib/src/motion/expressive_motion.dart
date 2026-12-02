@@ -22,7 +22,7 @@ abstract final class ExpressiveMotion {
 /// Widget envoltorio que provee retroalimentación táctil de escala (spring
 /// press) característica de Material 3 Expressive.
 class ExpressivePressable extends StatefulWidget {
-  const ExpressivePressable({
+  const new({
     required this.child,
     this.onTap,
     this.onLongPress,

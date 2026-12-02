@@ -19,7 +19,7 @@ Widget _wrapFluent(Widget child, {Brightness brightness = Brightness.light}) {
 void main() {
   group('FluentSlider', () {
     testWidgets('continuous drag, tap, hover, and disabled', (tester) async {
-      double value = 0.4;
+      var value = 0.4;
       double? startVal;
       double? endVal;
 
@@ -44,7 +44,7 @@ void main() {
                       onChangeEnd: (v) => endVal = v,
                     ),
                   ),
-                  FluentSlider(
+                  const FluentSlider(
                     slider: ExpressiveSlider(
                       value: 0.5,
                       trackHeight: 6,
@@ -102,7 +102,6 @@ void main() {
                   max: 100,
                   divisions: 5,
                   step: 10,
-                  showSteppers: true,
                   onChanged: (v) => setState(() => value = v),
                 ),
               );

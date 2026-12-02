@@ -1,3 +1,4 @@
+export '../motion/expressive_motion.dart';
 export 'expressive_alert_dialog.dart';
 export 'expressive_button.dart';
 export 'expressive_button_group.dart';
@@ -20,4 +21,3 @@ export 'expressive_split_button.dart';
 export 'expressive_switch.dart';
 export 'expressive_text_form_field.dart';
 export 'expressive_top_app_bar.dart';
-export '../motion/expressive_motion.dart';

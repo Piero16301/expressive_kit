@@ -10,7 +10,7 @@ import 'package:material_ui/material_ui.dart';
 /// relleno de marca, pulgar circular de 20px con núcleo de marca y botones de
 /// paso opcionales.
 class FluentSlider extends ExpressiveBaseSlider {
-  const FluentSlider({required super.slider, super.key});
+  const new({required super.slider, super.key});
 
   @override
   State<FluentSlider> createState() => _FluentSliderState();

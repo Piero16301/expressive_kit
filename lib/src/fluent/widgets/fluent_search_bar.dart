@@ -8,7 +8,7 @@ import 'package:material_ui/material_ui.dart';
 /// esquinas de 4px, borde `neutralStroke1` y línea inferior de acento al
 /// enfocar.
 class FluentSearchBar extends StatefulWidget {
-  const FluentSearchBar({
+  const new({
     this.hintText = 'Buscar ajustes',
     this.controller,
     this.onChanged,
@@ -170,7 +170,7 @@ class _FluentSearchBarState extends State<FluentSearchBar> {
     if (widget.readOnly && widget.onTap != null) {
       return FluentPressable(
         onTap: widget.onTap,
-        builder: (context, isHovered, isPressed) =>
+        builder: (context, isHovered, {required isPressed}) =>
             buildBox(isHovered: isHovered),
       );
     }

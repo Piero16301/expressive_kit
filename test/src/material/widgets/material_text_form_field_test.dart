@@ -15,10 +15,7 @@ void main() {
             body: FormField<String>(
               builder: (field) => buildMaterialExpressiveTextFormField(
                 context: field.context,
-                field: ExpressiveTextFormField(
-                  variant: ExpressiveTextFormFieldVariant.filled,
-                  labelText: 'Email',
-                ),
+                field: ExpressiveTextFormField(labelText: 'Email'),
                 controller: controller,
                 focusNode: focusNode,
                 isFocused: false,

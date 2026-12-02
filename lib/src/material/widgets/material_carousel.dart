@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Implementación Material 3 Expressive de [ExpressiveCarousel].
 class MaterialExpressiveCarousel extends StatelessWidget {
-  const MaterialExpressiveCarousel({
+  const new({
     required this.items,
     this.itemExtent = 220,
     this.height = 180,

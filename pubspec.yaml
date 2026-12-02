@@ -1,6 +1,6 @@
 name: expressive_kit
 description: A modern Flutter design system providing Material 3 Expressive components, spring motions, tactile feedback, and unified theme styles.
-version: 2.0.0
+version: 2.0.1
 homepage: https://github.com/Piero16301/expressive_kit
 repository: https://github.com/Piero16301/expressive_kit
 issue_tracker: https://github.com/Piero16301/expressive_kit/issues
@@ -15,14 +15,14 @@ dependencies:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
-  intl: ^0.20.3
   hugeicons: ^4.4.0
+  intl: ^0.20.3
   material_ui: ^1.11.1
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^6.0.0
+  very_good_analysis: ^11.0.0
 
 flutter:
   generate: true

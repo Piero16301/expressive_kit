@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Implementación Material 3 Expressive de [ExpressiveIconButton].
 class MaterialExpressiveIconButton extends StatelessWidget {
-  const MaterialExpressiveIconButton({
+  const new({
     required this.icon,
     this.onPressed,
     this.shape = ExpressiveIconButtonShape.circle,

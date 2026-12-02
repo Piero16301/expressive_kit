@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Implementación Material 3 Expressive de [ExpressiveDropdownButton].
 class MaterialExpressiveDropdownButton<T> extends StatelessWidget {
-  const MaterialExpressiveDropdownButton({required this.dropdown, super.key});
+  const new({required this.dropdown, super.key});
 
   final ExpressiveDropdownButton<T> dropdown;
 

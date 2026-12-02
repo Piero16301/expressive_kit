@@ -1,11 +1,11 @@
+import 'package:expressive_kit/src/l10n/generated/expressive_localizations.dart';
+import 'package:expressive_kit/src/theme/expressive_colors.dart';
+import 'package:expressive_kit/src/theme/expressive_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../l10n/generated/expressive_localizations.dart';
-import 'expressive_colors.dart';
-import 'expressive_theme.dart';
-
 extension ExpressiveThemeModeX on ThemeMode {
-  /// Clave identificadora estandarizada ('LIGHT', 'DARK', 'SYSTEM') para almacenamiento local.
+  /// Clave identificadora estandarizada ('LIGHT', 'DARK', 'SYSTEM') para
+  /// almacenamiento local.
   String get key => ExpressiveTheme.toKey(this);
 
   /// Retorna el nombre traducido del modo de tema.

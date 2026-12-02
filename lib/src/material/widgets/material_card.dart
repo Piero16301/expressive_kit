@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Implementación Material 3 Expressive de `ExpressiveCard`.
 class MaterialExpressiveCard extends StatelessWidget {
-  const MaterialExpressiveCard({
+  const new({
     required this.child,
     this.backgroundColor,
     this.borderRadius,
@@ -47,7 +47,7 @@ class MaterialExpressiveCard extends StatelessWidget {
 
 /// Implementación Material 3 Expressive de `ExpressiveCardGroup`.
 class MaterialExpressiveCardGroup extends StatelessWidget {
-  const MaterialExpressiveCardGroup({required this.card, super.key});
+  const new({required this.card, super.key});
 
   final ExpressiveCardGroup card;
 

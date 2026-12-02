@@ -12,7 +12,7 @@ import 'package:material_ui/material_ui.dart';
 /// navegación inferior (`CarouselNavContainer` con botones Prev/Next y puntos
 /// de paginación interactivos).
 class FluentCarousel extends StatefulWidget {
-  const FluentCarousel({
+  const new({
     required this.items,
     this.itemExtent = 220,
     this.height = 180,
@@ -122,28 +122,29 @@ class _FluentCarouselState extends State<FluentCarousel> {
 
               return FluentPressable(
                 onTap: item.onTap,
-                builder: (context, isHovered, isPressed) => Container(
-                  width: widget.itemExtent,
-                  decoration: BoxDecoration(
-                    borderRadius: effectiveRadius,
-                    boxShadow: isHovered && !isPressed
-                        ? FluentTokens.shadow8(fluent.brightness)
-                        : FluentTokens.shadow4(fluent.brightness),
-                  ),
-                  foregroundDecoration: BoxDecoration(
-                    borderRadius: effectiveRadius,
-                    border: Border.all(
-                      color: isHovered
-                          ? fluent.neutralStroke1Hover
-                          : fluent.neutralStroke2,
-                      width: 1,
+                builder: (context, isHovered, {required isPressed}) =>
+                    Container(
+                      width: widget.itemExtent,
+                      decoration: BoxDecoration(
+                        borderRadius: effectiveRadius,
+                        boxShadow: isHovered && !isPressed
+                            ? FluentTokens.shadow8(fluent.brightness)
+                            : FluentTokens.shadow4(fluent.brightness),
+                      ),
+                      foregroundDecoration: BoxDecoration(
+                        borderRadius: effectiveRadius,
+                        border: Border.all(
+                          color: isHovered
+                              ? fluent.neutralStroke1Hover
+                              : fluent.neutralStroke2,
+                          width: 1,
+                        ),
+                      ),
+                      child: ClipRRect(
+                        borderRadius: effectiveRadius,
+                        child: item.child,
+                      ),
                     ),
-                  ),
-                  child: ClipRRect(
-                    borderRadius: effectiveRadius,
-                    child: item.child,
-                  ),
-                ),
               );
             },
           ),
@@ -166,7 +167,6 @@ class _FluentCarouselState extends State<FluentCarousel> {
                     icon: HugeIcons.strokeRoundedArrowLeft01,
                   ),
                   size: ExpressiveIconButtonSize.small,
-                  variant: ExpressiveIconButtonVariant.standard,
                   shape: ExpressiveIconButtonShape.circle,
                   onPressed: _activeIndex > 0
                       ? () => _animateToIndex(_activeIndex - 1)
@@ -179,7 +179,7 @@ class _FluentCarouselState extends State<FluentCarousel> {
                     final isActive = index == _activeIndex;
                     return FluentPressable(
                       onTap: () => _animateToIndex(index),
-                      builder: (context, isHovered, isPressed) {
+                      builder: (context, isHovered, {required isPressed}) {
                         return Padding(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 3,
@@ -214,7 +214,6 @@ class _FluentCarouselState extends State<FluentCarousel> {
                     icon: HugeIcons.strokeRoundedArrowRight01,
                   ),
                   size: ExpressiveIconButtonSize.small,
-                  variant: ExpressiveIconButtonVariant.standard,
                   shape: ExpressiveIconButtonShape.circle,
                   onPressed: _activeIndex < itemCount - 1
                       ? () => _animateToIndex(_activeIndex + 1)

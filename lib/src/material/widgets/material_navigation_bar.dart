@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Implementación Material 3 Expressive de [ExpressiveNavigationBar].
 class MaterialExpressiveNavigationBar extends StatelessWidget {
-  const MaterialExpressiveNavigationBar({
+  const new({
     required this.destinations,
     required this.selectedIndex,
     required this.onDestinationSelected,
@@ -27,7 +27,7 @@ class MaterialExpressiveNavigationBar extends StatelessWidget {
     final bg = backgroundColor ?? colorScheme.surfaceContainer;
     final activeIndicator = indicatorColor ?? colorScheme.secondaryContainer;
 
-    return Container(
+    return ColoredBox(
       color: bg,
       child: SafeArea(
         top: false,

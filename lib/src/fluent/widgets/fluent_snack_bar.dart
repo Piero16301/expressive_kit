@@ -110,7 +110,7 @@ abstract final class FluentSnackBar {
     final effectiveRadius =
         borderRadius ?? BorderRadius.circular(FluentTokens.radiusMedium);
 
-    final Widget? leadingIcon = !showIcon
+    final leadingIcon = !showIcon
         ? null
         : icon ??
               (defaultIconData != null
@@ -200,32 +200,33 @@ abstract final class FluentSnackBar {
                   ScaffoldMessenger.of(context).hideCurrentSnackBar();
                   onAction();
                 },
-                builder: (context, isHovered, isPressed) => Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 5,
-                  ),
-                  decoration: BoxDecoration(
-                    color: actionColor.withValues(
-                      alpha: isPressed
-                          ? (isDark ? 0.30 : 0.24)
-                          : isHovered
-                          ? (isDark ? 0.22 : 0.16)
-                          : (isDark ? 0.14 : 0.08),
+                builder: (context, isHovered, {required isPressed}) =>
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 5,
+                      ),
+                      decoration: BoxDecoration(
+                        color: actionColor.withValues(
+                          alpha: isPressed
+                              ? (isDark ? 0.30 : 0.24)
+                              : isHovered
+                              ? (isDark ? 0.22 : 0.16)
+                              : (isDark ? 0.14 : 0.08),
+                        ),
+                        borderRadius: BorderRadius.circular(
+                          FluentTokens.radiusMedium,
+                        ),
+                      ),
+                      child: Text(
+                        actionLabel,
+                        style: theme.textTheme.labelLarge?.copyWith(
+                          fontSize: 13,
+                          color: actionColor,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
                     ),
-                    borderRadius: BorderRadius.circular(
-                      FluentTokens.radiusMedium,
-                    ),
-                  ),
-                  child: Text(
-                    actionLabel,
-                    style: theme.textTheme.labelLarge?.copyWith(
-                      fontSize: 13,
-                      color: actionColor,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
               ),
             ],
             if (showCloseIcon) ...[
@@ -236,29 +237,30 @@ abstract final class FluentSnackBar {
                 child: FluentPressable(
                   onTap: () =>
                       ScaffoldMessenger.of(context).hideCurrentSnackBar(),
-                  builder: (context, isHovered, isPressed) => Container(
-                    width: 26,
-                    height: 26,
-                    decoration: BoxDecoration(
-                      color: closeColor.withValues(
-                        alpha: isPressed
-                            ? (isDark ? 0.28 : 0.20)
-                            : isHovered
-                            ? (isDark ? 0.20 : 0.14)
-                            : (isDark ? 0.12 : 0.06),
+                  builder: (context, isHovered, {required isPressed}) =>
+                      Container(
+                        width: 26,
+                        height: 26,
+                        decoration: BoxDecoration(
+                          color: closeColor.withValues(
+                            alpha: isPressed
+                                ? (isDark ? 0.28 : 0.20)
+                                : isHovered
+                                ? (isDark ? 0.20 : 0.14)
+                                : (isDark ? 0.12 : 0.06),
+                          ),
+                          borderRadius: BorderRadius.circular(
+                            FluentTokens.radiusMedium,
+                          ),
+                        ),
+                        child: Center(
+                          child: HugeIcon(
+                            icon: HugeIcons.strokeRoundedCancel01,
+                            color: closeColor,
+                            size: 14,
+                          ),
+                        ),
                       ),
-                      borderRadius: BorderRadius.circular(
-                        FluentTokens.radiusMedium,
-                      ),
-                    ),
-                    child: Center(
-                      child: HugeIcon(
-                        icon: HugeIcons.strokeRoundedCancel01,
-                        color: closeColor,
-                        size: 14,
-                      ),
-                    ),
-                  ),
                 ),
               ),
             ],

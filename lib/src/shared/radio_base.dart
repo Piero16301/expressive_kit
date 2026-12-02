@@ -1,9 +1,10 @@
 import 'package:expressive_kit/src/widgets/expressive_radio_button.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Base abstracta compartida para las implementaciones de [ExpressiveRadioButton].
+/// Base abstracta compartida para las implementaciones de
+/// [ExpressiveRadioButton].
 abstract class ExpressiveBaseRadioButton<T> extends StatelessWidget {
-  const ExpressiveBaseRadioButton({required this.radio, super.key});
+  const new({required this.radio, super.key});
 
   final ExpressiveRadioButton<T> radio;
 

@@ -8,7 +8,7 @@ import 'package:material_ui/material_ui.dart';
 /// Componente Split Button adaptativo que renderiza Material 3 Expressive o
 /// Microsoft Fluent 2 según [designSystem].
 class ExpressiveSplitButton extends StatelessWidget {
-  const ExpressiveSplitButton({
+  const new({
     required this.label,
     required this.onPressed,
     required this.onTrailingPressed,

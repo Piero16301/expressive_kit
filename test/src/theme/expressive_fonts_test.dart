@@ -30,7 +30,7 @@ void main() {
     });
 
     test('availableFonts contains all 9 fonts with correct families', () {
-      final fonts = ExpressiveFonts.availableFonts;
+      const fonts = ExpressiveFonts.availableFonts;
       expect(fonts.length, 9);
       expect(fonts['Google Sans Flex'], ExpressiveFonts.googleSansFlex);
       expect(fonts['Merriweather'], ExpressiveFonts.merriweather);

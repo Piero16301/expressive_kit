@@ -44,7 +44,7 @@ void main() {
                   size: ExpressiveFabSize.large,
                   onPressed: () {},
                 ),
-                const FluentFab(icon: Icon(Icons.block), onPressed: null),
+                const FluentFab(icon: Icon(Icons.block)),
                 FluentExtendedFab(
                   label: 'New',
                   icon: const Icon(Icons.add),
@@ -54,7 +54,6 @@ void main() {
                 const FluentExtendedFab(
                   label: 'Disabled',
                   icon: Icon(Icons.block),
-                  onPressed: null,
                 ),
               ],
             ),

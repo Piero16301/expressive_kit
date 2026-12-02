@@ -7,20 +7,21 @@ void main() {
     testWidgets('renders destinations with badges and handles selection', (
       tester,
     ) async {
-      int selectedIndex = 0;
+      var selectedIndex = 0;
+      final homeLabel = 'Home${selectedIndex == -1 ? '!' : ''}';
       final destinations = [
         ExpressiveNavigationDestination(
           icon: const Icon(Icons.home_outlined),
           selectedIcon: const Icon(Icons.home),
-          label: 'Home',
+          label: homeLabel,
         ),
-        ExpressiveNavigationDestination(
-          icon: const Icon(Icons.notifications_outlined),
+        const ExpressiveNavigationDestination(
+          icon: Icon(Icons.notifications_outlined),
           label: 'Notifications',
           showBadgeDot: true,
         ),
-        ExpressiveNavigationDestination(
-          icon: const Icon(Icons.mail_outlined),
+        const ExpressiveNavigationDestination(
+          icon: Icon(Icons.mail_outlined),
           label: 'Mail',
           badgeText: '5',
         ),
@@ -57,7 +58,8 @@ void main() {
 
       expect(selectedIndex, 1);
 
-      // Tap Home to trigger transition from destination.icon back to destination.selectedIcon
+      // Tap Home to trigger transition from destination.icon back to
+      // destination.selectedIcon
       await tester.tap(find.text('Home'));
       await tester.pumpAndSettle();
 
@@ -128,9 +130,9 @@ void main() {
     test('asserts when selectedIndex is invalid', () {
       expect(
         () => ExpressiveNavigationBar(
-          destinations: [
+          destinations: const [
             ExpressiveNavigationDestination(
-              icon: const Icon(Icons.home),
+              icon: Icon(Icons.home),
               label: 'Home',
             ),
           ],

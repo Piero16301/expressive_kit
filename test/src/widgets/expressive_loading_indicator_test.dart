@@ -8,38 +8,29 @@ void main() {
       tester,
     ) async {
       await tester.pumpWidget(
-        MaterialApp(
+        const MaterialApp(
           home: Scaffold(
             body: SingleChildScrollView(
               child: Column(
                 children: [
-                  const ExpressiveLinearProgressIndicator(value: -0.1),
-                  const ExpressiveLinearProgressIndicator(value: 0.0),
-                  const ExpressiveLinearProgressIndicator(
+                  ExpressiveLinearProgressIndicator(value: -0.1),
+                  ExpressiveLinearProgressIndicator(value: 0),
+                  ExpressiveLinearProgressIndicator(
                     value: 0.001,
                     width: 300,
                     color: Colors.purple,
                     backgroundColor: Colors.grey,
                     stopDotColor: Colors.purpleAccent,
                   ),
-                  const ExpressiveLinearProgressIndicator(
-                    value: 0.4,
-                    width: 300,
-                  ),
-                  const ExpressiveLinearProgressIndicator(
-                    value: 0.88,
-                    width: 300,
-                  ),
-                  const ExpressiveLinearProgressIndicator(
-                    value: 0.96,
-                    width: 300,
-                  ),
-                  const ExpressiveLinearProgressIndicator(
-                    value: 1.0,
+                  ExpressiveLinearProgressIndicator(value: 0.4, width: 300),
+                  ExpressiveLinearProgressIndicator(value: 0.88, width: 300),
+                  ExpressiveLinearProgressIndicator(value: 0.96, width: 300),
+                  ExpressiveLinearProgressIndicator(
+                    value: 1,
                     width: 300,
                     borderRadius: BorderRadius.all(Radius.circular(8)),
                   ),
-                  const ExpressiveLinearProgressIndicator(value: 1.5),
+                  ExpressiveLinearProgressIndicator(value: 1.5),
                 ],
               ),
             ),
@@ -82,7 +73,7 @@ void main() {
     ) async {
       await tester.pumpWidget(
         const MaterialApp(
-          home: Scaffold(body: ExpressiveLinearProgressIndicator(value: null)),
+          home: Scaffold(body: ExpressiveLinearProgressIndicator()),
         ),
       );
 
@@ -98,7 +89,7 @@ void main() {
 
       await tester.pumpWidget(
         const MaterialApp(
-          home: Scaffold(body: ExpressiveLinearProgressIndicator(value: null)),
+          home: Scaffold(body: ExpressiveLinearProgressIndicator()),
         ),
       );
 
@@ -125,6 +116,7 @@ void main() {
     testWidgets('renders determinate at various progress milestones', (
       tester,
     ) async {
+      final midValue = double.parse('0.5');
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
@@ -132,18 +124,18 @@ void main() {
               child: Column(
                 children: [
                   const ExpressiveCircularProgressIndicator(value: -0.1),
-                  const ExpressiveCircularProgressIndicator(value: 0.0),
+                  const ExpressiveCircularProgressIndicator(value: 0),
                   const ExpressiveCircularProgressIndicator(
                     value: 0.005,
                     color: Colors.blue,
                     backgroundColor: Colors.black12,
                     stopDotColor: Colors.blueAccent,
                   ),
-                  const ExpressiveCircularProgressIndicator(value: 0.5),
+                  ExpressiveCircularProgressIndicator(value: midValue),
                   const ExpressiveCircularProgressIndicator(value: 0.89),
                   const ExpressiveCircularProgressIndicator(value: 0.97),
                   const ExpressiveCircularProgressIndicator(
-                    value: 1.0,
+                    value: 1,
                     size: 60,
                     strokeWidth: 6,
                     waveCount: 10,
@@ -186,9 +178,7 @@ void main() {
     ) async {
       await tester.pumpWidget(
         const MaterialApp(
-          home: Scaffold(
-            body: ExpressiveCircularProgressIndicator(value: null),
-          ),
+          home: Scaffold(body: ExpressiveCircularProgressIndicator()),
         ),
       );
 
@@ -204,9 +194,7 @@ void main() {
 
       await tester.pumpWidget(
         const MaterialApp(
-          home: Scaffold(
-            body: ExpressiveCircularProgressIndicator(value: null),
-          ),
+          home: Scaffold(body: ExpressiveCircularProgressIndicator()),
         ),
       );
 
@@ -228,9 +216,9 @@ void main() {
     testWidgets('instantiates non-const ExpressiveCircularProgressIndicator', (
       tester,
     ) async {
-      final progress = 0.5;
+      const progress = 0.5;
       await tester.pumpWidget(
-        MaterialApp(
+        const MaterialApp(
           home: Scaffold(
             body: ExpressiveCircularProgressIndicator(value: progress),
           ),

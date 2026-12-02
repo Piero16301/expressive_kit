@@ -5,7 +5,7 @@ import 'package:equatable/equatable.dart';
 /// {@endtemplate}
 class AppDeviceInfo extends Equatable {
   /// {@macro app_device_info}
-  const AppDeviceInfo({
+  const new({
     required this.id,
     this.platform,
     this.versionRelease,
@@ -23,7 +23,7 @@ class AppDeviceInfo extends Equatable {
   });
 
   /// Crea una instancia de [AppDeviceInfo] a partir de un [Map].
-  factory AppDeviceInfo.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     return AppDeviceInfo(
       id: json['id'] as String? ?? '',
       platform: json['platform'] as String?,
@@ -105,7 +105,8 @@ class AppDeviceInfo extends Equatable {
   /// ID único del dispositivo.
   final String id;
 
-  /// Plataforma del sistema operativo (`wearos`, `android`, `ios`, `windows`, `macos`, `linux`).
+  /// Plataforma del sistema operativo
+  /// (`wearos`, `android`, `ios`, `windows`, `macos`, `linux`).
   final String? platform;
 
   /// Versión del sistema operativo.

@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 /// Expressive o Microsoft Fluent 2 según [designSystem].
 class ExpressiveTopAppBar extends StatelessWidget
     implements PreferredSizeWidget {
-  const ExpressiveTopAppBar({
+  const new({
     required this.title,
     this.leading,
     this.actions,
@@ -23,7 +23,7 @@ class ExpressiveTopAppBar extends StatelessWidget
   }) : isLarge = false,
        largeTitleText = null;
 
-  const ExpressiveTopAppBar.large({
+  const new large({
     required String titleText,
     this.leading,
     this.actions,

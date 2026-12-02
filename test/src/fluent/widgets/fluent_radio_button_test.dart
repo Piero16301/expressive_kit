@@ -47,8 +47,8 @@ void main() {
                       onChanged: (v) => setState(() => group = v),
                     ),
                   ),
-                  FluentRadioButton<String>(
-                    radio: const ExpressiveRadioButton<String>(
+                  const FluentRadioButton<String>(
+                    radio: ExpressiveRadioButton<String>(
                       value: 'c',
                       groupValue: 'c',
                       onChanged: null,

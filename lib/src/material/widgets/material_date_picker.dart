@@ -9,7 +9,7 @@ import 'package:material_ui/material_ui.dart';
 /// Implementación Material 3 Expressive de [ExpressiveDatePickerDialog].
 class MaterialExpressiveDatePickerDialog
     extends ExpressiveBaseDatePickerDialog {
-  const MaterialExpressiveDatePickerDialog({
+  const new({
     super.mode = ExpressiveDatePickerMode.day,
     super.initialDate,
     super.initialStartDate,
@@ -372,8 +372,6 @@ class _MaterialExpressiveDatePickerDialogState
                       ),
                     ),
                     ExpressiveIconButton.circle(
-                      size: ExpressiveIconButtonSize.medium,
-                      variant: ExpressiveIconButtonVariant.standard,
                       designSystem: ExpressiveDesignSystem.material,
                       icon: const HugeIcon(
                         icon: HugeIcons.strokeRoundedArrowLeft01,
@@ -382,8 +380,6 @@ class _MaterialExpressiveDatePickerDialogState
                     ),
                     const SizedBox(width: 4),
                     ExpressiveIconButton.circle(
-                      size: ExpressiveIconButtonSize.medium,
-                      variant: ExpressiveIconButtonVariant.standard,
                       designSystem: ExpressiveDesignSystem.material,
                       icon: const HugeIcon(
                         icon: HugeIcons.strokeRoundedArrowRight01,
@@ -456,7 +452,7 @@ class _MaterialExpressiveDatePickerDialogState
 }
 
 class _RangeGridCell extends StatelessWidget {
-  const _RangeGridCell({
+  const new({
     required this.onTap,
     required this.hasRightConnection,
     required this.hasLeftConnection,
@@ -478,7 +474,7 @@ class _RangeGridCell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const double bandInset = 5.0;
+    const bandInset = 5;
     final bandHeight = pillHeight + bandInset * 2;
     final bandRadius = Radius.circular(bandHeight / 2);
 

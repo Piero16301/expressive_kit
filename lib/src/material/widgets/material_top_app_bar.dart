@@ -6,7 +6,7 @@ import 'package:material_ui/material_ui.dart';
 /// Implementación Material 3 Expressive de [ExpressiveTopAppBar].
 class MaterialExpressiveTopAppBar extends StatelessWidget
     implements PreferredSizeWidget {
-  const MaterialExpressiveTopAppBar({required this.appBar, super.key});
+  const new({required this.appBar, super.key});
 
   final ExpressiveTopAppBar appBar;
 

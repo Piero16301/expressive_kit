@@ -6,7 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Elemento de menú para [ExpressiveFabMenu].
 class ExpressiveFabMenuItem {
-  const ExpressiveFabMenuItem({
+  const new({
     required this.icon,
     required this.label,
     required this.onTap,
@@ -24,7 +24,7 @@ class ExpressiveFabMenuItem {
 /// Menú flotante (FAB Menu / Speed Dial) adaptativo que renderiza Material 3
 /// Expressive o Microsoft Fluent 2 según [designSystem].
 class ExpressiveFabMenu extends StatelessWidget {
-  const ExpressiveFabMenu({
+  const new({
     required this.items,
     this.mainIcon = const HugeIcon(icon: HugeIcons.strokeRoundedAdd01),
     this.closeIcon = const HugeIcon(icon: HugeIcons.strokeRoundedCancel01),

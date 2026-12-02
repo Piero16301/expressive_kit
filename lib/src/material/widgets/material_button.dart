@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Implementación Material 3 Expressive de [ExpressiveButton].
 class MaterialExpressiveButton extends StatefulWidget {
-  const MaterialExpressiveButton({
+  const new({
     required this.label,
     required this.onPressed,
     required this.variant,

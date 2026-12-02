@@ -38,7 +38,6 @@ void main() {
                 ElevatedButton(
                   onPressed: () => showFluentModalBottomSheet<void>(
                     context: context,
-                    showDragHandle: true,
                     builder: (_) => const Padding(
                       padding: EdgeInsets.all(16),
                       child: Text('Custom Body'),

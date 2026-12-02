@@ -20,7 +20,7 @@ enum ExpressiveTextFormFieldVariant {
 /// Campo de texto de formulario adaptativo que renderiza Material 3 Expressive
 /// o Microsoft Fluent 2 según [designSystem].
 class ExpressiveTextFormField extends FormField<String> {
-  ExpressiveTextFormField({
+  new({
     this.controller,
     this.focusNode,
     String? initialValue,
@@ -97,14 +97,14 @@ class ExpressiveTextFormField extends FormField<String> {
          initialValue: controller != null
              ? controller.text
              : (initialValue ?? ''),
-         builder: (FormFieldState<String> field) {
+         builder: (field) {
            final state = field as _ExpressiveTextFormFieldState;
            return state._buildField(field.context);
          },
        );
 
   /// Constructor con variante [ExpressiveTextFormFieldVariant.filled].
-  ExpressiveTextFormField.filled({
+  new filled({
     TextEditingController? controller,
     FocusNode? focusNode,
     String? initialValue,
@@ -236,7 +236,7 @@ class ExpressiveTextFormField extends FormField<String> {
        );
 
   /// Constructor con variante [ExpressiveTextFormFieldVariant.outlined].
-  ExpressiveTextFormField.outlined({
+  new outlined({
     TextEditingController? controller,
     FocusNode? focusNode,
     String? initialValue,
@@ -368,7 +368,7 @@ class ExpressiveTextFormField extends FormField<String> {
        );
 
   /// Constructor con variante [ExpressiveTextFormFieldVariant.tonal].
-  ExpressiveTextFormField.tonal({
+  new tonal({
     TextEditingController? controller,
     FocusNode? focusNode,
     String? initialValue,

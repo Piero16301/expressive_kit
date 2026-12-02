@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 /// Barra de búsqueda adaptativa que renderiza Material 3 Expressive o
 /// Microsoft Fluent 2 según [designSystem].
 class ExpressiveSearchBar extends StatelessWidget {
-  const ExpressiveSearchBar({
+  const new({
     this.hintText = 'Buscar ajustes',
     this.controller,
     this.onChanged,

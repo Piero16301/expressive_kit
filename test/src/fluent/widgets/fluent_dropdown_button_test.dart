@@ -65,16 +65,16 @@ void main() {
                         onChanged: (_) {},
                       ),
                     ),
-                    FluentDropdownButton<String>(
-                      dropdown: const ExpressiveDropdownButton<String>(
+                    const FluentDropdownButton<String>(
+                      dropdown: ExpressiveDropdownButton<String>(
                         label: 'Disabled Badge',
                         placeholderIcon: Icon(Icons.lock),
                         items: [],
                         onChanged: null,
                       ),
                     ),
-                    FluentDropdownButton<String>(
-                      dropdown: const ExpressiveDropdownButton<String>(
+                    const FluentDropdownButton<String>(
+                      dropdown: ExpressiveDropdownButton<String>(
                         label: 'Disabled',
                         hintText: 'Disabled hint',
                         showBadge: false,

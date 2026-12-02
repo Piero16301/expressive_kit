@@ -21,7 +21,7 @@ void main() {
     testWidgets('static + interactive + group in light and dark mode', (
       tester,
     ) async {
-      bool tapped = false;
+      var tapped = false;
       await tester.pumpWidget(
         _wrapFluent(
           Column(

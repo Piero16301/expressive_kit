@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 /// pista recta delgada con relleno de marca en modos determinado e
 /// indeterminado.
 class FluentLinearProgressIndicator extends StatefulWidget {
-  const FluentLinearProgressIndicator({
+  const new({
     this.value,
     this.width,
     this.height = 4,
@@ -146,7 +146,7 @@ class _FluentLinearProgressIndicatorState
 /// Indicador circular (Spinner) análogo de Microsoft Fluent 2 Web con anillo
 /// limpio continuo en modos determinado e indeterminado.
 class FluentCircularProgressIndicator extends StatefulWidget {
-  const FluentCircularProgressIndicator({
+  const new({
     this.value,
     this.size = 36,
     this.strokeWidth = 3,
@@ -240,7 +240,7 @@ class _FluentCircularProgressIndicatorState
 }
 
 class _FluentSpinnerPainter extends CustomPainter {
-  _FluentSpinnerPainter({
+  new({
     required this.value,
     required this.rotation,
     required this.activeColor,

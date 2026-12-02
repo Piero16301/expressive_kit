@@ -8,7 +8,7 @@ import 'package:material_ui/material_ui.dart';
 /// Elemento de lista análogo de Microsoft Fluent 2 Web con resaltado hover
 /// sutil, tipografía limpia y soporte para modal o switch integrado.
 class FluentListTile extends StatelessWidget {
-  const FluentListTile({
+  const new({
     required this.title,
     this.subtitle,
     this.leading,
@@ -31,7 +31,7 @@ class FluentListTile extends StatelessWidget {
        _showModalDragHandle = true,
        _showChevron = false;
 
-  const FluentListTile.modal({
+  const new modal({
     required this.title,
     this._modalTitle,
     List<Widget> Function(BuildContext modalContext)? modalItemsBuilder,
@@ -66,7 +66,7 @@ class FluentListTile extends StatelessWidget {
        _modalMaxHeightFraction = maxHeightFraction,
        _showModalDragHandle = showDragHandle;
 
-  factory FluentListTile.switchTile({
+  factory switchTile({
     required Widget title,
     required bool value,
     required ValueChanged<bool>? onChanged,
@@ -164,7 +164,7 @@ class FluentListTile extends StatelessWidget {
       effectiveTrailing = trailing;
     }
 
-    Widget buildTileBody(bool isHovered, bool isPressed) {
+    Widget buildTileBody({required bool isHovered, required bool isPressed}) {
       final bg = isPressed
           ? fluent.subtleBackgroundPressed
           : isHovered
@@ -223,10 +223,10 @@ class FluentListTile extends StatelessWidget {
     final mainTile = effectiveOnTap != null && enabled
         ? FluentPressable(
             onTap: effectiveOnTap,
-            builder: (context, isHovered, isPressed) =>
-                buildTileBody(isHovered, isPressed),
+            builder: (context, isHovered, {required isPressed}) =>
+                buildTileBody(isHovered: isHovered, isPressed: isPressed),
           )
-        : buildTileBody(false, false);
+        : buildTileBody(isHovered: false, isPressed: false);
 
     if (showSplitDivider && trailing != null && secondaryTrailing != null) {
       return IntrinsicHeight(

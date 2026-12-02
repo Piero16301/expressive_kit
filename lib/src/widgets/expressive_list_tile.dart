@@ -8,7 +8,7 @@ import 'package:material_ui/material_ui.dart';
 /// Badge circular icónico adaptativo que renderiza Material 3 Expressive o
 /// Microsoft Fluent 2 según [designSystem].
 class ExpressiveBadge extends StatelessWidget {
-  const ExpressiveBadge({
+  const new({
     required this.icon,
     this.backgroundColor,
     this.foregroundColor,
@@ -50,7 +50,7 @@ class ExpressiveBadge extends StatelessWidget {
 /// Elemento de lista (ListTile) adaptativo que renderiza Material 3 Expressive
 /// o Microsoft Fluent 2 según [designSystem].
 class ExpressiveListTile extends StatelessWidget {
-  const ExpressiveListTile({
+  const new({
     required this.title,
     this.subtitle,
     this.leading,
@@ -74,7 +74,7 @@ class ExpressiveListTile extends StatelessWidget {
   /// Constructor que abre automáticamente un [showExpressiveModalBottomSheet]
   /// al tocar el elemento. Ideal para filas de configuración agrupadas dentro
   /// de un [ExpressiveCardGroup].
-  const ExpressiveListTile.modal({
+  const new modal({
     required this.title,
     this._modalTitle,
     List<Widget> Function(BuildContext modalContext)? modalItemsBuilder,
@@ -108,7 +108,7 @@ class ExpressiveListTile extends StatelessWidget {
        _showModalDragHandle = showDragHandle;
 
   /// Constructor con switch integrado en la posición trailing.
-  factory ExpressiveListTile.switchTile({
+  factory switchTile({
     required Widget title,
     required bool value,
     required ValueChanged<bool>? onChanged,

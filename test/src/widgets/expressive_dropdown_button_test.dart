@@ -187,7 +187,6 @@ void main() {
                     label: 'Disabled Badge',
                     value: 'living_room',
                     enabled: false,
-                    showBadge: true,
                     items: sampleItems,
                     onChanged: (_) {},
                   ),
@@ -216,9 +215,12 @@ void main() {
     testWidgets(
       'instantiates non-const ExpressiveDropdownItem and handles unknown value',
       (tester) async {
-        final dynamicValue = 'dynamic_${1}';
+        const dynamicValue = 'dynamic_${1}';
         final items = [
-          ExpressiveDropdownItem<String>(value: dynamicValue, label: 'Dynamic'),
+          const ExpressiveDropdownItem<String>(
+            value: dynamicValue,
+            label: 'Dynamic',
+          ),
         ];
 
         await tester.pumpWidget(
@@ -243,12 +245,13 @@ void main() {
     testWidgets('dispatches to Fluent when designSystem is fluent', (
       tester,
     ) async {
+      final itemLabel = String.fromCharCode(65);
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
             body: ExpressiveDropdownButton<String>(
               label: 'Fluent Dropdown',
-              items: const [ExpressiveDropdownItem(value: 'a', label: 'A')],
+              items: [ExpressiveDropdownItem(value: 'a', label: itemLabel)],
               designSystem: ExpressiveDesignSystem.fluent,
               onChanged: (_) {},
             ),

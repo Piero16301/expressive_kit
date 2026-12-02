@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('AppPackageInfo', () {
-    final updateTime = DateTime.utc(2026, 10, 24, 12, 30, 0);
+    final updateTime = DateTime.utc(2026, 10, 24, 12, 30);
 
     final packageInfo = AppPackageInfo(
       appName: 'Expressive Showcase',
@@ -90,7 +90,7 @@ void main() {
       );
     });
 
-    test('fromJson handles fallback when fields or updateTime are invalid or missing', () {
+    test('fromJson handles fallback when fields or updateTime are invalid', () {
       final parsed = AppPackageInfo.fromJson(const {
         'updateTime': 'invalid-date-string',
       });
@@ -105,7 +105,7 @@ void main() {
     });
 
     test('copyWith updates specified fields and preserves others', () {
-      final newTime = DateTime.utc(2026, 11, 1);
+      final newTime = DateTime.utc(2026, 11);
       final updated = packageInfo.copyWith(
         version: '1.3.0',
         updateTime: newTime,

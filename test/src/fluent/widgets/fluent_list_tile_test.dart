@@ -19,7 +19,7 @@ Widget _wrapFluent(Widget child) {
 void main() {
   group('FluentListTile', () {
     testWidgets('modal, switchTile, disabled, hover/press', (tester) async {
-      bool switchVal = false;
+      var switchVal = false;
       await tester.pumpWidget(
         _wrapFluent(
           StatefulBuilder(

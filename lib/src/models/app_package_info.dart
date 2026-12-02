@@ -5,7 +5,7 @@ import 'package:equatable/equatable.dart';
 /// {@endtemplate}
 class AppPackageInfo extends Equatable {
   /// {@macro app_package_info}
-  const AppPackageInfo({
+  const new({
     required this.appName,
     required this.version,
     required this.buildNumber,
@@ -13,7 +13,7 @@ class AppPackageInfo extends Equatable {
   });
 
   /// Crea una instancia de [AppPackageInfo] a partir de un [Map].
-  factory AppPackageInfo.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     final rawUpdateTime = json['updateTime'];
     final DateTime parsedUpdateTime;
     if (rawUpdateTime is DateTime) {

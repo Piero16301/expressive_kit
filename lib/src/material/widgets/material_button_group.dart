@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Implementación Material 3 Expressive de [ExpressiveButtonGroup].
 class MaterialExpressiveButtonGroup<T> extends StatelessWidget {
-  const MaterialExpressiveButtonGroup({
+  const new({
     required this.items,
     required this.selectedValue,
     required this.onSelected,

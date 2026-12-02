@@ -5,11 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Elemento para un grupo de botones [ExpressiveButtonGroup].
 class ExpressiveButtonGroupItem<T> {
-  const ExpressiveButtonGroupItem({
-    required this.value,
-    required this.label,
-    this.icon,
-  });
+  const new({required this.value, required this.label, this.icon});
 
   final T value;
   final String label;
@@ -19,7 +15,7 @@ class ExpressiveButtonGroupItem<T> {
 /// Grupo de botones conectados adaptativo que renderiza Material 3 Expressive o
 /// Microsoft Fluent 2 según [designSystem].
 class ExpressiveButtonGroup<T> extends StatelessWidget {
-  const ExpressiveButtonGroup({
+  const new({
     required this.items,
     required this.selectedValue,
     required this.onSelected,

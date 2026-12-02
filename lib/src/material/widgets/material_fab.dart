@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Implementación Material 3 Expressive de [ExpressiveFab].
 class MaterialExpressiveFab extends StatelessWidget {
-  const MaterialExpressiveFab({
+  const new({
     required this.icon,
     this.onPressed,
     this.size = ExpressiveFabSize.regular,
@@ -80,7 +80,7 @@ class MaterialExpressiveFab extends StatelessWidget {
 
 /// Implementación Material 3 Expressive de [ExpressiveExtendedFab].
 class MaterialExpressiveExtendedFab extends StatelessWidget {
-  const MaterialExpressiveExtendedFab({
+  const new({
     required this.label,
     required this.icon,
     this.onPressed,

@@ -32,7 +32,7 @@ void main() {
     ) async {
       for (final brightness in [Brightness.light, Brightness.dark]) {
         for (final type in ExpressiveSnackBarType.values) {
-          bool actionCalled = false;
+          var actionCalled = false;
           await tester.pumpWidget(
             _wrapFluent(
               Builder(

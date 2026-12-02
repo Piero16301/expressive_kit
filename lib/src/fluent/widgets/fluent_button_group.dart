@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 /// (`Icon before` + texto, estilo `Subtle`, altura de 44px, fondo sutil en la
 /// pestaña activa e indicador inferior de marca de 3px).
 class FluentButtonGroup<T> extends StatelessWidget {
-  const FluentButtonGroup({
+  const new({
     required this.items,
     required this.selectedValue,
     required this.onSelected,
@@ -49,7 +49,7 @@ class FluentButtonGroup<T> extends StatelessWidget {
 
           final tab = FluentPressable(
             onTap: () => onSelected(item.value),
-            builder: (context, isHovered, isPressed) {
+            builder: (context, isHovered, {required isPressed}) {
               final iconColor = isSelected
                   ? fluent.brandForeground
                   : isHovered || isPressed

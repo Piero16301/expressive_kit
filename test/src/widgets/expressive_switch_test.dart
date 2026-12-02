@@ -7,7 +7,7 @@ void main() {
     testWidgets('toggles value when tapped and animates on widget update', (
       tester,
     ) async {
-      bool currentVal = false;
+      var currentVal = false;
 
       await tester.pumpWidget(
         MaterialApp(

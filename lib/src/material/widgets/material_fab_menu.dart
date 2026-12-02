@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Implementación Material 3 Expressive de [ExpressiveFabMenu].
 class MaterialExpressiveFabMenu extends StatefulWidget {
-  const MaterialExpressiveFabMenu({
+  const new({
     required this.items,
     required this.mainIcon,
     required this.closeIcon,

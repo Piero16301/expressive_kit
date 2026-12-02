@@ -6,7 +6,7 @@ import 'package:material_ui/material_ui.dart';
 /// Botón de opción (Radio Button) adaptativo que renderiza Material 3
 /// Expressive o Microsoft Fluent 2 según [designSystem].
 class ExpressiveRadioButton<T> extends StatelessWidget {
-  const ExpressiveRadioButton({
+  const new({
     required this.value,
     required this.groupValue,
     required this.onChanged,

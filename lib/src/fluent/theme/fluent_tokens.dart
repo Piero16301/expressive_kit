@@ -17,8 +17,8 @@ abstract final class FluentTokens {
   static const Duration durationNormal = Duration(milliseconds: 200);
   static const Duration durationSlow = Duration(milliseconds: 300);
 
-  static const Curve curveEasyEase = Cubic(0.33, 0.0, 0.67, 1.0);
-  static const Curve curveDecelerateMid = Cubic(0.0, 0.0, 0.0, 1.0);
+  static const Curve curveEasyEase = Cubic(0.33, 0, 0.67, 1);
+  static const Curve curveDecelerateMid = Cubic(0, 0, 0, 1);
 
   /// Sombra sutil de elevación 2 (Fluent 2 `shadow2`).
   static List<BoxShadow> shadow2(Brightness brightness) {
@@ -32,7 +32,6 @@ abstract final class FluentTokens {
       BoxShadow(
         color: Colors.black.withValues(alpha: isDark ? 0.24 : 0.14),
         blurRadius: 2,
-        offset: Offset.zero,
       ),
     ];
   }
@@ -49,7 +48,6 @@ abstract final class FluentTokens {
       BoxShadow(
         color: Colors.black.withValues(alpha: isDark ? 0.24 : 0.12),
         blurRadius: 2,
-        offset: Offset.zero,
       ),
     ];
   }
@@ -66,7 +64,6 @@ abstract final class FluentTokens {
       BoxShadow(
         color: Colors.black.withValues(alpha: isDark ? 0.24 : 0.12),
         blurRadius: 1,
-        offset: Offset.zero,
       ),
     ];
   }
@@ -83,12 +80,12 @@ abstract final class FluentTokens {
       BoxShadow(
         color: Colors.black.withValues(alpha: isDark ? 0.24 : 0.12),
         blurRadius: 2,
-        offset: Offset.zero,
       ),
     ];
   }
 
-  /// Sombra de elevación 64 para diálogos y hojas modales (Fluent 2 `shadow64`).
+  /// Sombra de elevación 64 para diálogos y hojas modales (Fluent 2
+  /// `shadow64`).
   static List<BoxShadow> shadow64(Brightness brightness) {
     final isDark = brightness == Brightness.dark;
     return [
@@ -100,7 +97,6 @@ abstract final class FluentTokens {
       BoxShadow(
         color: Colors.black.withValues(alpha: isDark ? 0.40 : 0.20),
         blurRadius: 8,
-        offset: Offset.zero,
       ),
     ];
   }
@@ -109,7 +105,7 @@ abstract final class FluentTokens {
 /// Tokens semánticos de color para Microsoft Fluent 2 Web adaptados al
 /// [ColorScheme] y [Brightness] del tema actual.
 class FluentColors {
-  const FluentColors({
+  const new({
     required this.brightness,
     required this.neutralBackground1,
     required this.neutralBackground1Hover,
@@ -139,7 +135,7 @@ class FluentColors {
     required this.dangerForeground,
   });
 
-  factory FluentColors.of(BuildContext context) {
+  factory of(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final brightness = theme.brightness;

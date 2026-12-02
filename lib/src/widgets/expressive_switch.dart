@@ -6,7 +6,7 @@ import 'package:material_ui/material_ui.dart';
 /// Interruptor adaptativo que renderiza Material 3 Expressive o Microsoft
 /// Fluent 2 según [designSystem].
 class ExpressiveSwitch extends StatelessWidget {
-  const ExpressiveSwitch({
+  const new({
     required this.value,
     required this.onChanged,
     this.activeThumbIcon,

@@ -1,11 +1,11 @@
-import 'package:expressive_kit/src/widgets/widgets.dart';
 import 'package:expressive_kit/src/shared/radio_base.dart';
+import 'package:expressive_kit/src/widgets/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Implementación Material 3 Expressive de [ExpressiveRadioButton] (sin física
 /// de resorte).
 class MaterialExpressiveRadioButton<T> extends ExpressiveBaseRadioButton<T> {
-  const MaterialExpressiveRadioButton({required super.radio, super.key});
+  const new({required super.radio, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +42,7 @@ class MaterialExpressiveRadioButton<T> extends ExpressiveBaseRadioButton<T> {
 }
 
 class _MaterialRadioButtonView extends StatefulWidget {
-  const _MaterialRadioButtonView({
+  const new({
     required this.isSelected,
     required this.isEnabled,
     required this.selectedColor,

@@ -428,7 +428,7 @@ void main() {
       }
 
       await tester.pumpWidget(
-        MaterialApp(
+        const MaterialApp(
           home: Scaffold(
             body: SingleChildScrollView(
               child: Column(
@@ -436,7 +436,7 @@ void main() {
                   ExpressiveDatePickerDialog(
                     designSystem: ExpressiveDesignSystem.fluent,
                   ),
-                  const ExpressiveDatePickerDialog(
+                  ExpressiveDatePickerDialog(
                     designSystem: ExpressiveDesignSystem.material,
                   ),
                 ],

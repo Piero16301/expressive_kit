@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 class _TestRadio<T> extends ExpressiveBaseRadioButton<T> {
-  const _TestRadio({required super.radio});
+  const new({required super.radio});
 
   @override
   Widget build(BuildContext context) {
@@ -35,8 +35,8 @@ void main() {
                       onChanged: (v) => setState(() => selected = v),
                     ),
                   ),
-                  _TestRadio<String>(
-                    radio: const ExpressiveRadioButton<String>(
+                  const _TestRadio<String>(
+                    radio: ExpressiveRadioButton<String>(
                       value: 'b',
                       groupValue: 'a',
                       onChanged: null,

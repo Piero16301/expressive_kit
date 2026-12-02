@@ -10,7 +10,7 @@ import 'package:material_ui/material_ui.dart';
 /// Selector desplegable análogo de Microsoft Fluent 2 Web con borde de 4px,
 /// línea inferior de acento y menú de opciones con indicador lateral de marca.
 class FluentDropdownButton<T> extends StatelessWidget {
-  const FluentDropdownButton({required this.dropdown, super.key});
+  const new({required this.dropdown, super.key});
 
   final ExpressiveDropdownButton<T> dropdown;
 
@@ -165,7 +165,7 @@ class FluentDropdownButton<T> extends StatelessWidget {
     final trigger = FluentPressable(
       enabled: _isInteractive,
       onTap: _isInteractive ? () => _showPickerModal(context) : null,
-      builder: (context, isHovered, isPressed) {
+      builder: (context, isHovered, {required isPressed}) {
         final bg = !_isInteractive
             ? fluent.neutralBackgroundDisabled
             : isPressed

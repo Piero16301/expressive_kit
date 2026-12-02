@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Implementación Material 3 Expressive de [ExpressiveListTile].
 class MaterialExpressiveListTile extends StatelessWidget {
-  const MaterialExpressiveListTile({
+  const new({
     required this.title,
     this.subtitle,
     this.leading,
@@ -25,7 +25,7 @@ class MaterialExpressiveListTile extends StatelessWidget {
        showModalDragHandle = true,
        showChevron = false;
 
-  const MaterialExpressiveListTile.modal({
+  const new modal({
     required this.title,
     this.modalTitle,
     this.modalItemsBuilder,

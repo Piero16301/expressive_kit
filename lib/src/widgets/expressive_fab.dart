@@ -9,11 +9,7 @@ enum ExpressiveFabSize {
   regular(size: 56, iconSize: 24, borderRadius: 16),
   large(size: 96, iconSize: 36, borderRadius: 28);
 
-  const ExpressiveFabSize({
-    required this.size,
-    required this.iconSize,
-    required this.borderRadius,
-  });
+  new({required this.size, required this.iconSize, required this.borderRadius});
 
   final double size;
   final double iconSize;
@@ -23,7 +19,7 @@ enum ExpressiveFabSize {
 /// Floating Action Button adaptativo que renderiza Material 3 Expressive o
 /// Microsoft Fluent 2 según [designSystem].
 class ExpressiveFab extends StatelessWidget {
-  const ExpressiveFab({
+  const new({
     required this.icon,
     this.onPressed,
     this.size = ExpressiveFabSize.regular,
@@ -73,7 +69,7 @@ class ExpressiveFab extends StatelessWidget {
 /// Extended Floating Action Button adaptativo que renderiza Material 3
 /// Expressive o Microsoft Fluent 2 según [designSystem].
 class ExpressiveExtendedFab extends StatelessWidget {
-  const ExpressiveExtendedFab({
+  const new({
     required this.label,
     required this.icon,
     this.onPressed,

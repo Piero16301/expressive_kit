@@ -158,7 +158,7 @@ void main() {
         ),
       );
 
-      TextField textField = tester.widget<TextField>(find.byType(TextField));
+      var textField = tester.widget<TextField>(find.byType(TextField));
       expect(textField.obscureText, isTrue);
       expect(find.bySemanticsLabel('Show password'), findsOneWidget);
 
@@ -218,90 +218,82 @@ void main() {
       expect(find.bySemanticsLabel('Clear text'), findsNothing);
     });
 
-    testWidgets(
-      'handles didUpdateWidget controller, focusNode, and obscureText transitions',
-      (tester) async {
-        final externalController = TextEditingController(text: 'External');
-        final externalController2 = TextEditingController(text: 'Initial');
-        final externalFocusNode = FocusNode();
-        addTearDown(externalController.dispose);
-        addTearDown(externalController2.dispose);
-        addTearDown(externalFocusNode.dispose);
+    testWidgets('handles didUpdateWidget controller, focusNode, '
+        'and obscureText transitions', (tester) async {
+      final externalController = TextEditingController(text: 'External');
+      final externalController2 = TextEditingController(text: 'Initial');
+      final externalFocusNode = FocusNode();
+      addTearDown(externalController.dispose);
+      addTearDown(externalController2.dispose);
+      addTearDown(externalFocusNode.dispose);
 
-        await tester.pumpWidget(
-          MaterialApp(
-            theme: ExpressiveTheme.light(),
-            home: Scaffold(
-              body: ExpressiveTextFormField(
-                initialValue: 'Initial',
-                labelText: 'Dynamic',
-                obscureText: false,
-              ),
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: ExpressiveTheme.light(),
+          home: Scaffold(
+            body: ExpressiveTextFormField(
+              initialValue: 'Initial',
+              labelText: 'Dynamic',
             ),
           ),
-        );
+        ),
+      );
 
-        expect(find.text('Initial'), findsOneWidget);
+      expect(find.text('Initial'), findsOneWidget);
 
-        await tester.pumpWidget(
-          MaterialApp(
-            theme: ExpressiveTheme.light(),
-            home: Scaffold(
-              body: ExpressiveTextFormField(
-                controller: externalController,
-                focusNode: externalFocusNode,
-                labelText: 'Dynamic',
-                obscureText: true,
-              ),
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: ExpressiveTheme.light(),
+          home: Scaffold(
+            body: ExpressiveTextFormField(
+              controller: externalController,
+              focusNode: externalFocusNode,
+              labelText: 'Dynamic',
+              obscureText: true,
             ),
           ),
-        );
+        ),
+      );
 
-        TextField textField = tester.widget<TextField>(find.byType(TextField));
-        expect(textField.controller, externalController);
-        expect(textField.focusNode, externalFocusNode);
-        expect(textField.obscureText, isTrue);
+      var textField = tester.widget<TextField>(find.byType(TextField));
+      expect(textField.controller, externalController);
+      expect(textField.focusNode, externalFocusNode);
+      expect(textField.obscureText, isTrue);
 
-        await tester.enterText(find.byType(TextField), 'Typed');
-        await tester.pump();
+      await tester.enterText(find.byType(TextField), 'Typed');
+      await tester.pump();
 
-        await tester.pumpWidget(
-          MaterialApp(
-            theme: ExpressiveTheme.light(),
-            home: Scaffold(
-              body: ExpressiveTextFormField(
-                controller: externalController2,
-                focusNode: externalFocusNode,
-                labelText: 'Dynamic',
-                obscureText: true,
-              ),
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: ExpressiveTheme.light(),
+          home: Scaffold(
+            body: ExpressiveTextFormField(
+              controller: externalController2,
+              focusNode: externalFocusNode,
+              labelText: 'Dynamic',
+              obscureText: true,
             ),
           ),
-        );
+        ),
+      );
 
-        textField = tester.widget<TextField>(find.byType(TextField));
-        expect(textField.controller, externalController2);
-        expect(textField.controller!.text, 'Initial');
+      textField = tester.widget<TextField>(find.byType(TextField));
+      expect(textField.controller, externalController2);
+      expect(textField.controller!.text, 'Initial');
 
-        await tester.pumpWidget(
-          MaterialApp(
-            theme: ExpressiveTheme.light(),
-            home: Scaffold(
-              body: ExpressiveTextFormField(
-                labelText: 'Dynamic',
-                obscureText: false,
-              ),
-            ),
-          ),
-        );
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: ExpressiveTheme.light(),
+          home: Scaffold(body: ExpressiveTextFormField(labelText: 'Dynamic')),
+        ),
+      );
 
-        textField = tester.widget<TextField>(find.byType(TextField));
-        expect(textField.controller, isNot(externalController2));
-        expect(textField.controller!.text, 'Initial');
-        expect(textField.focusNode, isNot(externalFocusNode));
-        expect(textField.obscureText, isFalse);
-      },
-    );
+      textField = tester.widget<TextField>(find.byType(TextField));
+      expect(textField.controller, isNot(externalController2));
+      expect(textField.controller!.text, 'Initial');
+      expect(textField.focusNode, isNot(externalFocusNode));
+      expect(textField.obscureText, isFalse);
+    });
 
     testWidgets(
       'renders disabled and error states for outlined and tonal variants',

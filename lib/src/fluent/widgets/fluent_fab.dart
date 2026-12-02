@@ -6,7 +6,7 @@ import 'package:material_ui/material_ui.dart';
 /// Botón flotante análogo de Microsoft Fluent 2 Web con esquinas de 8px
 /// (`radiusLarge`), sombra `shadow16` y estados hover/pressed de marca.
 class FluentFab extends StatelessWidget {
-  const FluentFab({
+  const new({
     required this.icon,
     this.onPressed,
     this.size = ExpressiveFabSize.regular,
@@ -40,7 +40,7 @@ class FluentFab extends StatelessWidget {
     final widgetTree = FluentPressable(
       enabled: isEnabled,
       onTap: onPressed,
-      builder: (context, isHovered, isPressed) {
+      builder: (context, isHovered, {required isPressed}) {
         final bg =
             backgroundColor ??
             (!isEnabled
@@ -83,7 +83,7 @@ class FluentFab extends StatelessWidget {
 /// Extended Floating Action Button análogo de Microsoft Fluent 2 Web con
 /// esquinas de 8px (`radiusLarge`), etiqueta SemiBold y sombra `shadow16`.
 class FluentExtendedFab extends StatelessWidget {
-  const FluentExtendedFab({
+  const new({
     required this.label,
     required this.icon,
     this.onPressed,
@@ -114,7 +114,7 @@ class FluentExtendedFab extends StatelessWidget {
     final widgetTree = FluentPressable(
       enabled: isEnabled,
       onTap: onPressed,
-      builder: (context, isHovered, isPressed) {
+      builder: (context, isHovered, {required isPressed}) {
         final bg =
             backgroundColor ??
             (!isEnabled

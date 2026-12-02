@@ -19,7 +19,7 @@ Widget _wrapFluent(Widget child) {
 void main() {
   group('FluentCarousel', () {
     testWidgets('prev/next, dots, scroll, and item tap', (tester) async {
-      bool itemTapped = false;
+      var itemTapped = false;
       await tester.pumpWidget(
         _wrapFluent(
           SizedBox(

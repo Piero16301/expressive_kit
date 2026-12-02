@@ -49,7 +49,7 @@ enum ExpressiveButtonSize {
     pressedRadius: 16,
   );
 
-  const ExpressiveButtonSize({
+  new({
     required this.height,
     required this.iconSize,
     required this.horizontalPadding,
@@ -69,7 +69,7 @@ enum ExpressiveButtonSize {
 /// Botón adaptativo que renderiza Material 3 Expressive o Microsoft Fluent 2
 /// según [designSystem].
 class ExpressiveButton extends StatelessWidget {
-  const ExpressiveButton({
+  const new({
     required this.label,
     this.onPressed,
     this.variant = ExpressiveButtonVariant.filled,
@@ -85,7 +85,7 @@ class ExpressiveButton extends StatelessWidget {
     super.key,
   });
 
-  const ExpressiveButton.filled({
+  const new filled({
     required this.label,
     this.onPressed,
     this.size = ExpressiveButtonSize.medium,
@@ -100,7 +100,7 @@ class ExpressiveButton extends StatelessWidget {
     super.key,
   }) : variant = ExpressiveButtonVariant.filled;
 
-  const ExpressiveButton.tonal({
+  const new tonal({
     required this.label,
     this.onPressed,
     this.size = ExpressiveButtonSize.medium,
@@ -115,7 +115,7 @@ class ExpressiveButton extends StatelessWidget {
     super.key,
   }) : variant = ExpressiveButtonVariant.tonal;
 
-  const ExpressiveButton.outlined({
+  const new outlined({
     required this.label,
     this.onPressed,
     this.size = ExpressiveButtonSize.medium,
@@ -130,7 +130,7 @@ class ExpressiveButton extends StatelessWidget {
     super.key,
   }) : variant = ExpressiveButtonVariant.outlined;
 
-  const ExpressiveButton.elevated({
+  const new elevated({
     required this.label,
     this.onPressed,
     this.size = ExpressiveButtonSize.medium,
@@ -145,7 +145,7 @@ class ExpressiveButton extends StatelessWidget {
     super.key,
   }) : variant = ExpressiveButtonVariant.elevated;
 
-  const ExpressiveButton.text({
+  const new text({
     required this.label,
     this.onPressed,
     this.size = ExpressiveButtonSize.medium,

@@ -6,7 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Implementación Material 3 Expressive de [ExpressiveSlider].
 class MaterialExpressiveSlider extends ExpressiveBaseSlider {
-  const MaterialExpressiveSlider({required super.slider, super.key});
+  const new({required super.slider, super.key});
 
   @override
   State<MaterialExpressiveSlider> createState() =>

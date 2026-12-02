@@ -62,7 +62,7 @@ abstract final class MaterialExpressiveSnackBar {
     final hasTrailingAction =
         (actionLabel != null && onAction != null) || showCloseIcon;
 
-    final Widget? leadingIcon = !showIcon
+    final leadingIcon = !showIcon
         ? null
         : icon ??
               (defaultIconData != null

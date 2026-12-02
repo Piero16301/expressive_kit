@@ -6,16 +6,17 @@ void main() {
   group('ExpressiveButtonGroup', () {
     testWidgets('renders items with and without icons', (tester) async {
       int? selected;
+      final firstLabel = 'Option ${selected ?? 1}';
       final items = [
         ExpressiveButtonGroupItem<int>(
           value: 1,
-          label: 'Option 1',
+          label: firstLabel,
           icon: const Icon(Icons.star),
         ),
-        ExpressiveButtonGroupItem<int>(
+        const ExpressiveButtonGroupItem<int>(
           value: 2,
           label: 'Option 2',
-          icon: const Icon(Icons.circle),
+          icon: Icon(Icons.circle),
         ),
       ];
 
@@ -53,12 +54,12 @@ void main() {
       (tester) async {
         String? selected;
         final items = [
-          ExpressiveButtonGroupItem<String>(
+          const ExpressiveButtonGroupItem<String>(
             value: 'A',
             label: 'Item A',
-            icon: const Icon(Icons.check),
+            icon: Icon(Icons.check),
           ),
-          ExpressiveButtonGroupItem<String>(value: 'B', label: 'Item B'),
+          const ExpressiveButtonGroupItem<String>(value: 'B', label: 'Item B'),
         ];
 
         await tester.pumpWidget(

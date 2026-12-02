@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Elemento para [ExpressiveCarousel].
 class ExpressiveCarouselItem {
-  const ExpressiveCarouselItem({required this.child, this.onTap});
+  const new({required this.child, this.onTap});
 
   final Widget child;
   final VoidCallback? onTap;
@@ -14,7 +14,7 @@ class ExpressiveCarouselItem {
 /// Carrusel adaptativo que renderiza Material 3 Expressive o Microsoft Fluent 2
 /// según [designSystem].
 class ExpressiveCarousel extends StatelessWidget {
-  const ExpressiveCarousel({
+  const new({
     required this.items,
     this.itemExtent = 220,
     this.height = 180,

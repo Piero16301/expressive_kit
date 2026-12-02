@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Destino de navegación para [ExpressiveNavigationBar].
 class ExpressiveNavigationDestination {
-  const ExpressiveNavigationDestination({
+  const new({
     required this.icon,
     required this.label,
     this.selectedIcon,
@@ -20,10 +20,11 @@ class ExpressiveNavigationDestination {
   final bool showBadgeDot;
 }
 
-/// Barra de navegación inferior adaptativa que renderiza Material 3 Expressive o
+/// Barra de navegación inferior adaptativa que renderiza Material 3 Expressive
+/// o
 /// Microsoft Fluent 2 según [designSystem].
 class ExpressiveNavigationBar extends StatelessWidget {
-  const ExpressiveNavigationBar({
+  const new({
     required this.destinations,
     required this.selectedIndex,
     required this.onDestinationSelected,

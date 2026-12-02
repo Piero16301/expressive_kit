@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 /// borde `neutralStrokeAccessible` cuando está apagado y relleno sólido de
 /// marca cuando está encendido.
 class FluentSwitch extends StatefulWidget {
-  const FluentSwitch({
+  const new({
     required this.value,
     required this.onChanged,
     this.activeThumbIcon,
@@ -86,7 +86,7 @@ class _FluentSwitchState extends State<FluentSwitch>
     return FluentPressable(
       enabled: isEnabled,
       onTap: isEnabled ? () => widget.onChanged!(!widget.value) : null,
-      builder: (context, isHovered, isPressed) {
+      builder: (context, isHovered, {required isPressed}) {
         final activeTrack =
             widget.activeTrackColor ??
             (isPressed

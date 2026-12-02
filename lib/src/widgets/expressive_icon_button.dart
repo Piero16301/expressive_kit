@@ -15,10 +15,7 @@ enum ExpressiveIconButtonSize {
   medium(diameter: 40, iconSize: 24),
   large(diameter: 56, iconSize: 24);
 
-  const ExpressiveIconButtonSize({
-    required this.diameter,
-    required this.iconSize,
-  });
+  new({required this.diameter, required this.iconSize});
 
   final double diameter;
   final double iconSize;
@@ -27,7 +24,7 @@ enum ExpressiveIconButtonSize {
 /// Botón de icono adaptativo que renderiza Material 3 Expressive o Microsoft
 /// Fluent 2 según [designSystem].
 class ExpressiveIconButton extends StatelessWidget {
-  const ExpressiveIconButton({
+  const new({
     required this.icon,
     this.onPressed,
     this.shape = ExpressiveIconButtonShape.circle,
@@ -42,7 +39,7 @@ class ExpressiveIconButton extends StatelessWidget {
     super.key,
   });
 
-  const ExpressiveIconButton.circle({
+  const new circle({
     required this.icon,
     this.onPressed,
     this.variant = ExpressiveIconButtonVariant.standard,
@@ -56,7 +53,7 @@ class ExpressiveIconButton extends StatelessWidget {
     super.key,
   }) : shape = ExpressiveIconButtonShape.circle;
 
-  const ExpressiveIconButton.squircle({
+  const new squircle({
     required this.icon,
     this.onPressed,
     this.variant = ExpressiveIconButtonVariant.standard,

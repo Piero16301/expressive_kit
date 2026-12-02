@@ -12,7 +12,7 @@ import 'package:material_ui/material_ui.dart';
 /// Diálogo de calendario análogo de Microsoft Fluent 2 Web con esquinas de 8px,
 /// sombra `shadow64`, celdas de 4px y selección de marca.
 class FluentDatePickerDialog extends ExpressiveBaseDatePickerDialog {
-  const FluentDatePickerDialog({
+  const new({
     super.mode,
     super.initialDate,
     super.initialStartDate,
@@ -342,7 +342,6 @@ class _FluentDatePickerDialogState
                       ),
                       const SizedBox(width: 8),
                       FluentButton(
-                        variant: ExpressiveButtonVariant.filled,
                         onPressed: canConfirm ? onConfirm : null,
                         label: widget.confirmLabel ?? l10n.okButtonLabel,
                       ),

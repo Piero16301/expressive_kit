@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Implementación Material 3 Expressive de [ExpressiveSplitButton].
 class MaterialExpressiveSplitButton extends StatelessWidget {
-  const MaterialExpressiveSplitButton({
+  const new({
     required this.label,
     required this.onPressed,
     required this.onTrailingPressed,
@@ -179,7 +179,7 @@ class MaterialExpressiveSplitButton extends StatelessWidget {
 }
 
 class _SplitTrailingSegment extends StatefulWidget {
-  const _SplitTrailingSegment({
+  const new({
     required this.width,
     required this.height,
     required this.restRadius,

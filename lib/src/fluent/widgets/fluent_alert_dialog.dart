@@ -8,7 +8,7 @@ import 'package:material_ui/material_ui.dart';
 /// sombra `shadow64`, título alineado a la izquierda y botones alineados a la
 /// derecha.
 class FluentAlertDialog extends StatelessWidget {
-  const FluentAlertDialog({required this.dialog, super.key});
+  const new({required this.dialog, super.key});
 
   final ExpressiveAlertDialog dialog;
 
@@ -25,7 +25,7 @@ class FluentAlertDialog extends StatelessWidget {
     final effectiveMaxWidth =
         dialog.maxWidth ?? (dialog.isForm ? 520.0 : 440.0);
 
-    final Widget? bodyContent =
+    final bodyContent =
         dialog.child ??
         (dialog.content != null
             ? Text(

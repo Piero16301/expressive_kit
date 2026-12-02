@@ -6,7 +6,7 @@ import 'package:material_ui/material_ui.dart';
 /// Contenedor individual redondeado adaptativo que renderiza Material 3
 /// Expressive o Microsoft Fluent 2 según [designSystem].
 class ExpressiveCard extends StatelessWidget {
-  const ExpressiveCard({
+  const new({
     required this.child,
     this.backgroundColor,
     this.borderRadius,
@@ -52,7 +52,7 @@ class ExpressiveCard extends StatelessWidget {
 /// Grupo de tarjetas o lista segmentada adaptativa que renderiza Material 3
 /// Expressive o Microsoft Fluent 2 según [designSystem].
 class ExpressiveCardGroup extends StatelessWidget {
-  const ExpressiveCardGroup({
+  const new({
     required this.children,
     this.title,
     this.backgroundColor,

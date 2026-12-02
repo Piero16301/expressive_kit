@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 /// (`radiusLarge`), borde sutil y sombra `shadow4` (elevada a `shadow8` al
 /// pasar el cursor si es interactiva).
 class FluentCard extends StatelessWidget {
-  const FluentCard({
+  const new({
     required this.child,
     this.backgroundColor,
     this.borderRadius,
@@ -51,7 +51,7 @@ class FluentCard extends StatelessWidget {
       padding: margin,
       child: FluentPressable(
         onTap: onTap,
-        builder: (context, isHovered, isPressed) {
+        builder: (context, isHovered, {required isPressed}) {
           final bg = isPressed
               ? fluent.neutralBackground1Pressed
               : isHovered
@@ -82,7 +82,7 @@ class FluentCard extends StatelessWidget {
 /// Grupo de tarjetas o lista segmentada de Microsoft Fluent 2 Web con esquinas
 /// de 8px, borde sutil `neutralStroke2` y divisores horizontales de 1px.
 class FluentCardGroup extends StatelessWidget {
-  const FluentCardGroup({required this.card, super.key});
+  const new({required this.card, super.key});
 
   final ExpressiveCardGroup card;
 

@@ -32,7 +32,7 @@ Widget buildMaterialExpressiveTextFormField({
   Color defaultBg;
   Color defaultFocusedBg;
   Color defaultBorder;
-  final Color defaultFocusedBorder = colorScheme.primary;
+  final defaultFocusedBorder = colorScheme.primary;
 
   switch (field.variant) {
     case ExpressiveTextFormFieldVariant.filled:

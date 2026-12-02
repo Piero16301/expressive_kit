@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Implementación Material 3 Expressive de [ExpressiveSwitch].
 class MaterialExpressiveSwitch extends StatefulWidget {
-  const MaterialExpressiveSwitch({
+  const new({
     required this.value,
     required this.onChanged,
     this.activeThumbIcon,

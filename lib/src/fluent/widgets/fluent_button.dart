@@ -3,10 +3,11 @@ import 'package:expressive_kit/src/fluent/theme/fluent_tokens.dart';
 import 'package:expressive_kit/src/widgets/expressive_button.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Botón análogo de Microsoft Fluent 2 Web con esquinas de 4px (`radiusMedium`),
+/// Botón análogo de Microsoft Fluent 2 Web con esquinas de 4px
+/// (`radiusMedium`),
 /// estados hover/pressed nítidos y alturas estandarizadas de escritorio.
 class FluentButton extends StatelessWidget {
-  const FluentButton({
+  const new({
     required this.label,
     this.onPressed,
     this.variant = ExpressiveButtonVariant.filled,
@@ -21,7 +22,7 @@ class FluentButton extends StatelessWidget {
     super.key,
   });
 
-  const FluentButton.filled({
+  const new filled({
     required this.label,
     this.onPressed,
     this.size = ExpressiveButtonSize.medium,
@@ -35,7 +36,7 @@ class FluentButton extends StatelessWidget {
     super.key,
   }) : variant = ExpressiveButtonVariant.filled;
 
-  const FluentButton.tonal({
+  const new tonal({
     required this.label,
     this.onPressed,
     this.size = ExpressiveButtonSize.medium,
@@ -49,7 +50,7 @@ class FluentButton extends StatelessWidget {
     super.key,
   }) : variant = ExpressiveButtonVariant.tonal;
 
-  const FluentButton.outlined({
+  const new outlined({
     required this.label,
     this.onPressed,
     this.size = ExpressiveButtonSize.medium,
@@ -63,7 +64,7 @@ class FluentButton extends StatelessWidget {
     super.key,
   }) : variant = ExpressiveButtonVariant.outlined;
 
-  const FluentButton.elevated({
+  const new elevated({
     required this.label,
     this.onPressed,
     this.size = ExpressiveButtonSize.medium,
@@ -77,7 +78,7 @@ class FluentButton extends StatelessWidget {
     super.key,
   }) : variant = ExpressiveButtonVariant.elevated;
 
-  const FluentButton.text({
+  const new text({
     required this.label,
     this.onPressed,
     this.size = ExpressiveButtonSize.medium,
@@ -125,7 +126,7 @@ class FluentButton extends StatelessWidget {
     return FluentPressable(
       enabled: _isEnabled,
       onTap: onPressed,
-      builder: (context, isHovered, isPressed) {
+      builder: (context, isHovered, {required isPressed}) {
         final (bg, fg, borderColor, shadows) = _resolveVisuals(
           fluent: fluent,
           isHovered: isHovered,

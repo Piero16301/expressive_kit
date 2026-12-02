@@ -9,7 +9,7 @@ void main() {
     testWidgets('badges, hover, press, and destination selection', (
       tester,
     ) async {
-      int navIndex = 0;
+      var navIndex = 0;
       await tester.pumpWidget(
         MaterialApp(
           home: ExpressiveDesignSystemScope(

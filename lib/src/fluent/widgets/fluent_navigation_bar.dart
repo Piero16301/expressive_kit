@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 /// Barra de navegación análoga de Microsoft Fluent 2 Web con borde superior
 /// `neutralStroke2`, resaltado hover de 4px e indicador inferior de marca.
 class FluentNavigationBar extends StatelessWidget {
-  const FluentNavigationBar({
+  const new({
     required this.destinations,
     required this.selectedIndex,
     required this.onDestinationSelected,
@@ -52,7 +52,7 @@ class FluentNavigationBar extends StatelessWidget {
               return Expanded(
                 child: FluentPressable(
                   onTap: () => onDestinationSelected(index),
-                  builder: (context, isHovered, isPressed) {
+                  builder: (context, isHovered, {required isPressed}) {
                     final itemBg = isPressed
                         ? fluent.subtleBackgroundPressed
                         : isHovered

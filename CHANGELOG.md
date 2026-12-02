@@ -1,3 +1,12 @@
+## 2.0.1
+
+* **Static Analysis & Lint Compliance (`Flutter 3.50.1` / `very_good_analysis`)**:
+  * Resolved all 311 analyzer issues across `lib/`, `test/`, and `pubspec.yaml` without adding any `// ignore:` directives.
+  * Updated `FluentPressable.builder` (`{required bool isPressed}`) and `FluentListTile` helpers to use named boolean parameters (`avoid_positional_boolean_parameters`).
+  * Added explicit `on Object` catch clauses, sorted dependencies alphabetically in `pubspec.yaml`, fixed doc-comment references, applied `dart fix` / `dart format`, and wrapped lines to 80 characters.
+* **Tests & Coverage**:
+  * Updated widget tests for runtime coverage of `const` constructors (`ExpressiveButtonGroupItem`, `ExpressiveDropdownItem`, `ExpressiveNavigationDestination`, `ExpressiveTopAppBar.large`, and `ExpressiveCircularProgressIndicator`), maintaining **100.00% line coverage** (`4961/4961` lines, 237 tests) with **0** `fvm flutter analyze` issues.
+
 ## 2.0.0
 
 * **Breaking Changes (`AppDeviceInfo`)**:

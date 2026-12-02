@@ -14,7 +14,6 @@ void main() {
             appBar: const FluentTopAppBar(
               appBar: ExpressiveTopAppBar(
                 title: Text('Top'),
-                centerTitle: true,
                 actions: [Icon(Icons.search)],
               ),
             ),

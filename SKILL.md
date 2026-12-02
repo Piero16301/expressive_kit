@@ -24,7 +24,7 @@ Ensure `pubspec.yaml` includes `expressive_kit` and `hugeicons`:
 dependencies:
   flutter:
     sdk: flutter
-  expressive_kit: ^2.0.0
+  expressive_kit: ^2.0.1
   hugeicons: ^4.4.0
 ```
 
@@ -177,7 +177,7 @@ final deviceInfo = AppDeviceInfo(
 
 final packageInfo = AppPackageInfo(
   appName: 'Expressive Showcase',
-  version: '2.0.0',
+  version: '2.0.1',
   buildNumber: '1',
   updateTime: DateTime.now(),
 );

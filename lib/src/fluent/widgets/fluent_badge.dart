@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 /// Badge icónico análogo de Microsoft Fluent 2 Web con fondo suavemente teñido
 /// y borde sutil.
 class FluentBadge extends StatelessWidget {
-  const FluentBadge({
+  const new({
     required this.icon,
     this.backgroundColor,
     this.foregroundColor,

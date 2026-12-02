@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 /// Primitiva interactiva de Microsoft Fluent 2 que provee estados `hover` y
 /// `pressed` precisos para escritorio y web, sin rebote elástico.
 class FluentPressable extends StatefulWidget {
-  const FluentPressable({
+  const new({
     required this.builder,
     this.onTap,
     this.onLongPress,
@@ -12,7 +12,11 @@ class FluentPressable extends StatefulWidget {
     super.key,
   });
 
-  final Widget Function(BuildContext context, bool isHovered, bool isPressed)
+  final Widget Function(
+    BuildContext context,
+    bool isHovered, {
+    required bool isPressed,
+  })
   builder;
   final VoidCallback? onTap;
   final VoidCallback? onLongPress;
@@ -70,7 +74,7 @@ class _FluentPressableState extends State<FluentPressable> {
         child: widget.builder(
           context,
           _isInteractive && _isHovered,
-          _isInteractive && _isPressed,
+          isPressed: _isInteractive && _isPressed,
         ),
       ),
     );

@@ -6,7 +6,7 @@ import 'package:material_ui/material_ui.dart';
 /// Botón de icono análogo de Microsoft Fluent 2 Web con estados hover/pressed,
 /// borde sutil y soporte para badge o punto de notificación.
 class FluentIconButton extends StatelessWidget {
-  const FluentIconButton({
+  const new({
     required this.icon,
     this.onPressed,
     this.shape = ExpressiveIconButtonShape.roundedRectangle,
@@ -20,7 +20,7 @@ class FluentIconButton extends StatelessWidget {
     super.key,
   });
 
-  const FluentIconButton.circle({
+  const new circle({
     required this.icon,
     this.onPressed,
     this.variant = ExpressiveIconButtonVariant.standard,
@@ -33,7 +33,7 @@ class FluentIconButton extends StatelessWidget {
     super.key,
   }) : shape = ExpressiveIconButtonShape.circle;
 
-  const FluentIconButton.squircle({
+  const new squircle({
     required this.icon,
     this.onPressed,
     this.variant = ExpressiveIconButtonVariant.standard,
@@ -70,7 +70,7 @@ class FluentIconButton extends StatelessWidget {
     final isEnabled = onPressed != null;
     final (diameter, iconSize) = _fluentMetrics;
 
-    final BorderRadius? borderRadius = switch (shape) {
+    final borderRadius = switch (shape) {
       ExpressiveIconButtonShape.circle => null,
       ExpressiveIconButtonShape.squircle => BorderRadius.circular(
         FluentTokens.radiusLarge,
@@ -83,7 +83,7 @@ class FluentIconButton extends StatelessWidget {
     Widget button = FluentPressable(
       enabled: isEnabled,
       onTap: onPressed,
-      builder: (context, isHovered, isPressed) {
+      builder: (context, isHovered, {required isPressed}) {
         final (bg, fg, borderColor) = _resolveVisuals(
           fluent: fluent,
           isEnabled: isEnabled,

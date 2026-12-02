@@ -121,7 +121,7 @@ void main() {
     });
 
     testWidgets('tap and drag interactions update value', (tester) async {
-      double currentVal = 0.5;
+      var currentVal = 0.5;
 
       await tester.pumpWidget(
         MaterialApp(
@@ -207,7 +207,7 @@ void main() {
     testWidgets('handles drag cancel and disabled state without onChanged', (
       tester,
     ) async {
-      double currentVal = 0.5;
+      var currentVal = 0.5;
 
       await tester.pumpWidget(
         MaterialApp(
@@ -276,98 +276,96 @@ void main() {
       expect(find.byType(ExpressiveSlider), findsOneWidget);
     });
 
-    testWidgets(
-      'invokes onChangeStart and onChangeEnd on drag, tap, cancel, and steppers',
-      (tester) async {
-        double currentVal = 50;
-        final starts = <double>[];
-        final ends = <double>[];
+    testWidgets('invokes onChangeStart and onChangeEnd on drag, tap, cancel, '
+        'and steppers', (tester) async {
+      double currentVal = 50;
+      final starts = <double>[];
+      final ends = <double>[];
 
-        await tester.pumpWidget(
-          MaterialApp(
-            home: Scaffold(
-              body: Center(
-                child: SizedBox(
-                  width: 300,
-                  child: StatefulBuilder(
-                    builder: (context, setState) {
-                      return ExpressiveSlider(
-                        value: currentVal,
-                        min: 0,
-                        max: 100,
-                        divisions: 10,
-                        onChangeStart: starts.add,
-                        onChanged: (val) => setState(() => currentVal = val),
-                        onChangeEnd: ends.add,
-                      );
-                    },
-                  ),
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Center(
+              child: SizedBox(
+                width: 300,
+                child: StatefulBuilder(
+                  builder: (context, setState) {
+                    return ExpressiveSlider(
+                      value: currentVal,
+                      min: 0,
+                      max: 100,
+                      divisions: 10,
+                      onChangeStart: starts.add,
+                      onChanged: (val) => setState(() => currentVal = val),
+                      onChangeEnd: ends.add,
+                    );
+                  },
                 ),
               ),
             ),
           ),
-        );
+        ),
+      );
 
-        // 1. Horizontal drag
-        final gestureFinder = find.descendant(
-          of: find.byType(LayoutBuilder),
-          matching: find.byType(GestureDetector),
-        );
-        await tester.drag(gestureFinder, const Offset(60, 0));
-        await tester.pumpAndSettle();
+      // 1. Horizontal drag
+      final gestureFinder = find.descendant(
+        of: find.byType(LayoutBuilder),
+        matching: find.byType(GestureDetector),
+      );
+      await tester.drag(gestureFinder, const Offset(60, 0));
+      await tester.pumpAndSettle();
 
-        expect(starts.length, 1);
-        expect(starts.first, 50);
-        expect(ends.length, 1);
-        expect(ends.first, currentVal);
+      expect(starts.length, 1);
+      expect(starts.first, 50);
+      expect(ends.length, 1);
+      expect(ends.first, currentVal);
 
-        // 2. Tap on track
-        starts.clear();
-        ends.clear();
-        final beforeTap = currentVal;
-        await tester.tapAt(
-          tester.getTopLeft(gestureFinder) + const Offset(40, 10),
-        );
-        await tester.pumpAndSettle();
+      // 2. Tap on track
+      starts.clear();
+      ends.clear();
+      final beforeTap = currentVal;
+      await tester.tapAt(
+        tester.getTopLeft(gestureFinder) + const Offset(40, 10),
+      );
+      await tester.pumpAndSettle();
 
-        expect(starts, [beforeTap]);
-        expect(ends, [currentVal]);
+      expect(starts, [beforeTap]);
+      expect(ends, [currentVal]);
 
-        // 3. Drag cancel
-        starts.clear();
-        ends.clear();
-        final beforeCancel = currentVal;
-        final gesture = await tester.startGesture(
-          tester.getCenter(gestureFinder),
-        );
-        await gesture.moveBy(const Offset(30, 0));
-        await tester.pump(const Duration(milliseconds: 50));
-        await gesture.cancel();
-        await tester.pumpAndSettle();
+      // 3. Drag cancel
+      starts.clear();
+      ends.clear();
+      final beforeCancel = currentVal;
+      final gesture = await tester.startGesture(
+        tester.getCenter(gestureFinder),
+      );
+      await gesture.moveBy(const Offset(30, 0));
+      await tester.pump(const Duration(milliseconds: 50));
+      await gesture.cancel();
+      await tester.pumpAndSettle();
 
-        expect(starts, [beforeCancel]);
-        expect(ends.length, 1);
+      expect(starts, [beforeCancel]);
+      expect(ends.length, 1);
 
-        // 4. Stepper buttons (- and +)
-        starts.clear();
-        ends.clear();
-        final beforeStepDown = currentVal;
-        await tester.tap(find.byType(ExpressiveIconButton).first);
-        await tester.pumpAndSettle();
+      // 4. Stepper buttons (- and +)
+      starts.clear();
+      ends.clear();
+      final beforeStepDown = currentVal;
+      await tester.tap(find.byType(ExpressiveIconButton).first);
+      await tester.pumpAndSettle();
 
-        expect(starts, [beforeStepDown]);
-        expect(ends, [currentVal]);
+      expect(starts, [beforeStepDown]);
+      expect(ends, [currentVal]);
 
-        starts.clear();
-        ends.clear();
-        final beforeStepUp = currentVal;
-        await tester.tap(find.byType(ExpressiveIconButton).last);
-        await tester.pumpAndSettle();
+      starts.clear();
+      ends.clear();
+      final beforeStepUp = currentVal;
+      await tester.tap(find.byType(ExpressiveIconButton).last);
+      await tester.pumpAndSettle();
 
-        expect(starts, [beforeStepUp]);
-        expect(ends, [currentVal]);
-      },
-    );
+      expect(starts, [beforeStepUp]);
+      expect(ends, [currentVal]);
+    });
 
     testWidgets('stepper buttons use custom step when provided', (
       tester,

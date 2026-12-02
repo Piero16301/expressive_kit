@@ -37,7 +37,6 @@ void main() {
               children: [
                 FluentIconButton.circle(
                   icon: const Icon(Icons.home),
-                  variant: ExpressiveIconButtonVariant.standard,
                   size: ExpressiveIconButtonSize.small,
                   tooltip: 'Home',
                   showBadgeDot: true,
@@ -46,7 +45,6 @@ void main() {
                 FluentIconButton.squircle(
                   icon: const Icon(Icons.star),
                   variant: ExpressiveIconButtonVariant.tonal,
-                  size: ExpressiveIconButtonSize.medium,
                   badgeText: '9',
                   onPressed: () {},
                 ),
@@ -61,15 +59,10 @@ void main() {
                   variant: ExpressiveIconButtonVariant.outlined,
                   onPressed: () {},
                 ),
-                const FluentIconButton(
-                  icon: Icon(Icons.block),
-                  variant: ExpressiveIconButtonVariant.standard,
-                  onPressed: null,
-                ),
+                const FluentIconButton(icon: Icon(Icons.block)),
                 const FluentIconButton(
                   icon: Icon(Icons.lock),
                   variant: ExpressiveIconButtonVariant.filled,
-                  onPressed: null,
                 ),
               ],
             ),

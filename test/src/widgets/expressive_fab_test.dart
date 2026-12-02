@@ -34,13 +34,8 @@ void main() {
                     elevation: 0,
                     backgroundColor: Colors.purple,
                     foregroundColor: Colors.white,
-                    onPressed: null, // disabled with custom colors
                   ),
-                  const ExpressiveFab(
-                    icon: Icon(Icons.check),
-                    size: ExpressiveFabSize.regular,
-                    onPressed: null, // disabled with default colors
-                  ),
+                  const ExpressiveFab(icon: Icon(Icons.check)),
                 ],
               ),
             ),
@@ -83,12 +78,10 @@ void main() {
                   height: 48,
                   backgroundColor: Colors.grey,
                   foregroundColor: Colors.black,
-                  onPressed: null,
                 ),
                 const ExpressiveExtendedFab(
                   label: 'Default Disabled',
                   icon: Icon(Icons.close),
-                  onPressed: null,
                 ),
               ],
             ),

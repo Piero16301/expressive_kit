@@ -1,13 +1,13 @@
 import 'package:expressive_kit/src/fluent/theme/fluent_tokens.dart';
 import 'package:expressive_kit/src/fluent/widgets/fluent_icon_button.dart';
-import 'package:hugeicons/hugeicons.dart';
 import 'package:expressive_kit/src/widgets/expressive_top_app_bar.dart';
+import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Barra superior análoga de Microsoft Fluent 2 Web con borde inferior sutil
 /// `neutralStroke2` y botón de retroceso de 4px.
 class FluentTopAppBar extends StatelessWidget implements PreferredSizeWidget {
-  const FluentTopAppBar({required this.appBar, super.key});
+  const new({required this.appBar, super.key});
 
   final ExpressiveTopAppBar appBar;
 

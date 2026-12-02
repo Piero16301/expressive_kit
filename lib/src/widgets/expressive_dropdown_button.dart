@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Elemento seleccionable para [ExpressiveDropdownButton].
 class ExpressiveDropdownItem<T> {
-  const ExpressiveDropdownItem({
+  const new({
     required this.value,
     required this.label,
     this.subtitle,
@@ -23,7 +23,8 @@ class ExpressiveDropdownItem<T> {
   /// Subtítulo opcional mostrado debajo de [label] dentro de la hoja modal.
   final String? subtitle;
 
-  /// Icono opcional (se recomienda `HugeIcon`) mostrado en el badge del selector
+  /// Icono opcional (se recomienda `HugeIcon`) mostrado en el badge del
+  /// selector
   /// y en el elemento dentro de la hoja modal.
   final Widget? icon;
 
@@ -34,7 +35,7 @@ class ExpressiveDropdownItem<T> {
 /// Selector desplegable adaptativo que renderiza Material 3 Expressive o
 /// Microsoft Fluent 2 según [designSystem].
 class ExpressiveDropdownButton<T> extends StatelessWidget {
-  const ExpressiveDropdownButton({
+  const new({
     required this.label,
     required this.items,
     required this.onChanged,

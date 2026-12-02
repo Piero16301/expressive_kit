@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Implementación Material 3 Expressive de [ExpressiveSearchBar].
 class MaterialExpressiveSearchBar extends StatelessWidget {
-  const MaterialExpressiveSearchBar({
+  const new({
     required this.hintText,
     this.controller,
     this.onChanged,
