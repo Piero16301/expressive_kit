@@ -24,7 +24,7 @@ Ensure `pubspec.yaml` includes `expressive_kit` and `hugeicons`:
 dependencies:
   flutter:
     sdk: flutter
-  expressive_kit: ^2.1.0
+  expressive_kit: ^2.1.1
   hugeicons: ^4.4.0
 ```
 
@@ -643,6 +643,18 @@ ExpressiveLineChart(
   ],
   onSelectionChanged: (selection) {},
 )
+
+ExpressiveSegmentChart(
+  points: const [
+    ExpressiveChartPoint(label: 'Food', value: 420),
+    ExpressiveChartPoint(label: 'Transport', value: 185),
+  ],
+  totalLabel: 'Total',
+  unit: 'USD',
+  isExpanded: false,
+  onSelectionChanged: (selection) {},
+  onActionPressed: (point, index) {},
+)
 ```
 
 ---
@@ -674,6 +686,7 @@ ExpressiveLineChart(
 | `FloatingActionButton` | `ExpressiveFab(...)` / `ExpressiveExtendedFab(...)` / `ExpressiveFabMenu(...)` |
 | Bar chart | `ExpressiveBarChart(points: [...])` |
 | Line chart | `ExpressiveLineChart(series: [...])` |
+| Segment / stacked bar chart | `ExpressiveSegmentChart(points: [...])` |
 | `ThemeData(...)` | `ExpressiveTheme.light(...)` / `.dark(...)` |
 | `GoogleFonts.xxx()` | `ExpressiveFonts.xxx` |
 | `Icon(Icons.xxx)` | `HugeIcon(icon: HugeIcons.xxx)` |

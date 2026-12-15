@@ -37,6 +37,7 @@
         "Turquesa",
         "toggleable",
         "wearos",
-        "gridlines"
+        "gridlines",
+        "viewports"
     ]
 }

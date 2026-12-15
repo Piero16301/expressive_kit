@@ -67,6 +67,14 @@ void main() {
         await tester.sendEventToBinding(pointer.hover(const Offset(-50, -50)));
         await tester.pump();
         expect(latestSelection, isNull);
+
+        // Touch press-and-hold shows callout, release clears it
+        final touch = await tester.startGesture(tester.getCenter(chartFinder));
+        await tester.pump();
+        expect(latestSelection, isNotNull);
+        await touch.up();
+        await tester.pump();
+        expect(latestSelection, isNull);
       },
     );
 

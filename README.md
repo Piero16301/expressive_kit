@@ -21,7 +21,7 @@ A modern, adaptive Flutter design system implementing **Material 3 Expressive** 
 - 🔤 **Curated Variable Fonts**: Bundled typography presets via `ExpressiveFonts` (Google Sans Flex, Montserrat, Roboto, Open Sans, Orbitron, and more).
 - 🌍 **Built-in Localization**: Out-of-the-box localizations for theme modes, colors, and languages across 6 languages (`en`, `es`, `it`, `de`, `fr`, `pt`).
 - 📱 **Interactive Controls**: 5-variant/5-size buttons with loading states, split buttons, segmented/tablist pickers, multi-shape icon buttons, radio buttons, switches, sliders, configurable text form fields, and modal dropdown buttons.
-- 🛡️ **High Test Coverage**: Production-ready, null-safe codebase tested with 99.62% unit and widget test coverage (`269` tests across `89` mirrored test files).
+- 🛡️ **High Test Coverage**: Production-ready, null-safe codebase tested with 99.57% unit and widget test coverage (`281` tests across `91` mirrored test files).
 - 🤖 **AI Agent Ready**: Includes a bundled [`SKILL.md`](SKILL.md) skill guide for any AI coding assistant (Cursor, Antigravity, Claude Code, Copilot) to implement components or migrate existing codebases using the unified `Expressive*` API.
 
 ---
@@ -32,7 +32,7 @@ Add `expressive_kit` and `hugeicons` to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  expressive_kit: ^2.1.0
+  expressive_kit: ^2.1.1
   hugeicons: ^4.4.0
 ```
 
@@ -811,7 +811,7 @@ Encapsulates runtime application package metadata with UTC ISO 8601 timestamps:
 ```dart
 final packageInfo = AppPackageInfo(
   appName: 'My App',
-  version: '2.1.0',
+  version: '2.1.1',
   buildNumber: '1',
   updateTime: DateTime.now(),
 );
@@ -819,16 +819,21 @@ final packageInfo = AppPackageInfo(
 // Serialization and copying
 final json = packageInfo.toJson(); // updateTime formatted as ISO 8601 UTC
 final restored = AppPackageInfo.fromJson(json);
-final modified = packageInfo.copyWith(version: '2.1.0');
+final modified = packageInfo.copyWith(version: '2.1.1');
 ```
 
 ---
 
 ### 8. Adaptive Charts & Data Visualization
 
-Unified, interactive charts that adapt between **Material 3 Expressive** (capsule bars, right Y-axis, stepped range bands, lifted M3 tooltips) and **Microsoft Fluent 2** (categorical rectangular bars, left Y-axis, gridlines, event annotations, `shadow8` callouts), with cross-platform hover (Web/Desktop) and touch scrubbing (Mobile).
+Unified, interactive charts backed by immutable `Equatable` data models (`ExpressiveChartPoint`, `ExpressiveChartSeries`, `ExpressiveChartReferenceLine`, `ExpressiveChartRangeBand`, `ExpressiveChartRangePoint`, `ExpressiveChartAnnotation`, `ExpressiveChartSelection`). Every chart adapts automatically between **Material 3 Expressive** and **Microsoft Fluent 2**, supporting continuous mouse hover on Web/Desktop and instant press-and-hold scrubbing on touch screens (clearing automatically on release).
+
+| Material 3 Expressive | Microsoft Fluent 2 |
+| :---: | :---: |
+| ![Charts Material](screenshots/charts_material.gif) | ![Charts Fluent](screenshots/charts_fluent.gif) |
 
 #### • ExpressiveBarChart
+Renders rounded capsule/stadium bars with a right-aligned Y-axis, optional goal `referenceLine`, and lifted M3 tooltip in **Material 3 Expressive**, or categorical rectangular bars with a left-aligned Y-axis, horizontal gridlines, top value labels, and `shadow8` accent callout in **Microsoft Fluent 2**:
 ```dart
 ExpressiveBarChart(
   unit: 'km',
@@ -848,7 +853,7 @@ ExpressiveBarChart(
 ```
 
 #### • ExpressiveLineChart
-Supports $1\text{..}N$ overlapping `ExpressiveChartSeries`, vertical scrubber, range bands, event annotations, and an interactive legend:
+Supports 1..N overlapping `ExpressiveChartSeries` with a vertical scrubber across all visible series, uniform or stepped `ExpressiveChartRangeBand`s, vertical event `ExpressiveChartAnnotation`s (`isDashed` or solid), `ExpressiveChartReferenceLine`s, optional smooth cubic curves, and an interactive legend to toggle series visibility:
 
 ```dart
 ExpressiveLineChart(
@@ -875,6 +880,23 @@ ExpressiveLineChart(
     ExpressiveChartAnnotation(pointIndex: 1, label: '3 events'),
   ],
   onSelectionChanged: (selection) {},
+)
+```
+
+#### • ExpressiveSegmentChart
+Proportional breakdown bar rendering rounded pill segments with summary header, optional action button, and compact chips or content-hugging expanded progress list (`isExpanded: true`) in **Material 3 Expressive**, or a **Microsoft Fluent 2** `StackedBarChart` with hover/touch `shadow16` callouts and interactive legend focus isolation (dimmed segments and hollow square swatches):
+
+```dart
+ExpressiveSegmentChart(
+  points: const [
+    ExpressiveChartPoint(label: 'Food', value: 420, color: Color(0xFF2ED9C3)),
+    ExpressiveChartPoint(label: 'Transport', value: 185, color: Color(0xFF1E88E5)),
+  ],
+  totalLabel: 'Total',
+  unit: 'USD',
+  isExpanded: false,
+  onSelectionChanged: (selection) {},
+  onActionPressed: (point, index) {},
 )
 ```
 

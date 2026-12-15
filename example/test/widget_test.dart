@@ -30,5 +30,17 @@ void main() {
       ),
     );
     expect(find.byType(ExpressiveLineChart), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.byType(ExpressiveSegmentChart),
+      300,
+      scrollable: find
+          .descendant(
+            of: find.byType(ChartsPage),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    expect(find.byType(ExpressiveSegmentChart), findsOneWidget);
   });
 }

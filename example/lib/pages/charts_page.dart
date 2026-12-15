@@ -1,4 +1,5 @@
 import 'package:expressive_kit/expressive_kit.dart';
+import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../widgets/section_header.dart';
@@ -6,6 +7,8 @@ import '../widgets/section_header.dart';
 enum _BarDataset { weekly, hourly, categories, empty }
 
 enum _LineDataset { heartRate, multiSeries, threeSeries, empty }
+
+enum _SegmentDataset { expenses, fluentLegends, empty }
 
 class ChartsPage extends StatefulWidget {
   const ChartsPage({
@@ -48,6 +51,15 @@ class _ChartsPageState extends State<ChartsPage> {
   int _lineYAxisTicks = 5;
   double _lineHeight = 280;
   ExpressiveChartSelection? _lineSelection;
+
+  // ── Segment Chart State ───────────────────────────────────────────────────
+  _SegmentDataset _segmentDataset = _SegmentDataset.expenses;
+  int _segmentSelectedIndex = 0;
+  bool _segmentIsExpanded = false;
+  bool _segmentShowIcons = true;
+  bool _segmentShowAction = true;
+  bool _segmentCustomFormatter = false;
+  ExpressiveChartSelection? _segmentSelection;
 
   // ── Sample Datasets ───────────────────────────────────────────────────────
 
@@ -331,6 +343,64 @@ class _ChartsPageState extends State<ChartsPage> {
     };
   }
 
+  List<ExpressiveChartPoint> _buildSegmentPoints() {
+    return switch (_segmentDataset) {
+      _SegmentDataset.expenses => const [
+        ExpressiveChartPoint(
+          label: 'Food',
+          value: 420,
+          tooltipLabel: 'Food & Dining',
+          color: Color(0xFF2ED9C3),
+        ),
+        ExpressiveChartPoint(
+          label: 'Transport',
+          value: 185,
+          tooltipLabel: 'Public & Ride-share',
+          color: Color(0xFF1E88E5),
+        ),
+        ExpressiveChartPoint(
+          label: 'Health',
+          value: 140,
+          tooltipLabel: 'Pharmacy & Gym',
+          color: Color(0xFF4CAF50),
+        ),
+        ExpressiveChartPoint(
+          label: 'Leisure',
+          value: 255,
+          tooltipLabel: 'Streaming & Games',
+          color: Color(0xFF886CE4),
+        ),
+      ],
+      _SegmentDataset.fluentLegends => const [
+        ExpressiveChartPoint(
+          label: 'First Legend',
+          value: 40,
+          tooltipLabel: 'This is the first legend of the chart',
+          color: Color(0xFF5C005C),
+        ),
+        ExpressiveChartPoint(
+          label: 'Second Legend',
+          value: 23,
+          tooltipLabel: 'This is the second legend of the chart',
+          color: Color(0xFFE81123),
+        ),
+        ExpressiveChartPoint(
+          label: 'Third Legend',
+          value: 32,
+          tooltipLabel: 'This is the third legend of the chart',
+          color: Color(0xFF0078D4),
+        ),
+        ExpressiveChartPoint(
+          label: 'Fourth Legend',
+          value: 75,
+          tooltipLabel: 'This is the fourth legend of the chart',
+          color: Color(0xFF107C10),
+        ),
+      ],
+      _SegmentDataset.empty => const [],
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -499,6 +569,75 @@ class _ChartsPageState extends State<ChartsPage> {
               ),
               const Divider(height: 28),
               _buildLineControls(theme),
+            ],
+          ),
+        ),
+        const SizedBox(height: 28),
+        const SectionHeader(
+          title: 'ExpressiveSegmentChart',
+          subtitle:
+              'Material 3 Expressive proportional breakdown & Fluent 2 '
+              'StackedBarChart with hover/touch callout and legend focus.',
+        ),
+        const SizedBox(height: 12),
+        _buildChartCard(
+          context,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _SelectionBanner(
+                selection: _segmentSelection,
+                emptyLabel: 'Tap a chip, row, or legend item (hover segments in Fluent)',
+              ),
+              const SizedBox(height: 12),
+              ExpressiveSegmentChart(
+                points: _buildSegmentPoints(),
+                selectedIndex: _segmentSelectedIndex,
+                isExpanded: _segmentIsExpanded,
+                totalLabel: _segmentDataset == _SegmentDataset.fluentLegends
+                    ? 'Stacked bar chart'
+                    : 'Total',
+                actionLabel: 'Details',
+                unit: _segmentDataset == _SegmentDataset.expenses
+                    ? 'USD'
+                    : null,
+                valueFormatter: _segmentCustomFormatter
+                    ? (v) => '${v.toStringAsFixed(1)} pts'
+                    : null,
+                itemIconBuilder: _segmentShowIcons
+                    ? (context, point, index, isSelected) {
+                        const icons = [
+                          HugeIcons.strokeRoundedRestaurant01,
+                          HugeIcons.strokeRoundedBus01,
+                          HugeIcons.strokeRoundedHeartCheck,
+                          HugeIcons.strokeRoundedGameController01,
+                        ];
+                        return HugeIcon(
+                          icon: icons[index % icons.length],
+                          size: 16,
+                          color: point.color,
+                        );
+                      }
+                    : null,
+                designSystem: widget.designSystem,
+                onSelectionChanged: (selection) {
+                  setState(() {
+                    _segmentSelection = selection;
+                    if (selection != null) {
+                      _segmentSelectedIndex = selection.index;
+                    }
+                  });
+                },
+                onActionPressed: _segmentShowAction
+                    ? (point, index) {
+                        widget.onShowFeedback(
+                          'Details: ${point.label} (${point.value})',
+                        );
+                      }
+                    : null,
+              ),
+              const Divider(height: 28),
+              _buildSegmentControls(theme),
             ],
           ),
         ),
@@ -766,6 +905,80 @@ class _ChartsPageState extends State<ChartsPage> {
           title: 'height: ${_lineHeight.round()} px',
           designSystem: widget.designSystem,
           onChanged: (v) => setState(() => _lineHeight = v),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildSegmentControls(ThemeData theme) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('Dataset', style: theme.textTheme.labelLarge),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            ChoiceChip(
+              label: const Text('Expenses (M3)'),
+              selected: _segmentDataset == _SegmentDataset.expenses,
+              onSelected: (_) => setState(() {
+                _segmentDataset = _SegmentDataset.expenses;
+                _segmentSelectedIndex = 0;
+                _segmentSelection = null;
+              }),
+            ),
+            ChoiceChip(
+              label: const Text('Legends (Fluent)'),
+              selected: _segmentDataset == _SegmentDataset.fluentLegends,
+              onSelected: (_) => setState(() {
+                _segmentDataset = _SegmentDataset.fluentLegends;
+                _segmentSelectedIndex = 0;
+                _segmentSelection = null;
+              }),
+            ),
+            ChoiceChip(
+              label: const Text('Empty'),
+              selected: _segmentDataset == _SegmentDataset.empty,
+              onSelected: (_) => setState(() {
+                _segmentDataset = _SegmentDataset.empty;
+                _segmentSelectedIndex = 0;
+                _segmentSelection = null;
+              }),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Wrap(
+          spacing: 16,
+          runSpacing: 8,
+          children: [
+            _LabeledSwitch(
+              label: 'isExpanded',
+              value: _segmentIsExpanded,
+              designSystem: widget.designSystem,
+              onChanged: (v) => setState(() => _segmentIsExpanded = v),
+            ),
+            _LabeledSwitch(
+              label: 'showIcons',
+              value: _segmentShowIcons,
+              designSystem: widget.designSystem,
+              onChanged: (v) => setState(() => _segmentShowIcons = v),
+            ),
+            _LabeledSwitch(
+              label: 'showAction',
+              value: _segmentShowAction,
+              designSystem: widget.designSystem,
+              onChanged: (v) => setState(() => _segmentShowAction = v),
+            ),
+            _LabeledSwitch(
+              label: 'customFormatter',
+              value: _segmentCustomFormatter,
+              designSystem: widget.designSystem,
+              onChanged: (v) => setState(() => _segmentCustomFormatter = v),
+            ),
+          ],
         ),
       ],
     );

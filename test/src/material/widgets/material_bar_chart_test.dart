@@ -82,10 +82,26 @@ void main() {
       await tester.pump();
       expect(latestSelection, isNull);
 
-      // Touch tap selects a bar
-      await tester.tapAt(tester.getCenter(chartFinder));
+      // Touch press-and-hold shows selection, release clears it
+      final touch = await tester.startGesture(tester.getCenter(chartFinder));
       await tester.pump();
       expect(latestSelection, isNotNull);
+      await touch.up();
+      await tester.pump();
+      expect(latestSelection, isNull);
+
+      // Long press drag updates selection and clears on release
+      final longPress = await tester.startGesture(
+        tester.getCenter(chartFinder),
+      );
+      await tester.pump(const Duration(milliseconds: 600));
+      expect(latestSelection, isNotNull);
+      await longPress.moveBy(const Offset(40, 0));
+      await tester.pump();
+      expect(latestSelection, isNotNull);
+      await longPress.up();
+      await tester.pump();
+      expect(latestSelection, isNull);
     });
 
     testWidgets(
@@ -132,10 +148,21 @@ void main() {
           of: find.byType(MaterialExpressiveBarChart),
           matching: find.byType(CustomPaint),
         );
-        // Tap tiny bar on the left to hit scrubber barHeight < 6 clamp
-        await tester.tapAt(
+        // Tap tiny bar on the left to hit scrubber barHeight < 6 clamp and
+        // light-mode tooltip
+        final touch = await tester.startGesture(
           tester.getTopLeft(canvasFinder) + const Offset(30, 80),
         );
+        await tester.pump();
+        await touch.up();
+        await tester.pump();
+
+        // Pointer cancel clears selection cleanly
+        final cancelled = await tester.startGesture(
+          tester.getCenter(canvasFinder),
+        );
+        await tester.pump();
+        await cancelled.cancel();
         await tester.pump();
 
         // Trigger shouldRepaint with new points and color

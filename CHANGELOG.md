@@ -1,3 +1,14 @@
+## 2.1.1
+
+* **Native Microsoft Fluent 2 `ExpressiveSegmentChart` (`StackedBarChart`)**:
+  * Implemented `FluentSegmentChart` with proportional rectangular segments, Light & Dark mode palettes, hover/touch floating Fluent 2 `shadow16` callout with vertical accent bar, and interactive legend focus isolation with hollow square swatches.
+  * Updated `MaterialExpressiveSegmentChart` and `FluentSegmentChart` so `isExpanded: true` hugs its content without leaving blank bottom space, and hardened the Material header so the selected category summary stays on a single line at full font size without overflowing on narrow viewports.
+* **Touch & Hover Chart Interaction (`ChartInteractionOverlay`)**:
+  * Updated `ExpressiveBarChart`, `ExpressiveLineChart`, and `ExpressiveSegmentChart` so touch press-and-hold shows the value callout/scrubber immediately on pointer down and clears it upon release (`onPointerUp` / `onPointerCancel`), while preserving continuous hover scrubbing on Web and Desktop.
+* **Example Gallery, Tests & Coverage**:
+  * Added an interactive `ExpressiveSegmentChart` playground to `example/lib/pages/charts_page.dart` with `Expenses (M3)`, `Legends (Fluent)`, and `Empty` datasets.
+  * Added `test/src/fluent/widgets/fluent_segment_chart_test.dart` and expanded segment/bar/line chart tests, reaching **99.57% line coverage** (`7131/7162` lines, **281** passing tests) with **0** `dart analyze` issues.
+
 ## 2.1.0
 
 * **Adaptive Data Visualization (`ExpressiveBarChart` & `ExpressiveLineChart`)**:

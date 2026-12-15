@@ -96,15 +96,19 @@ void main() {
         expect(find.text('Dentro del intervalo'), findsOneWidget);
         expect(find.text('Objetivo'), findsOneWidget);
 
-        // Drag across chart
+        // Touch drag across chart shows selection while pressed, clears on up
         final canvasFinder = find.descendant(
           of: find.byType(MaterialExpressiveLineChart),
           matching: find.byType(CustomPaint),
         );
-        await tester.drag(canvasFinder, const Offset(40, 0));
+        final touch = await tester.startGesture(tester.getCenter(canvasFinder));
+        await touch.moveBy(const Offset(40, 0));
         await tester.pump();
         expect(latestSelection, isNotNull);
         expect(latestSelection!.entries.length, 2);
+        await touch.up();
+        await tester.pump();
+        expect(latestSelection, isNull);
 
         // Hover across chart
         final pointer = TestPointer(1, PointerDeviceKind.mouse);
@@ -178,7 +182,9 @@ void main() {
         of: find.byType(MaterialExpressiveLineChart),
         matching: find.byType(CustomPaint),
       );
-      await tester.tapAt(tester.getCenter(canvasFinder));
+      final touch = await tester.startGesture(tester.getCenter(canvasFinder));
+      await tester.pump();
+      await touch.up();
       await tester.pump();
 
       // Trigger shouldRepaint with updated series

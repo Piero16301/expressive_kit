@@ -120,10 +120,21 @@ void main() {
         await tester.pump();
         expect(latestSelection!.entries.length, 1);
 
-        // Drag to update selection with 1 visible series
-        await tester.drag(canvasFinder, const Offset(120, 0));
+        // Drag to update selection with 1 visible series, clears on release
+        final touch = await tester.startGesture(tester.getCenter(canvasFinder));
+        await touch.moveBy(const Offset(120, 0));
         await tester.pump();
         expect(latestSelection!.entries.length, 1);
+        await touch.up();
+        await tester.pump();
+        expect(latestSelection, isNull);
+
+        // Re-hover so legend toggle with active selection can be tested
+        await tester.sendEventToBinding(
+          pointer.hover(tester.getCenter(canvasFinder)),
+        );
+        await tester.pump();
+        expect(latestSelection, isNotNull);
 
         // Toggle remaining series off -> selection becomes null
         await tester.ensureVisible(find.text('From_Legacy_to_O365').last);

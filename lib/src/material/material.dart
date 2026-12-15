@@ -21,6 +21,7 @@ export 'widgets/material_modal_bottom_sheet.dart';
 export 'widgets/material_navigation_bar.dart';
 export 'widgets/material_radio_button.dart';
 export 'widgets/material_search_bar.dart';
+export 'widgets/material_segment_chart.dart';
 export 'widgets/material_slider.dart';
 export 'widgets/material_snack_bar.dart';
 export 'widgets/material_split_button.dart';

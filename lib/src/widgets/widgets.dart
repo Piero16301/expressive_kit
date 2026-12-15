@@ -17,6 +17,7 @@ export 'expressive_modal_bottom_sheet.dart';
 export 'expressive_navigation_bar.dart';
 export 'expressive_radio_button.dart';
 export 'expressive_search_bar.dart';
+export 'expressive_segment_chart.dart';
 export 'expressive_slider.dart';
 export 'expressive_snack_bar.dart';
 export 'expressive_split_button.dart';

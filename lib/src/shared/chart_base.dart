@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:expressive_kit/src/models/expressive_chart_data.dart';
+import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Escala calculada para el eje Y de un gráfico.
@@ -366,14 +367,38 @@ class ChartInteractionOverlay extends StatelessWidget {
       cursor: SystemMouseCursors.precise,
       onHover: (event) => onPointerMove(event.localPosition),
       onExit: (_) => onPointerExit(),
-      child: GestureDetector(
+      child: Listener(
         behavior: HitTestBehavior.opaque,
-        onTapDown: (details) => onPointerMove(details.localPosition),
-        onHorizontalDragStart: (details) =>
-            onPointerMove(details.localPosition),
-        onHorizontalDragUpdate: (details) =>
-            onPointerMove(details.localPosition),
-        child: child,
+        onPointerDown: (event) {
+          if (event.kind != PointerDeviceKind.mouse) {
+            onPointerMove(event.localPosition);
+          }
+        },
+        onPointerMove: (event) {
+          if (event.kind != PointerDeviceKind.mouse) {
+            onPointerMove(event.localPosition);
+          }
+        },
+        onPointerUp: (event) {
+          if (event.kind != PointerDeviceKind.mouse) {
+            onPointerExit();
+          }
+        },
+        onPointerCancel: (event) {
+          if (event.kind != PointerDeviceKind.mouse) {
+            onPointerExit();
+          }
+        },
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onHorizontalDragStart: (details) =>
+              onPointerMove(details.localPosition),
+          onHorizontalDragUpdate: (details) =>
+              onPointerMove(details.localPosition),
+          onHorizontalDragEnd: (_) => onPointerExit(),
+          onHorizontalDragCancel: onPointerExit,
+          child: child,
+        ),
       ),
     );
   }

@@ -22,6 +22,7 @@ export 'widgets/fluent_modal_bottom_sheet.dart';
 export 'widgets/fluent_navigation_bar.dart';
 export 'widgets/fluent_radio_button.dart';
 export 'widgets/fluent_search_bar.dart';
+export 'widgets/fluent_segment_chart.dart';
 export 'widgets/fluent_slider.dart';
 export 'widgets/fluent_snack_bar.dart';
 export 'widgets/fluent_split_button.dart';
