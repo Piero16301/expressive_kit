@@ -81,5 +81,15 @@
     "datePickerChooseYear": "Elige un año",
     "@datePickerChooseYear": {},
     "datePickerChooseYears": "Elige años",
-    "@datePickerChooseYears": {}
+    "@datePickerChooseYears": {},
+    "chartNoData": "No hay datos disponibles",
+    "@chartNoData": {},
+    "chartClearSelection": "Borrar selección",
+    "@chartClearSelection": {},
+    "chartBarSemantics": "Gráfico de barras",
+    "@chartBarSemantics": {},
+    "chartLineSemantics": "Gráfico de líneas",
+    "@chartLineSemantics": {},
+    "chartToggleSeries": "Alternar visibilidad de la serie",
+    "@chartToggleSeries": {}
 }

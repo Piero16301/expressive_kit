@@ -1,5 +1,6 @@
 export '../motion/expressive_motion.dart';
 export 'expressive_alert_dialog.dart';
+export 'expressive_bar_chart.dart';
 export 'expressive_button.dart';
 export 'expressive_button_group.dart';
 export 'expressive_card_group.dart';
@@ -9,6 +10,7 @@ export 'expressive_dropdown_button.dart';
 export 'expressive_fab.dart';
 export 'expressive_fab_menu.dart';
 export 'expressive_icon_button.dart';
+export 'expressive_line_chart.dart';
 export 'expressive_list_tile.dart';
 export 'expressive_loading_indicator.dart';
 export 'expressive_modal_bottom_sheet.dart';

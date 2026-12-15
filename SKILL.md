@@ -24,7 +24,7 @@ Ensure `pubspec.yaml` includes `expressive_kit` and `hugeicons`:
 dependencies:
   flutter:
     sdk: flutter
-  expressive_kit: ^2.0.1
+  expressive_kit: ^2.1.0
   hugeicons: ^4.4.0
 ```
 
@@ -604,6 +604,47 @@ ExpressiveFabMenu(
 )
 ```
 
+#### • `ExpressiveBarChart` & `ExpressiveLineChart`
+Unified adaptive charts backed by `Equatable` models (`ExpressiveChartPoint`, `ExpressiveChartSeries`, `ExpressiveChartReferenceLine`, `ExpressiveChartRangeBand`, `ExpressiveChartRangePoint`, `ExpressiveChartAnnotation`, `ExpressiveChartSelection`):
+
+```dart
+ExpressiveBarChart(
+  unit: 'km',
+  points: const [
+    ExpressiveChartPoint(label: 'L', value: 1.10, tooltipLabel: 'Lun, 7 dic'),
+    ExpressiveChartPoint(label: 'D', value: 5.67, isHighlighted: true),
+  ],
+  referenceLine: const ExpressiveChartReferenceLine(value: 8.05, label: '8,05'),
+  onSelectionChanged: (selection) {},
+)
+
+ExpressiveLineChart(
+  series: const [
+    ExpressiveChartSeries(
+      id: 's1',
+      name: 'Series A',
+      points: [
+        ExpressiveChartPoint(label: '03/03', value: 297),
+        ExpressiveChartPoint(label: '03/04', value: 284),
+      ],
+    ),
+    ExpressiveChartSeries(
+      id: 's2',
+      name: 'Series B',
+      markerShape: ExpressiveChartMarkerShape.square,
+      points: [
+        ExpressiveChartPoint(label: '03/03', value: 292),
+        ExpressiveChartPoint(label: '03/04', value: 287),
+      ],
+    ),
+  ],
+  annotations: const [
+    ExpressiveChartAnnotation(pointIndex: 1, label: '3 events'),
+  ],
+  onSelectionChanged: (selection) {},
+)
+```
+
 ---
 
 ## 6. Migration & Replacement Guide
@@ -631,6 +672,8 @@ ExpressiveFabMenu(
 | `AlertDialog` / `showDialog` | `ExpressiveAlertDialog(...)` / `showExpressiveAlertDialog(...)` |
 | `showDatePicker` | `ExpressiveDatePicker.showDayPicker(...)` / `.showMonthPicker(...)` / `.showMonthRangePicker(...)` / `.showYearPicker(...)` / `.showYearRangePicker(...)` |
 | `FloatingActionButton` | `ExpressiveFab(...)` / `ExpressiveExtendedFab(...)` / `ExpressiveFabMenu(...)` |
+| Bar chart | `ExpressiveBarChart(points: [...])` |
+| Line chart | `ExpressiveLineChart(series: [...])` |
 | `ThemeData(...)` | `ExpressiveTheme.light(...)` / `.dark(...)` |
 | `GoogleFonts.xxx()` | `ExpressiveFonts.xxx` |
 | `Icon(Icons.xxx)` | `HugeIcon(icon: HugeIcons.xxx)` |

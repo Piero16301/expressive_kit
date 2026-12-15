@@ -1,3 +1,15 @@
+## 2.1.0
+
+* **Adaptive Data Visualization (`ExpressiveBarChart` & `ExpressiveLineChart`)**:
+  * Added `ExpressiveBarChart` with distinct **Material 3 Expressive** (rounded capsule/stadium bars, right-aligned Y-axis, optional reference goal line, vertical scrubber with top ring, and elevated M3 Expressive tooltip) and **Microsoft Fluent 2** (rectangular categorical bars, left-aligned Y-axis, horizontal gridlines, top value labels, and Fluent 2 `shadow8` callout) implementations.
+  * Added `ExpressiveLineChart` supporting $1\text{..}N$ overlapping `ExpressiveChartSeries`, cross-platform vertical scrubber (`MouseRegion` hover for Web/Desktop + `GestureDetector` tap/drag for Mobile), uniform or stepped `ExpressiveChartRangeBand`s, vertical dashed/solid `ExpressiveChartAnnotation`s, `ExpressiveChartReferenceLine`s, smooth cubic curves, and an interactive series-toggling legend.
+* **Unified Chart Data Models (`expressive_chart_data.dart`)**:
+  * Added immutable `Equatable` models exported from `package:expressive_kit/expressive_kit.dart`: `ExpressiveChartPoint`, `ExpressiveChartSeries`, `ExpressiveChartMarkerShape`, `ExpressiveChartReferenceLine`, `ExpressiveChartRangeBand`, `ExpressiveChartRangePoint`, `ExpressiveChartAnnotation`, `ExpressiveChartSelection`, and `ExpressiveChartSelectionEntry`.
+* **Localization, Example Gallery & Tests**:
+  * Added 5 chart localization keys (`chartNoData`, `chartClearSelection`, `chartBarSemantics`, `chartLineSemantics`, `chartToggleSeries`) across all 6 supported languages (`en`, `es`, `de`, `fr`, `it`, `pt`).
+  * Added an interactive `Charts` playground page (`example/lib/pages/charts_page.dart`) showcasing sample datasets and live parameter controls.
+  * Added 8 new unit and widget test suites (`269` passing tests total, **99.62%** line coverage `6565/6590` lines, **0** `dart analyze` issues).
+
 ## 2.0.1
 
 * **Static Analysis & Lint Compliance (`Flutter 3.50.1` / `very_good_analysis`)**:

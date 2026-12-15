@@ -21,7 +21,7 @@ A modern, adaptive Flutter design system implementing **Material 3 Expressive** 
 - 🔤 **Curated Variable Fonts**: Bundled typography presets via `ExpressiveFonts` (Google Sans Flex, Montserrat, Roboto, Open Sans, Orbitron, and more).
 - 🌍 **Built-in Localization**: Out-of-the-box localizations for theme modes, colors, and languages across 6 languages (`en`, `es`, `it`, `de`, `fr`, `pt`).
 - 📱 **Interactive Controls**: 5-variant/5-size buttons with loading states, split buttons, segmented/tablist pickers, multi-shape icon buttons, radio buttons, switches, sliders, configurable text form fields, and modal dropdown buttons.
-- 🛡️ **100% Test Coverage**: Production-ready, null-safe codebase tested with 100.00% unit and widget test coverage (`230` tests across `81` mirrored test files).
+- 🛡️ **High Test Coverage**: Production-ready, null-safe codebase tested with 99.62% unit and widget test coverage (`269` tests across `89` mirrored test files).
 - 🤖 **AI Agent Ready**: Includes a bundled [`SKILL.md`](SKILL.md) skill guide for any AI coding assistant (Cursor, Antigravity, Claude Code, Copilot) to implement components or migrate existing codebases using the unified `Expressive*` API.
 
 ---
@@ -32,7 +32,7 @@ Add `expressive_kit` and `hugeicons` to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  expressive_kit: ^2.0.1
+  expressive_kit: ^2.1.0
   hugeicons: ^4.4.0
 ```
 
@@ -811,7 +811,7 @@ Encapsulates runtime application package metadata with UTC ISO 8601 timestamps:
 ```dart
 final packageInfo = AppPackageInfo(
   appName: 'My App',
-  version: '2.0.1',
+  version: '2.1.0',
   buildNumber: '1',
   updateTime: DateTime.now(),
 );
@@ -819,7 +819,63 @@ final packageInfo = AppPackageInfo(
 // Serialization and copying
 final json = packageInfo.toJson(); // updateTime formatted as ISO 8601 UTC
 final restored = AppPackageInfo.fromJson(json);
-final modified = packageInfo.copyWith(version: '2.0.1');
+final modified = packageInfo.copyWith(version: '2.1.0');
+```
+
+---
+
+### 8. Adaptive Charts & Data Visualization
+
+Unified, interactive charts that adapt between **Material 3 Expressive** (capsule bars, right Y-axis, stepped range bands, lifted M3 tooltips) and **Microsoft Fluent 2** (categorical rectangular bars, left Y-axis, gridlines, event annotations, `shadow8` callouts), with cross-platform hover (Web/Desktop) and touch scrubbing (Mobile).
+
+#### • ExpressiveBarChart
+```dart
+ExpressiveBarChart(
+  unit: 'km',
+  points: const [
+    ExpressiveChartPoint(label: 'L', value: 1.10, tooltipLabel: 'Lun, 7 dic'),
+    ExpressiveChartPoint(label: 'M', value: 2.06, tooltipLabel: 'Mar, 8 dic'),
+    ExpressiveChartPoint(
+      label: 'D',
+      value: 5.67,
+      tooltipLabel: 'Dom, 13 dic',
+      isHighlighted: true,
+    ),
+  ],
+  referenceLine: const ExpressiveChartReferenceLine(value: 8.05, label: '8,05'),
+  onSelectionChanged: (selection) {},
+)
+```
+
+#### • ExpressiveLineChart
+Supports $1\text{..}N$ overlapping `ExpressiveChartSeries`, vertical scrubber, range bands, event annotations, and an interactive legend:
+
+```dart
+ExpressiveLineChart(
+  series: const [
+    ExpressiveChartSeries(
+      id: 'legacy',
+      name: 'From_Legacy_to_O365',
+      points: [
+        ExpressiveChartPoint(label: '03/03', value: 297),
+        ExpressiveChartPoint(label: '03/04', value: 284),
+      ],
+    ),
+    ExpressiveChartSeries(
+      id: 'all',
+      name: 'All',
+      markerShape: ExpressiveChartMarkerShape.square,
+      points: [
+        ExpressiveChartPoint(label: '03/03', value: 292),
+        ExpressiveChartPoint(label: '03/04', value: 287),
+      ],
+    ),
+  ],
+  annotations: const [
+    ExpressiveChartAnnotation(pointIndex: 1, label: '3 events'),
+  ],
+  onSelectionChanged: (selection) {},
+)
 ```
 
 ---

@@ -13,8 +13,8 @@ dependencies:
   cupertino_icons: ^2.0.0
   expressive_kit:
     path: ../
-  hugeicons: ^4.4.0
-  material_ui: ^1.11.1
+  hugeicons: ^4.5.0
+  material_ui: ^1.14.0
 
 dev_dependencies:
   flutter_test:

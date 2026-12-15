@@ -4,7 +4,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'expressive_localizations_de.dart';
@@ -87,8 +87,7 @@ abstract class ExpressiveLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -96,9 +95,7 @@ abstract class ExpressiveLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -356,6 +353,36 @@ abstract class ExpressiveLocalizations {
   /// In en, this message translates to:
   /// **'Choose years'**
   String get datePickerChooseYears;
+
+  /// No description provided for @chartNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'No data available'**
+  String get chartNoData;
+
+  /// No description provided for @chartClearSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear selection'**
+  String get chartClearSelection;
+
+  /// No description provided for @chartBarSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Bar chart'**
+  String get chartBarSemantics;
+
+  /// No description provided for @chartLineSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Line chart'**
+  String get chartLineSemantics;
+
+  /// No description provided for @chartToggleSeries.
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle series visibility'**
+  String get chartToggleSeries;
 }
 
 class _ExpressiveLocalizationsDelegate

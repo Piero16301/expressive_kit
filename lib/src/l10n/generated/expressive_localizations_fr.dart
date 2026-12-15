@@ -134,4 +134,19 @@ class ExpressiveLocalizationsFr extends ExpressiveLocalizations {
 
   @override
   String get datePickerChooseYears => 'Choisir des années';
+
+  @override
+  String get chartNoData => 'Aucune donnée disponible';
+
+  @override
+  String get chartClearSelection => 'Effacer la sélection';
+
+  @override
+  String get chartBarSemantics => 'Graphique à barres';
+
+  @override
+  String get chartLineSemantics => 'Graphique en courbes';
+
+  @override
+  String get chartToggleSeries => 'Basculer la visibilité de la série';
 }

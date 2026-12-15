@@ -200,6 +200,10 @@ class _GalleryScreenState extends State<GalleryScreen> {
             designSystem: widget.designSystem,
             onShowFeedback: _showFeedback,
           ),
+          ChartsPage(
+            designSystem: widget.designSystem,
+            onShowFeedback: _showFeedback,
+          ),
           FontsPage(
             selectedFont: widget.selectedFont,
             onFontChanged: widget.onFontChanged,
@@ -241,6 +245,11 @@ class _GalleryScreenState extends State<GalleryScreen> {
             selectedIcon: HugeIcon(icon: HugeIcons.strokeRoundedNavigation03),
             label: 'Navigation',
             showBadgeDot: true,
+          ),
+          ExpressiveNavigationDestination(
+            icon: HugeIcon(icon: HugeIcons.strokeRoundedAnalytics01),
+            selectedIcon: HugeIcon(icon: HugeIcons.strokeRoundedAnalytics01),
+            label: 'Charts',
           ),
           ExpressiveNavigationDestination(
             icon: HugeIcon(icon: HugeIcons.strokeRoundedTextFont),
