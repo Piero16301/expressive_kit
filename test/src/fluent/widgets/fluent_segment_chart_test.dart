@@ -185,7 +185,7 @@ void main() {
       );
 
       // Pin first legend item so second item icon becomes dimmed
-      await tester.tap(find.text('Zero 1'));
+      await tester.tap(find.text('Zero 1').last);
       await tester.pump();
       expect(find.byIcon(Icons.star), findsNWidgets(2));
     });

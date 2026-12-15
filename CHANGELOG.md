@@ -1,3 +1,13 @@
+## 2.1.2
+
+* **Segment Chart Header & Responsive Alignment (`ExpressiveSegmentChart`)**:
+  * Aligned the right header column (selected category summary and action button) flush to the right edge on wide desktop and web viewports in `MaterialExpressiveSegmentChart` (`MainAxisAlignment.spaceBetween`).
+  * Removed the parenthesized percentage from the selected category summary in `MaterialExpressiveSegmentChart` so only the formatted category value is displayed (`'· $valueFormat'`).
+  * Added the selected category indicator (square swatch, label, and `'· $selectedValueFormat'`) above the action button in `FluentSegmentChart`, styled with Fluent 2 typography and color tokens.
+* **Documentation & Tests**:
+  * Added `screenshots/charts_material.gif` and `screenshots/charts_fluent.gif` with detailed chart walkthroughs in `README.md`.
+  * Updated `test/src/widgets/expressive_segment_chart_test.dart` and `test/src/fluent/widgets/fluent_segment_chart_test.dart` with wide-screen alignment and header summary assertions (**0** `dart analyze` issues).
+
 ## 2.1.1
 
 * **Native Microsoft Fluent 2 `ExpressiveSegmentChart` (`StackedBarChart`)**:

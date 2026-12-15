@@ -24,7 +24,7 @@ Ensure `pubspec.yaml` includes `expressive_kit` and `hugeicons`:
 dependencies:
   flutter:
     sdk: flutter
-  expressive_kit: ^2.1.1
+  expressive_kit: ^2.1.2
   hugeicons: ^4.4.0
 ```
 

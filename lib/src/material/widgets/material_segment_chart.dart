@@ -73,9 +73,6 @@ class MaterialExpressiveSegmentChart extends StatelessWidget {
       0,
       (previousValue, element) => previousValue + element.value,
     );
-    final selectedPercentage = totalValue > 0
-        ? (selectedItem.value / totalValue * 100)
-        : 0.0;
     final selectedColor =
         selectedItem.color ?? palette[safeIndex % palette.length];
     final valueFormat = _formatPointValue(selectedItem);
@@ -202,8 +199,7 @@ class MaterialExpressiveSegmentChart extends StatelessWidget {
                               ),
                               Flexible(
                                 child: Text(
-                                  '· $valueFormat '
-                                  '(${selectedPercentage.toInt()}%)',
+                                  '· $valueFormat',
                                   style: theme.textTheme.bodyMedium?.copyWith(
                                     fontVariations: <FontVariation>[
                                       ...(theme
