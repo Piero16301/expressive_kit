@@ -24,7 +24,7 @@ Ensure `pubspec.yaml` includes `expressive_kit` and `hugeicons`:
 dependencies:
   flutter:
     sdk: flutter
-  expressive_kit: ^2.1.2
+  expressive_kit: ^2.1.3
   hugeicons: ^4.4.0
 ```
 
@@ -413,7 +413,7 @@ ExpressiveSearchBar(
 ### 5.3 Progress & Feedback
 
 #### • `ExpressiveLinearProgressIndicator` & `ExpressiveCircularProgressIndicator`
-Determinate (`value: 0.0..1.0`) or indeterminate (`value: null`):
+Determinate (`value: 0.0..1.0`) or indeterminate (`value: null`). Determinate value changes animate smoothly across both Material 3 Expressive and Fluent 2 (`ExpressiveMotion.durationMedium`, `ExpressiveMotion.springGentle`), while indeterminate mode retains its continuous infinite loading animation.
 
 ```dart
 // Determinate

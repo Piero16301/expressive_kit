@@ -32,7 +32,7 @@ Add `expressive_kit` and `hugeicons` to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  expressive_kit: ^2.1.2
+  expressive_kit: ^2.1.3
   hugeicons: ^4.4.0
 ```
 
@@ -486,7 +486,7 @@ Fluid sinusoidal wave loaders and authentic spring physics curves.
 | ![Progress Material](screenshots/progress_material.gif) | ![Progress Fluent](screenshots/progress_fluent.gif) |
 
 #### • ExpressiveLinearProgressIndicator
-Sinusoidal wavy progress indicator supporting determinate progress with end gap or continuous indeterminate waves:
+Sinusoidal wavy progress indicator supporting determinate progress (smoothly animating value changes with `ExpressiveMotion.durationMedium` and `ExpressiveMotion.springGentle`) with end gap or continuous indeterminate waves:
 
 ```dart
 // Determinate with percentage
@@ -499,7 +499,7 @@ const ExpressiveLinearProgressIndicator()
 ```
 
 #### • ExpressiveCircularProgressIndicator
-Circular loader rendering geometric wave contours around its perimeter with smooth phase shifting:
+Circular loader rendering geometric wave contours around its perimeter with smooth determinate value transitions (`ExpressiveMotion.durationMedium`, `ExpressiveMotion.springGentle`) and continuous phase shifting in indeterminate mode:
 
 ```dart
 // Determinate circular wave
@@ -811,7 +811,7 @@ Encapsulates runtime application package metadata with UTC ISO 8601 timestamps:
 ```dart
 final packageInfo = AppPackageInfo(
   appName: 'My App',
-  version: '2.1.2',
+  version: '2.1.3',
   buildNumber: '1',
   updateTime: DateTime.now(),
 );
@@ -819,7 +819,7 @@ final packageInfo = AppPackageInfo(
 // Serialization and copying
 final json = packageInfo.toJson(); // updateTime formatted as ISO 8601 UTC
 final restored = AppPackageInfo.fromJson(json);
-final modified = packageInfo.copyWith(version: '2.1.2');
+final modified = packageInfo.copyWith(version: '2.1.3');
 ```
 
 ---

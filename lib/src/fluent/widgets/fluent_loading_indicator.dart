@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:expressive_kit/src/fluent/theme/fluent_tokens.dart';
+import 'package:expressive_kit/src/motion/expressive_motion.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Barra de progreso lineal (ProgressBar) análoga de Microsoft Fluent 2 Web:
@@ -93,15 +94,23 @@ class _FluentLinearProgressIndicatorState
               height: barHeight,
               color: trackColor,
               child: widget.value != null
-                  ? Align(
-                      alignment: Alignment.centerLeft,
-                      child: FractionallySizedBox(
-                        widthFactor: widget.value!.clamp(0.0, 1.0),
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: activeColor,
-                            borderRadius: radius,
+                  ? TweenAnimationBuilder<double>(
+                      tween: Tween<double>(end: widget.value!.clamp(0.0, 1.0)),
+                      duration: ExpressiveMotion.durationMedium,
+                      curve: ExpressiveMotion.springGentle,
+                      builder: (context, animatedValue, child) {
+                        return Align(
+                          alignment: Alignment.centerLeft,
+                          child: FractionallySizedBox(
+                            widthFactor: animatedValue,
+                            child: child,
                           ),
+                        );
+                      },
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: activeColor,
+                          borderRadius: radius,
                         ),
                       ),
                     )
@@ -213,27 +222,46 @@ class _FluentCircularProgressIndicatorState
         widget.backgroundColor ?? fluent.brandBackground.withValues(alpha: 0.2);
     final effectiveStroke = widget.strokeWidth == 8 ? 3.5 : widget.strokeWidth;
 
+    final targetValue = widget.value;
+
     return Semantics(
-      value: widget.value != null
-          ? '${(widget.value!.clamp(0.0, 1.0) * 100).round()}%'
+      value: targetValue != null
+          ? '${(targetValue.clamp(0.0, 1.0) * 100).round()}%'
           : null,
       child: SizedBox(
         width: widget.size,
         height: widget.size,
-        child: AnimatedBuilder(
-          animation: _controller,
-          builder: (context, child) {
-            return CustomPaint(
-              painter: _FluentSpinnerPainter(
-                value: widget.value,
-                rotation: _controller.value * 2 * math.pi,
-                activeColor: activeColor,
-                trackColor: trackColor,
-                strokeWidth: effectiveStroke,
+        child: targetValue == null
+            ? AnimatedBuilder(
+                animation: _controller,
+                builder: (context, child) {
+                  return CustomPaint(
+                    painter: _FluentSpinnerPainter(
+                      value: null,
+                      rotation: _controller.value * 2 * math.pi,
+                      activeColor: activeColor,
+                      trackColor: trackColor,
+                      strokeWidth: effectiveStroke,
+                    ),
+                  );
+                },
+              )
+            : TweenAnimationBuilder<double>(
+                tween: Tween<double>(end: targetValue.clamp(0.0, 1.0)),
+                duration: ExpressiveMotion.durationMedium,
+                curve: ExpressiveMotion.springGentle,
+                builder: (context, animatedValue, child) {
+                  return CustomPaint(
+                    painter: _FluentSpinnerPainter(
+                      value: animatedValue,
+                      rotation: _controller.value * 2 * math.pi,
+                      activeColor: activeColor,
+                      trackColor: trackColor,
+                      strokeWidth: effectiveStroke,
+                    ),
+                  );
+                },
               ),
-            );
-          },
-        ),
       ),
     );
   }

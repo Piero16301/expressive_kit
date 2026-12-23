@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:expressive_kit/src/motion/expressive_motion.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Implementación Material 3 Expressive de `ExpressiveLinearProgressIndicator`.
@@ -76,26 +77,48 @@ class _MaterialExpressiveLinearProgressIndicatorState
     final trackColor = widget.backgroundColor ?? colorScheme.secondaryContainer;
     final stopColor = widget.stopDotColor ?? activeColor;
 
+    final targetValue = widget.value;
+
     Widget indicator = SizedBox(
       width: widget.width ?? double.infinity,
       height: widget.height,
-      child: AnimatedBuilder(
-        animation: _controller,
-        builder: (context, child) {
-          return CustomPaint(
-            painter: _LinearWavyPainter(
-              value: widget.value,
-              animationValue: _controller.value,
-              activeColor: activeColor,
-              trackColor: trackColor,
-              stopDotColor: stopColor,
-              strokeWidth: widget.strokeWidth,
-              wavelength: widget.wavelength,
-              amplitude: widget.amplitude,
+      child: targetValue == null
+          ? AnimatedBuilder(
+              animation: _controller,
+              builder: (context, child) {
+                return CustomPaint(
+                  painter: _LinearWavyPainter(
+                    value: null,
+                    animationValue: _controller.value,
+                    activeColor: activeColor,
+                    trackColor: trackColor,
+                    stopDotColor: stopColor,
+                    strokeWidth: widget.strokeWidth,
+                    wavelength: widget.wavelength,
+                    amplitude: widget.amplitude,
+                  ),
+                );
+              },
+            )
+          : TweenAnimationBuilder<double>(
+              tween: Tween<double>(end: targetValue.clamp(0.0, 1.0)),
+              duration: ExpressiveMotion.durationMedium,
+              curve: ExpressiveMotion.springGentle,
+              builder: (context, animatedValue, child) {
+                return CustomPaint(
+                  painter: _LinearWavyPainter(
+                    value: animatedValue,
+                    animationValue: _controller.value,
+                    activeColor: activeColor,
+                    trackColor: trackColor,
+                    stopDotColor: stopColor,
+                    strokeWidth: widget.strokeWidth,
+                    wavelength: widget.wavelength,
+                    amplitude: widget.amplitude,
+                  ),
+                );
+              },
             ),
-          );
-        },
-      ),
     );
 
     if (widget.borderRadius != null) {
@@ -346,30 +369,52 @@ class _MaterialExpressiveCircularProgressIndicatorState
     final trackColor = widget.backgroundColor ?? colorScheme.secondaryContainer;
     final stopColor = widget.stopDotColor ?? activeColor;
 
+    final targetValue = widget.value;
+
     return Semantics(
-      value: widget.value != null
-          ? '${(widget.value!.clamp(0.0, 1.0) * 100).round()}%'
+      value: targetValue != null
+          ? '${(targetValue.clamp(0.0, 1.0) * 100).round()}%'
           : null,
       child: SizedBox(
         width: widget.size,
         height: widget.size,
-        child: AnimatedBuilder(
-          animation: _controller,
-          builder: (context, child) {
-            return CustomPaint(
-              painter: _CircularWavyPainter(
-                value: widget.value,
-                animationValue: _controller.value,
-                activeColor: activeColor,
-                trackColor: trackColor,
-                stopDotColor: stopColor,
-                strokeWidth: widget.strokeWidth,
-                waveCount: widget.waveCount,
-                amplitude: widget.amplitude,
+        child: targetValue == null
+            ? AnimatedBuilder(
+                animation: _controller,
+                builder: (context, child) {
+                  return CustomPaint(
+                    painter: _CircularWavyPainter(
+                      value: null,
+                      animationValue: _controller.value,
+                      activeColor: activeColor,
+                      trackColor: trackColor,
+                      stopDotColor: stopColor,
+                      strokeWidth: widget.strokeWidth,
+                      waveCount: widget.waveCount,
+                      amplitude: widget.amplitude,
+                    ),
+                  );
+                },
+              )
+            : TweenAnimationBuilder<double>(
+                tween: Tween<double>(end: targetValue.clamp(0.0, 1.0)),
+                duration: ExpressiveMotion.durationMedium,
+                curve: ExpressiveMotion.springGentle,
+                builder: (context, animatedValue, child) {
+                  return CustomPaint(
+                    painter: _CircularWavyPainter(
+                      value: animatedValue,
+                      animationValue: _controller.value,
+                      activeColor: activeColor,
+                      trackColor: trackColor,
+                      stopDotColor: stopColor,
+                      strokeWidth: widget.strokeWidth,
+                      waveCount: widget.waveCount,
+                      amplitude: widget.amplitude,
+                    ),
+                  );
+                },
               ),
-            );
-          },
-        ),
       ),
     );
   }

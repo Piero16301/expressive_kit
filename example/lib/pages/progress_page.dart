@@ -167,6 +167,23 @@ class _ProgressPageState extends State<ProgressPage> {
             );
           }).toList(),
         ),
+        const SizedBox(height: 12),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          alignment: WrapAlignment.center,
+          children: [10.0, 20.0, 30.0].map((step) {
+            return FilledButton.tonal(
+              onPressed: () => setState(
+                () => _sliderVal = (_sliderVal + step).clamp(0.0, 100.0),
+              ),
+              style: FilledButton.styleFrom(
+                visualDensity: VisualDensity.compact,
+              ),
+              child: Text('+${step.toInt()}%'),
+            );
+          }).toList(),
+        ),
         const SizedBox(height: 28),
         const SectionHeader(
           title: 'Motion Physics & Curves (ExpressiveMotion & ExpressivePressable)',

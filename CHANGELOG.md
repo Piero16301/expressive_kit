@@ -1,3 +1,12 @@
+## 2.1.3
+
+* **Smooth Determinate Progress Animations (`ExpressiveLinearProgressIndicator` & `ExpressiveCircularProgressIndicator`)**:
+  * Animated determinate value transitions using `TweenAnimationBuilder<double>` with `ExpressiveMotion.durationMedium` (`350ms`) and `ExpressiveMotion.springGentle` across both **Material 3 Expressive** (`MaterialExpressiveLinearProgressIndicator`, `MaterialExpressiveCircularProgressIndicator`) and **Microsoft Fluent 2** (`FluentLinearProgressIndicator`, `FluentCircularProgressIndicator`), while leaving indeterminate infinite loading animations unchanged.
+  * Updated `Semantics` to continue reporting the target percentage immediately while the visual indicator animates smoothly.
+* **Example Gallery & Tests**:
+  * Added three determinate percentage jump controls (`+10%`, `+20%`, `+30%`) to `example/lib/pages/progress_page.dart` to showcase the smooth value transitions.
+  * Added widget tests in `test/src/widgets/expressive_loading_indicator_test.dart` covering smooth determinate value animation for both linear and circular indicators (**11/11** passing, **0** `flutter analyze` issues).
+
 ## 2.1.2
 
 * **Segment Chart Header & Responsive Alignment (`ExpressiveSegmentChart`)**:

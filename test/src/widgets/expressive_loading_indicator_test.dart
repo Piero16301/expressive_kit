@@ -96,6 +96,34 @@ void main() {
       await tester.pump(const Duration(milliseconds: 200));
     });
 
+    testWidgets('animates determinate value changes smoothly', (tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(
+            body: ExpressiveLinearProgressIndicator(value: 0.1, width: 300),
+          ),
+        ),
+      );
+
+      expect(find.byType(TweenAnimationBuilder<double>), findsOneWidget);
+
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(
+            body: ExpressiveLinearProgressIndicator(value: 0.5, width: 300),
+          ),
+        ),
+      );
+
+      await tester.pump(const Duration(milliseconds: 100));
+      final midBuilder = tester.widget<TweenAnimationBuilder<double>>(
+        find.byType(TweenAnimationBuilder<double>),
+      );
+      expect(midBuilder.tween.end, 0.5);
+
+      await tester.pumpAndSettle();
+    });
+
     testWidgets('handles small width without crashing', (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
@@ -199,6 +227,30 @@ void main() {
       );
 
       await tester.pump(const Duration(milliseconds: 200));
+    });
+
+    testWidgets('animates determinate value changes smoothly', (tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(body: ExpressiveCircularProgressIndicator(value: 0.1)),
+        ),
+      );
+
+      expect(find.byType(TweenAnimationBuilder<double>), findsOneWidget);
+
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(body: ExpressiveCircularProgressIndicator(value: 0.6)),
+        ),
+      );
+
+      await tester.pump(const Duration(milliseconds: 100));
+      final midBuilder = tester.widget<TweenAnimationBuilder<double>>(
+        find.byType(TweenAnimationBuilder<double>),
+      );
+      expect(midBuilder.tween.end, 0.6);
+
+      await tester.pumpAndSettle();
     });
 
     testWidgets('handles small size without crashing', (tester) async {
